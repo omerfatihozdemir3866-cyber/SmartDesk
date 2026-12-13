@@ -4,6 +4,20 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 
 ---
 
+## 13 Aralık 2026 – GitHub deposu ve otomatik derleme
+
+- Proje herkese açık GitHub deposuna taşındı: `omerfatihozdemir3866-cyber/SmartDesk`.
+  (Önce denenen Colab derleme not defteri kaldırıldı.)
+- **Gizli bilgiler depoda yok:** Wi-Fi (`wifi.txt`, `gizli.h`), imza anahtarı, APK ve video `.gitignore`'da.
+  Firebase adresi koddan çıkarıldı: kartta `gizli.h`'deki `FIREBASE_URL`, uygulamada
+  `local.properties`'teki `firebase.url` (derlemede `BuildConfig.FIREBASE_URL`). Örnek dosyalar:
+  `gizli.h.ornek`, `wifi.txt.ornek`. Göndermeden önce sır taraması yapıldı.
+- **GitHub Actions (`derle.yml`):** her gönderimde 4 Arduino kodu ve APK derleniyor. Firebase adresi
+  GitHub Secrets'tan geliyor; içinde adres bulunan `SmartDesk.bin` ve APK, `CIKTI_SIFRE` ile şifreli zip.
+- **Depo güvenliği:** sır taraması ve push protection, Dependabot uyarıları ve güncellemeleri açık;
+  Actions jetonu salt okunur; dışarıdan gelen katkıların derlemesi onay istiyor. Ayrıntı: `SECURITY.md`.
+- Uygulama yeni ayarla derlenip emülatörde denendi: Firebase'e bağlanıyor ("Canlı").
+
 ## 13 Aralık 2026 – DS1302 saat modülü
 
 - **Bağlantı:** VCC → 3.3V (5V değil), GND → GND, CLK → D13, DAT → D14, RST → D15.

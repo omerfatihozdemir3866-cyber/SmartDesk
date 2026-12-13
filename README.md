@@ -75,11 +75,13 @@ Telefon tabanlı zamanlayıcılar ise öğrenciyi telefonun başına çağırdı
 
 | Yol | İçerik |
 |---|---|
-| [`SmartDesk/`](SmartDesk/) | Asıl kart yazılımı (`SmartDesk.ino`) ve Wi-Fi bilgileri (`gizli.h`) |
+| [`SmartDesk/`](SmartDesk/) | Asıl kart yazılımı (`SmartDesk.ino`); gizli bilgiler `gizli.h`'de (depoda yok, örnek: `gizli.h.ornek`) |
+| `SaatTest/`, `SaatAyarla/`, `SDKartTest/` | DS1302 saat modülü ve SD kart test kodları |
 | [`DeneyapProje/`](DeneyapProje/) | Sensör test sketch'i: tüm sensörleri tek tek denemek için |
 | [`SmartDeskApp/`](SmartDeskApp/) | Android uygulamasının kaynak kodu (Kotlin + Jetpack Compose) |
-| [`SmartDesk.apk`](SmartDesk.apk) | Telefona kurulabilir hazır uygulama |
-| [`SmartDesk_Tanitim.mp4`](SmartDesk_Tanitim.mp4) | 70 sn'lik dikey tanıtım videosu (uygulama, deneme verisiyle) |
+| `SmartDesk.apk` | Telefona kurulabilir uygulama (depoda yok; GitHub Actions çıktısından indirilir) |
+| [`.github/workflows/derle.yml`](.github/workflows/derle.yml) | Otomatik derleme: her gönderimde kart kodları ve APK |
+| [`SECURITY.md`](SECURITY.md) | Gizli bilgilerin nerede durduğu, güvenlik kuralları |
 | [`docs/DONANIM.md`](docs/DONANIM.md) | Malzeme listesi, bağlantı şeması, montaj notları |
 | [`docs/KART_YAZILIMI.md`](docs/KART_YAZILIMI.md) | Kart yazılımının çalışma mantığı ve yükleme adımları |
 | [`docs/FIREBASE.md`](docs/FIREBASE.md) | Veritabanı yapısı ve güvenlik kuralları |
@@ -90,9 +92,10 @@ Telefon tabanlı zamanlayıcılar ise öğrenciyi telefonun başına çağırdı
 
 1. Devreyi [docs/DONANIM.md](docs/DONANIM.md)'deki tabloya göre kur.
 2. Önce `DeneyapProje/DeneyapProje.ino` ile bütün sensörleri test et.
-3. `SmartDesk/gizli.h` dosyasına Wi-Fi adını ve şifresini yaz.
+3. `SmartDesk/gizli.h.ornek`'i `gizli.h` adıyla kopyala, Firebase adresini yaz. Wi-Fi ağlarını SD karttaki
+   `wifi.txt`'ye yaz (örnek: `SD_Kart_Icerigi/wifi.txt.ornek`).
 4. Arduino IDE'de kart olarak **Deneyap Kart v2**'yi seç, `SmartDesk/SmartDesk.ino`'yu yükle.
-5. `SmartDesk.apk`'yı telefona kur ve aç. Üstte **"Canlı"** yazıyorsa masa ile telefon haberleşiyordur.
+5. APK'yı GitHub'da **Actions → son "Derle" çalışması → SmartDesk-APK**'dan indir (şifreli zip, şifre takımda), telefona kur ve aç. Üstte **"Canlı"** yazıyorsa masa ile telefon haberleşiyordur.
 
 ## Kullanılan teknolojiler
 
