@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Masa + üstünde zamanlayıcı halkası -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- zamanlayıcı halkası (arka iz) -->
+    <path
+        android:pathData="M54,26a16,16 0,1 1,0 32a16,16 0,1 1,0 -32"
+        android:strokeWidth="5"
+        android:strokeColor="#55FFFFFF"
+        android:fillColor="#00000000" />
+    <!-- zamanlayıcı halkası (ilerleme, 3/4) -->
+    <path
+        android:pathData="M54,26a16,16 0,1 1,-16 16"
+        android:strokeWidth="5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- akrep / yelkovan -->
+    <path
+        android:pathData="M54,42L54,34M54,42L60,45"
+        android:strokeWidth="3"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+    <!-- masa üstü -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M30,64h48a3,3 0,0 1,3 3v0a3,3 0,0 1,-3 3h-48a3,3 0,0 1,-3 -3v0a3,3 0,0 1,3 -3z" />
+    <!-- masa ayakları -->
+    <path
+        android:pathData="M36,70L36,82M72,70L72,82"
+        android:strokeWidth="4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+</vector>

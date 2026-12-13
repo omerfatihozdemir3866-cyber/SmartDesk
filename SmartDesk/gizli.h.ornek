@@ -1,0 +1,10 @@
+// Bu dosyanin adini "gizli.h" yapip kendi bilgilerinle doldur.
+// gizli.h depoya GIRMEZ (.gitignore), kimseyle paylasma.
+#pragma once
+
+// Yedek Wi-Fi (asil liste SD karttaki wifi.txt'de). Bos birakilabilir.
+#define WIFI_ADI      ""
+#define WIFI_SIFRE    ""
+
+// Firebase Realtime Database adresi (sonunda / yok)
+#define FIREBASE_URL  "https://PROJE-ADI-default-rtdb.europe-west1.firebasedatabase.app"

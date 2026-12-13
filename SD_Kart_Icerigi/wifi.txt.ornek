@@ -1,0 +1,6 @@
+# SD kartin kokune "wifi.txt" adiyla koy. Ust siradaki ag onceliklidir.
+# wifi.txt depoya GIRMEZ (.gitignore).
+ag=Birinci_Ag
+sifre=birinci_ag_sifresi
+ag=Ikinci_Ag
+sifre=ikinci_ag_sifresi

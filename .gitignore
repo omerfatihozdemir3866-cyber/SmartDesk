@@ -1,0 +1,26 @@
+# ---- GIZLI BILGILER: asla depoya girmez ----
+gizli.h
+wifi.txt
+*.keystore
+*.jks
+local.properties
+.env
+
+# ---- Buyuk / uretilen dosyalar ----
+*.apk
+*.aab
+*.mp4
+*.bin
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ---- Isletim sistemi ----
+Thumbs.db
+desktop.ini
+.DS_Store

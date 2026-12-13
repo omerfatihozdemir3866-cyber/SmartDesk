@@ -1,0 +1,58 @@
+# Donanım
+
+## Malzeme listesi
+
+| # | Parça | Görevi |
+|---|---|---|
+| 1 | Deneyap Kart v2 (ESP32-S3) | Sistemin beyni; Wi-Fi ile buluta bağlanır |
+| 2 | HC-SR04 ultrasonik mesafe sensörü | Öğrencinin masada olup olmadığını ölçer |
+| 3 | PIR hareket sensörü | Ultrasonik okuyamadığında yedek varlık algılama |
+| 4 | Işık seviyesi ölçer (LDR modülü) | Ortam ışığını ölçer |
+| 5 | DHT11 | Sıcaklık ve nem |
+| 6 | KY-038 ses sensörü (3 pinli, dijital çıkış) | Ortam gürültüsü |
+| 7 | TTP223B kapasitif dokunmatik buton | Başlat / duraklat / sıfırla |
+| 8 | Aktif buzzer (altı kapalı tip) | Mola ve uyarı sesleri |
+| 9 | 16x2 LCD + I2C modülü (adres 0x27) | Bilgi ekranı |
+| 10 | 1 kΩ + 2 kΩ direnç | HC-SR04 Echo hattı için gerilim bölücü |
+| 11 | DS1302 saat modülü + CR2032 pil | İnternet yokken de doğru tarih/saat |
+
+## Bağlantı tablosu
+
+| Parça | Parça pini | Deneyap Kart v2 | (ESP32-S3 GPIO) |
+|---|---|---|---|
+| KY-038 | D0 (dijital çıkış) | **D0** | GPIO1 |
+| Işık sensörü | AO (analog çıkış) | **D1** | GPIO2 (ADC, A12) |
+| PIR | OUT | **D4** | GPIO42 |
+| DHT11 | DATA | **D5** | GPIO41 |
+| TTP223B | SIG / I/O | **D12** | GPIO11 (eskiden D6; VCC mutlaka 3.3V) |
+| HC-SR04 | Echo | **D7** (gerilim bölücü ile) | GPIO39 |
+| HC-SR04 | Trig | **D8** | GPIO38 |
+| Aktif buzzer | + (uzun bacak) | **D9** | GPIO48 |
+| LCD I2C | SDA / SCL | **SDA / SCL** | GPIO47 / GPIO21 |
+| DS1302 | CLK | **D13** | GPIO10 |
+| DS1302 | DAT | **D14** | GPIO9 |
+| DS1302 | RST | **D15** | GPIO8 |
+| DS1302 | VCC | **3V3** (5V değil) | – |
+| Tümü | VCC / GND | 3V3 veya 5V / GND | – |
+
+> **D1 neden analog okuyabiliyor?** Deneyap Kart v2'de D1 pini ESP32-S3'ün GPIO2'sine bağlıdır ve
+> bu pin aynı zamanda **A12** analog girişidir. Bu yüzden `analogRead(D1)` 0–4095 arası değer verir.
+> Işık modülünün **AO** çıkışı D1'e bağlanmalıdır. Modülde yalnızca dijital çıkış varsa ölçüm sadece
+> "aydınlık/karanlık" olur.
+
+## Dikkat edilecekler
+
+- **DS1302 I2C değildir:** DAT/CLK pinleri SDA/SCL'ye bağlanmaz. VCC 3,3 V'a bağlanmalı.
+  CR2032 şarj edilemez; koddaki şarj kapatma satırı silinmemeli.
+
+- **HC-SR04 5 V ile çalışır, Echo pini 5 V verir.** Deneyap Kart'ın pinleri 3,3 V'tur. Echo ile D7
+  arasına gerilim bölücü koy: Echo → 1 kΩ → D7, D7 → 2 kΩ → GND.
+- **Ultrasonik sensör öğrenciye bakmalı.** Masanın arka panosuna, oturan öğrencinin göğüs hizasına
+  gelecek şekilde yerleştir. Varsayılan eşik 60 cm'dir; uygulamadan değiştirilebilir.
+- **TTP223B** düz ve metal olmayan bir yüzeye (ahşap, plastik, ince karton) sabitlenmeli, kart açılırken
+  sensöre dokunulmamalı (sensör açılışta kendini ayarlar). Masa yüzeyinin altına yapıştırılırsa
+  1–3 mm'lik malzemenin içinden algılar.
+- **KY-038** üzerindeki trimpot ile ses eşiği ayarlanır.
+- **LCD'de yazı görünmüyorsa** I2C modülünün arkasındaki kontrast trimpotunu çevir.
+- **Işık sensörü yönü:** Kodda `ISIK_TERS` ayarı var. Sensörü elinle kapatınca ham değer artıyorsa `1`
+  (varsayılan), azalıyorsa `0` yap.
