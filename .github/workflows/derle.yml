@@ -79,7 +79,7 @@ jobs:
             cp cikti/${{ matrix.kod }}.ino.merged.bin yukle/${{ matrix.kod }}.bin
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.kod }}
           path: yukle/
@@ -132,7 +132,7 @@ jobs:
           7z a -tzip -mem=AES256 -p"$CIKTI_SIFRE" yukle/SmartDesk_apk_sifreli.zip SmartDesk.apk > /dev/null
           rm SmartDesk.apk
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: SmartDesk-APK
           path: yukle/
