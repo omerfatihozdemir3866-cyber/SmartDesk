@@ -94,7 +94,7 @@ Telefon tabanlı zamanlayıcılar ise öğrenciyi telefonun başına çağırdı
 2. Önce `DeneyapProje/DeneyapProje.ino` ile bütün sensörleri test et.
 3. `SmartDesk/gizli.h.ornek`'i `gizli.h` adıyla kopyala, Firebase adresini yaz. Wi-Fi ağlarını SD karttaki
    `wifi.txt`'ye yaz (örnek: `SD_Kart_Icerigi/wifi.txt.ornek`).
-4. Arduino IDE'de kart olarak **Deneyap Kart v2**'yi seç, `SmartDesk/SmartDesk.ino`'yu yükle.
+4. Arduino IDE'de kart olarak **Deneyap Kart v2**'yi, **Araçlar → Partition Scheme** olarak **Minimal SPIFFS**'i seç, `SmartDesk/SmartDesk.ino`'yu yükle.
 5. APK'yı GitHub'da **Actions → son "Derle" çalışması → SmartDesk-APK**'dan indir (şifreli zip, şifre takımda), telefona kur ve aç. Üstte **"Canlı"** yazıyorsa masa ile telefon haberleşiyordur.
 
 ## Kullanılan teknolojiler

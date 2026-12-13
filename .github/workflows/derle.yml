@@ -60,7 +60,8 @@ jobs:
           printf '#pragma once\n#define WIFI_ADI ""\n#define WIFI_SIFRE ""\n#define FIREBASE_URL "%s"\n' "$FIREBASE_URL" > SmartDesk/gizli.h
 
       - name: Derle
-        run: arduino-cli compile --fqbn esp32:esp32:deneyapkartv2 --output-dir cikti ${{ matrix.kod }}
+        # Minimal SPIFFS: kod bolmesi 1,25 MB yerine 1,9 MB (veriler SD karta yazildigi icin SPIFFS'e gerek yok)
+        run: arduino-cli compile --fqbn esp32:esp32:deneyapkartv2:PartitionScheme=min_spiffs --output-dir cikti ${{ matrix.kod }}
 
       - name: Karta yuklenecek dosyayi hazirla
         env:

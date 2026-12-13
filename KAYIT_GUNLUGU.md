@@ -4,6 +4,14 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 
 ---
 
+## 13 Aralık 2026 – Bölme ayarı: Minimal SPIFFS
+
+- Kod, 1,25 MB'lık kod bölmesinin %88'ini dolduruyordu. Bölme ayarı **Minimal SPIFFS** yapıldı:
+  kod bölmesi 1,9 MB oldu (SmartDesk ≈ %58). SPIFFS 190 KB'a indi; veriler SD karta yazıldığı için kayıp yok.
+- Otomatik derleme de bu ayarla bin üretiyor. Arduino IDE'den yüklerken aynı ayar seçilmeli.
+
+---
+
 ## 13 Aralık 2026 – GitHub deposu ve otomatik derleme
 
 - Proje herkese açık GitHub deposuna taşındı: `omerfatihozdemir3866-cyber/SmartDesk`.
