@@ -1,5 +1,5 @@
 // =============================================================
-//  SmartDesk - DS1302 saat modulu testi (Nebula takimi)
+//  SmartDesk - DS1302 saat modulu testi
 // -------------------------------------------------------------
 //  Baglanti:  VCC -> 3.3V   GND -> GND
 //             CLK -> D13    DAT -> D14    RST -> D15

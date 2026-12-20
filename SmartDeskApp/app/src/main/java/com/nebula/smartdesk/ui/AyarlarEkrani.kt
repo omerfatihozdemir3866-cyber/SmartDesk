@@ -13,7 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoMode
 import androidx.compose.material.icons.rounded.Campaign
 import androidx.compose.material.icons.rounded.Coffee
-import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Straighten
@@ -136,7 +136,7 @@ fun AyarlarEkrani(
         Spacer(Modifier.height(10.dp))
         Kart(Modifier.fillMaxWidth()) {
             Column {
-                BilgiSatiri(Icons.Rounded.Groups, Pembe, "Nebula Takımı", "SmartDesk · Deneyap Takımlar Dönemi 2026")
+                BilgiSatiri(Icons.Rounded.Person, Pembe, "omerfatihozdemir3866-cyber", "SmartDesk · Deneyap Takımlar Dönemi 2026")
                 Spacer(Modifier.height(14.dp))
                 BilgiSatiri(Icons.Rounded.Storage, Turkuaz, "Firebase Realtime Database",
                     FirebaseRepo.DB_URL.removePrefix("https://"))

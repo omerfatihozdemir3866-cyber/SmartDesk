@@ -1,6 +1,6 @@
 # SmartDesk – Akıllı Çalışma Masası
 
-**Takım:** Nebula · **Kategori:** Eğitim Teknolojileri · **Program:** Deneyap Takımlar Dönemi 2026
+**Hazırlayan:** [omerfatihozdemir3866-cyber](https://github.com/omerfatihozdemir3866-cyber) · **Kategori:** Eğitim Teknolojileri · **Program:** Deneyap Takımlar Dönemi 2026
 
 SmartDesk, öğrencilerin daha düzenli ve verimli ders çalışmasına yardım eden akıllı bir masa sistemidir.
 Masa, öğrencinin oturup oturmadığını kendisi algılar, çalışma süresini sayar, zamanı gelince sesli
@@ -104,7 +104,7 @@ Kutu OpenSCAD ile tasarlandı. STL dosyaları, baskı ayarları ve montaj adıml
 3. `SmartDesk/gizli.h.ornek`'i `gizli.h` adıyla kopyala, Firebase adresini yaz. Wi-Fi ağlarını SD karttaki
    `wifi.txt`'ye yaz (örnek: `SD_Kart_Icerigi/wifi.txt.ornek`).
 4. Arduino IDE'de kart olarak **Deneyap Kart v2**'yi, **Araçlar → Partition Scheme** olarak **Minimal SPIFFS**'i seç, `SmartDesk/SmartDesk.ino`'yu yükle.
-5. APK'yı GitHub'da **Actions → son "Derle" çalışması → SmartDesk-APK**'dan indir (şifreli zip, şifre takımda), telefona kur ve aç. Üstte **"Canlı"** yazıyorsa masa ile telefon haberleşiyordur.
+5. APK'yı GitHub'da **Actions → son "Derle" çalışması → SmartDesk-APK**'dan indir (şifreli zip, şifre proje sahibinde), telefona kur ve aç. Üstte **"Canlı"** yazıyorsa masa ile telefon haberleşiyordur.
 
 ## Kullanılan teknolojiler
 
@@ -119,3 +119,7 @@ Kutu OpenSCAD ile tasarlandı. STL dosyaları, baskı ayarları ve montaj adıml
 - Hedef ve rozet sistemi (ör. "7 gün üst üste 2 saat")
 - Birden çok masa / sınıf için öğretmen paneli
 - Masa lambasını ışık seviyesine göre otomatik açan röle
+
+## Lisans
+
+Telif hakkı © 2026 [omerfatihozdemir3866-cyber](https://github.com/omerfatihozdemir3866-cyber). **Tüm hakları saklıdır.** Ayrıntılar için [LICENSE](LICENSE).
