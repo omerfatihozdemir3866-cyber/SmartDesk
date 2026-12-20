@@ -35,7 +35,7 @@ Phone-based timers are distracting because they pull the student back to the pho
 | **Remote on/off** | A red power button at the top of every tab in the app (asks for confirmation) and "Turn on the desk" on the Home tab |
 | **Environment log** | One measurement per minute to the SD card as CSV (opens in Excel) and to Firebase; charts are in the app under History. If the internet drops, the records on the SD card are uploaded later |
 | **Analysis** | Weekly comparison, noise and focus, and the most productive light and temperature range, in the app |
-| **Power-cut recovery** | If the power goes out, the unfinished session stays in memory; the desk offers to continue at start-up |
+| **Power-cut recovery** | If the power goes out, the unfinished session stays on the SD card (or in the board's own memory if there is no card); the desk offers to continue at start-up |
 | **Clock module** | DS1302 with battery: records keep the correct date and time without internet |
 | **Cloud** | Firebase Realtime Database: live status, daily summaries, all sessions |
 | **Android app** | Live timer, remote control, weekly chart, session history, settings; Turkish or English depending on the phone's language |

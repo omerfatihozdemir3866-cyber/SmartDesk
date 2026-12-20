@@ -35,7 +35,7 @@ Telefon tabanlı zamanlayıcılar ise öğrenciyi telefonun başına çağırdı
 | **Uzaktan aç/kapat** | Uygulamada her sekmede üstte duran kırmızı güç tuşu (onay sorar) ve Panel'de "Masayı aç" |
 | **Ortam kaydı** | Dakikada bir ölçüm SD karta CSV olarak (Excel'de açılır) ve Firebase'e; uygulamada Geçmiş → Ortam grafikleri. İnternet kopsa da SD'deki kayıtlar sonradan buluta yüklenir |
 | **Analiz** | Uygulamada haftalık karşılaştırma, gürültü–dikkat ilişkisi, en verimli ışık ve sıcaklık aralığı |
-| **Kesinti kurtarma** | Elektrik kesilirse yarım oturum hafızada kalır; açılışta "Devam? Dokun" |
+| **Kesinti kurtarma** | Elektrik kesilirse yarım oturum SD kartta kalır (SD yoksa kartın hafızasında); açılışta "Devam? Dokun" |
 | **Saat modülü** | DS1302 + pil: internet yokken de kayıtlar doğru tarih/saatle tutulur |
 | **Bulut kaydı** | Firebase Realtime Database: anlık durum, günlük özetler, tüm oturumlar |
 | **Android uygulaması** | Canlı zamanlayıcı, uzaktan kontrol, haftalık grafik, oturum geçmişi, ayarlar; telefonun diline göre Türkçe ya da İngilizce |

@@ -28,8 +28,10 @@ void oturumIstatistikSifirla() {
 }
 
 // ------------------------------------------------------------------
-//  Elektrik kesintisi kurtarma: calisirken oturum her 15 sn'de kartin
-//  kalici hafizasina (NVS, SD gerekmez) yazilir, oturum bitince silinir.
+//  Elektrik kesintisi kurtarma: calisirken oturum her 15 sn'de SD karta
+//  yazilir, oturum bitince silinir. Iki dosya sirayla kullanilir: elektrik
+//  tam yazarken kesilirse o dosya bozulur, bir onceki kayit saglam kalir.
+//  SD kart yoksa ya da yazilamazsa kartin kalici hafizasi (NVS) kullanilir.
 // ------------------------------------------------------------------
 #define KURTARMA_SIHIR   0x5D0E5D01
 #define KURTARMA_YAZ_SN  15
@@ -44,44 +46,120 @@ struct KurtarmaKaydi {
   uint32_t sicakSayac;
   int32_t  oturumGurultu;
   int64_t  oturumBaslangic;
+  uint32_t sira;       // her yazmada artar: en buyuk olan en yeni kayit
+  uint32_t kontrol;    // yarim yazilmis kaydi ayirt etmek icin
 };
+const char *KURTARMA_DOSYA[2] = { "/log/kesinti_a.bin", "/log/kesinti_b.bin" };
 Preferences hafiza;
 KurtarmaKaydi bekleyenKurtarma;
 bool kurtarmaBekliyor = false;     // acilista "Devam?" sorusu ekranda
 unsigned long kurtarmaBitis = 0;
-bool kurtarmaKayitli = false;      // hafizada kayit var
+bool kurtarmaKayitli = false;      // bu oturumun kaydi var
+bool kurtarmaSdde = false;         // SD kartta silinecek kayit var
+bool kurtarmaNvsde = false;        // kalici hafizada silinecek kayit var
+uint32_t kurtarmaSira = 0;
 uint8_t kurtarmaSayac = 0;
 uint8_t kurtarmaSonMod = 255;
 
+uint32_t kurtarmaKontrol(const KurtarmaKaydi &k) {
+  uint32_t h = 2166136261UL;       // FNV-1a
+  const uint8_t *b = (const uint8_t *)&k;
+  for (size_t i = 0; i < offsetof(KurtarmaKaydi, kontrol); i++) h = (h ^ b[i]) * 16777619UL;
+  return h;
+}
+
+bool kurtarmaGecerli(const KurtarmaKaydi &k) {
+  return k.sihir == KURTARMA_SIHIR && k.kontrol == kurtarmaKontrol(k);
+}
+
+bool kurtarmaSdyeYaz(const KurtarmaKaydi &k) {
+  if (!sdVar) return false;
+  xSemaphoreTake(sdKilit, portMAX_DELAY);
+  File f = SD_MMC.open(KURTARMA_DOSYA[k.sira % 2], FILE_WRITE);
+  bool ok = (bool)f;
+  if (ok) {
+    ok = f.write((const uint8_t *)&k, sizeof(k)) == sizeof(k);
+    f.close();
+  }
+  if (!ok) {
+    Serial.println("[Kurtarma] SD'ye yazilamadi, kartin hafizasi kullanilacak");
+    sdVar = false;
+    SD_MMC.end();
+  }
+  xSemaphoreGive(sdKilit);
+  return ok;
+}
+
 void kurtarmaYaz() {
-  KurtarmaKaydi k = { KURTARMA_SIHIR, (uint8_t)d.mod, d.manuelDuraklatma,
-                      d.kalanSn, d.hedefSn, d.oturumSn, isikToplam, isikSayac,
-                      sicakToplam, sicakSayac, oturumGurultu, (int64_t)oturumBaslangic };
-  hafiza.putBytes("oturum", &k, sizeof(k));
+  KurtarmaKaydi k;
+  memset(&k, 0, sizeof(k));
+  k.sihir = KURTARMA_SIHIR;
+  k.mod = d.mod;
+  k.manuel = d.manuelDuraklatma;
+  k.kalanSn = d.kalanSn; k.hedefSn = d.hedefSn; k.oturumSn = d.oturumSn;
+  k.isikToplam = isikToplam; k.isikSayac = isikSayac;
+  k.sicakToplam = sicakToplam; k.sicakSayac = sicakSayac;
+  k.oturumGurultu = oturumGurultu;
+  k.oturumBaslangic = (int64_t)oturumBaslangic;
+  k.sira = ++kurtarmaSira;
+  k.kontrol = kurtarmaKontrol(k);
+
+  if (kurtarmaSdyeYaz(k)) {
+    kurtarmaSdde = true;
+    if (kurtarmaNvsde) { hafiza.remove("oturum"); kurtarmaNvsde = false; }
+  } else {
+    hafiza.putBytes("oturum", &k, sizeof(k));
+    kurtarmaNvsde = true;
+  }
   kurtarmaKayitli = true;
   kurtarmaSonMod = d.mod;
   kurtarmaSayac = 0;
 }
 
+// Oturum yokken her saniye de cagrilir: SD cikarilmissa takilinca silinir
 void kurtarmaSil() {
-  if (!kurtarmaKayitli) return;
-  hafiza.remove("oturum");
+  if (kurtarmaNvsde) { hafiza.remove("oturum"); kurtarmaNvsde = false; }
+  if (kurtarmaSdde && sdVar) {
+    xSemaphoreTake(sdKilit, portMAX_DELAY);
+    for (const char *yol : KURTARMA_DOSYA)
+      if (SD_MMC.exists(yol)) SD_MMC.remove(yol);
+    xSemaphoreGive(sdKilit);
+    kurtarmaSdde = false;
+  }
   kurtarmaKayitli = false;
   kurtarmaSonMod = 255;
 }
 
-// Kurulumda: hafizada yarim oturum var mi?
+// Kurulumda: yarim oturum var mi? SD'deki ve hafizadaki kayitlardan en yenisi alinir
 void kurtarmaOku() {
-  KurtarmaKaydi k;
-  if (hafiza.getBytesLength("oturum") != sizeof(k)) return;
-  hafiza.getBytes("oturum", &k, sizeof(k));
+  KurtarmaKaydi k, enYeni;
+  bool bulundu = false;
+  if (sdVar) {
+    xSemaphoreTake(sdKilit, portMAX_DELAY);
+    for (const char *yol : KURTARMA_DOSYA) {
+      if (!SD_MMC.exists(yol)) continue;
+      kurtarmaSdde = true;
+      File f = SD_MMC.open(yol, FILE_READ);
+      bool tam = f && f.size() == sizeof(k) && f.read((uint8_t *)&k, sizeof(k)) == sizeof(k);
+      if (f) f.close();
+      if (tam && kurtarmaGecerli(k) && (!bulundu || k.sira > enYeni.sira)) { enYeni = k; bulundu = true; }
+    }
+    xSemaphoreGive(sdKilit);
+  }
+  if (hafiza.isKey("oturum")) {
+    kurtarmaNvsde = true;
+    if (hafiza.getBytesLength("oturum") == sizeof(k) &&
+        hafiza.getBytes("oturum", &k, sizeof(k)) == sizeof(k) &&
+        kurtarmaGecerli(k) && (!bulundu || k.sira > enYeni.sira)) { enYeni = k; bulundu = true; }
+  }
+  if (!bulundu || enYeni.oturumSn < 60) { kurtarmaSil(); return; }   // yok, bozuk ya da cok kisa
   kurtarmaKayitli = true;
-  if (k.sihir != KURTARMA_SIHIR || k.oturumSn < 60) { kurtarmaSil(); return; }   // bozuk ya da cok kisa
-  bekleyenKurtarma = k;
+  kurtarmaSira = enYeni.sira;
+  bekleyenKurtarma = enYeni;
   kurtarmaBekliyor = true;
   kurtarmaBitis = millis() + KURTARMA_SORU_MS;
   Serial.printf("[Kurtarma] Yarim kalan oturum bulundu: %lu dk. Devam icin dokun.\n",
-                (unsigned long)(k.oturumSn / 60));
+                (unsigned long)(enYeni.oturumSn / 60));
 }
 
 void oturumKaydet(bool tamamlandi) {
@@ -189,13 +267,13 @@ void kurtarmaVazgec() {
   sicakToplam = k.sicakToplam; sicakSayac = k.sicakSayac;
   oturumGurultu = k.oturumGurultu;
   oturumBaslangic = (time_t)k.oturumBaslangic;
-  oturumKaydet(false);           // hafizadaki kaydi da siler
+  oturumKaydet(false);           // kesinti kaydini da siler
   beklemeyeDon();
   mesajGoster("Oturum kaydedildi");
   Serial.println("[Kurtarma] Devam edilmedi, oturum gecmise yazildi");
 }
 
-// Her saniye: calisirken hafizadaki kaydi taze tut, soru suresi dolduysa vazgec
+// Her saniye: calisirken kesinti kaydini taze tut, soru suresi dolduysa vazgec
 void kurtarmaGuncelle() {
   if (kurtarmaBekliyor) {
     if ((long)(millis() - kurtarmaBitis) >= 0) kurtarmaVazgec();

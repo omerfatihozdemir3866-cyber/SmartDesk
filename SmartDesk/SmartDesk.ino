@@ -22,7 +22,8 @@
      Ayni dakikalik ozet Firebase'e de gider: uygulamada Gecmis > Ortam grafikleri.
      Internet kopsa bile SD'deki kayitlar baglanti gelince buluta yuklenir
      (/log/senk.txt nereye kadar yuklendigini tutar).
-   - Elektrik kesilirse yarim kalan calisma oturumu kartin hafizasinda kalir;
+   - Elektrik kesilirse yarim kalan calisma oturumu SD kartta kalir
+     (SD yoksa kartin kendi hafizasinda);
      acilista LCD "Devam? Dokun" der. Dokunursan kaldigin yerden devam eder,
      30 sn dokunmazsan oturum "yarida kaldi" olarak gecmise yazilir.
 
