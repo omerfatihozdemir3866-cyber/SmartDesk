@@ -89,10 +89,25 @@ The box was designed in OpenSCAD. STL files, print settings and assembly steps: 
 
 1. Wire the circuit according to the table in [docs/DONANIM.md](docs/DONANIM.md).
 2. Test all sensors with `DeneyapProje/DeneyapProje.ino`.
-3. Copy `SmartDesk/gizli.h.ornek` as `gizli.h` and enter your Firebase address. Put your Wi-Fi networks in
+3. Create your own free Firebase project, see [Firebase setup](#firebase-setup).
+4. Copy `SmartDesk/gizli.h.ornek` as `gizli.h` and enter your Firebase details. Put your Wi-Fi networks in
    `wifi.txt` on the SD card (example: `SD_Kart_Icerigi/wifi.txt.ornek`).
-4. In the Arduino IDE select the **Deneyap Kart v2** board and **Tools → Partition Scheme → Minimal SPIFFS**, then upload `SmartDesk/SmartDesk.ino`.
-5. Download the APK from **Actions → latest "Derle" run → SmartDesk-APK** (password-protected zip; the project owner has the password) and install it. If it says **"Live"** at the top, the desk and the phone are connected.
+5. In the Arduino IDE select the **Deneyap Kart v2** board and **Tools → Partition Scheme → Minimal SPIFFS**, then upload `SmartDesk/SmartDesk.ino`.
+6. Sign in to GitHub, download the APK from **Actions → latest "Derle" run → SmartDesk-APK-genel** and install it. On first launch, enter your Firebase details and sign in. If it says **"Live"** at the top, the desk and the phone are connected.
+
+## Firebase setup
+
+There is no shared server: everyone who builds the desk uses their own free Firebase project, and nobody else can see the data.
+
+1. In the [Firebase console](https://console.firebase.google.com) create a project, then **Build → Realtime Database → Create Database** in **locked mode**. Copy the database URL.
+2. In **Rules**, replace everything with [`firebase/database.rules.json`](firebase/database.rules.json) and publish.
+3. In **Build → Authentication**, enable **Email/Password** and add two users, one for the desk and one for the phone. The addresses can be made up (e.g. `desk@smartdesk.local`); choose new, long passwords without `"` or `\`. Under **Settings → User actions**, turn off sign-up.
+4. In **Realtime Database → Data**, add `yetkiler/<desk user UID>` = `"masa"` and `yetkiler/<phone user UID>` = `"uygulama"`. These exact words are the roles used by the rules.
+5. Copy the **Web API key** from **Project settings → General**.
+6. Desk: fill in `FIREBASE_URL`, `FIREBASE_API_KEY`, `MASA_EPOSTA` (desk email) and `MASA_SIFRE` (desk password) in `SmartDesk/gizli.h`.
+7. Phone: enter the database URL and API key on first launch, then sign in with the phone user.
+
+To check, open `<database URL>/smartdesk/durum.json` in a browser: it must say `Permission denied`.
 
 ## Technologies
 

@@ -19,8 +19,6 @@ import java.net.URLEncoder
  * Canlı veri için Firebase'in "Server-Sent Events" akışı kullanılır.
  */
 object FirebaseRepo {
-    // Adres depoda yazmaz: local.properties'teki firebase.url ya da derlemede FIREBASE_URL ortam değişkeni
-    val DB_URL: String = com.smartdesk.app.BuildConfig.FIREBASE_URL
     private const val KOK = "/smartdesk"
 
     sealed interface Olay {
@@ -31,9 +29,9 @@ object FirebaseRepo {
 
     /** İsteğin tam adresi; giriş gerekiyorsa kimliği ekler. Kimlik alınamazsa null. */
     private suspend fun adres(yol: String, sorgu: String = ""): URL? {
-        if (!Kimlik.gerekli) return URL("$DB_URL$KOK/$yol.json$sorgu")
+        if (!Kimlik.gerekli) return URL("${Sunucu.url}$KOK/$yol.json$sorgu")
         val jeton = Kimlik.jetonAl() ?: return null
-        return URL("$DB_URL$KOK/$yol.json" + (if (sorgu.isEmpty()) "?" else "$sorgu&") + "auth=$jeton")
+        return URL("${Sunucu.url}$KOK/$yol.json" + (if (sorgu.isEmpty()) "?" else "$sorgu&") + "auth=$jeton")
     }
 
     /** /smartdesk/{yol} düğümünü canlı dinler; bağlantı koparsa yeniden bağlanır. */

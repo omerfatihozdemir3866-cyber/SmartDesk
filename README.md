@@ -91,7 +91,7 @@ Kutu OpenSCAD ile tasarlandı. STL dosyaları, baskı ayarları ve montaj adıml
 | [`firebase/`](firebase/) | Veritabanı güvenlik kuralları ve testleri |
 | [`SmartDeskApp/`](SmartDeskApp/) | Android uygulamasının kaynak kodu (Kotlin + Jetpack Compose) |
 | [`Kutu/`](Kutu/) | 3D baskı kutusu: OpenSCAD tasarımı, STL dosyaları, parça ölçüleri, montaj kılavuzu |
-| `SmartDesk.apk` | Telefona kurulabilir uygulama (depoda yok; GitHub Actions çıktısından indirilir) |
+| `SmartDesk-genel.apk` | Herkesin kurabileceği uygulama (depoda yok; GitHub Actions çıktısından indirilir) |
 | [`.github/workflows/derle.yml`](.github/workflows/derle.yml) | Otomatik derleme: her gönderimde kart kodları ve APK |
 | [`SECURITY.md`](SECURITY.md) | Gizli bilgilerin nerede durduğu, güvenlik kuralları |
 | [`docs/DONANIM.md`](docs/DONANIM.md) | Malzeme listesi, bağlantı şeması, montaj notları |
@@ -104,10 +104,11 @@ Kutu OpenSCAD ile tasarlandı. STL dosyaları, baskı ayarları ve montaj adıml
 
 1. Devreyi [docs/DONANIM.md](docs/DONANIM.md)'deki tabloya göre kur.
 2. Önce `DeneyapProje/DeneyapProje.ino` ile bütün sensörleri test et.
-3. `SmartDesk/gizli.h.ornek`'i `gizli.h` adıyla kopyala, Firebase adresini yaz. Wi-Fi ağlarını SD karttaki
+3. Kendi ücretsiz Firebase projeni aç: [adım adım rehber](docs/FIREBASE.md#sıfırdan-kurulum). Veriler yalnızca senin projende durur.
+4. `SmartDesk/gizli.h.ornek`'i `gizli.h` adıyla kopyala, Firebase bilgilerini yaz. Wi-Fi ağlarını SD karttaki
    `wifi.txt`'ye yaz (örnek: `SD_Kart_Icerigi/wifi.txt.ornek`).
-4. Arduino IDE'de kart olarak **Deneyap Kart v2**'yi, **Araçlar → Partition Scheme** olarak **Minimal SPIFFS**'i seç, `SmartDesk/SmartDesk.ino`'yu yükle.
-5. APK'yı GitHub'da **Actions → son "Derle" çalışması → SmartDesk-APK**'dan indir (şifreli zip, şifre proje sahibinde), telefona kur ve aç. Üstte **"Canlı"** yazıyorsa masa ile telefon haberleşiyordur.
+5. Arduino IDE'de kart olarak **Deneyap Kart v2**'yi, **Araçlar → Partition Scheme** olarak **Minimal SPIFFS**'i seç, `SmartDesk/SmartDesk.ino`'yu yükle.
+6. APK'yı GitHub'a giriş yapıp **Actions → son "Derle" çalışması → SmartDesk-APK-genel**'den indir, telefona kur. İlk açılışta kendi Firebase bilgilerini yaz ve giriş yap. Üstte **"Canlı"** yazıyorsa masa ile telefon haberleşiyordur.
 
 ## Kullanılan teknolojiler
 

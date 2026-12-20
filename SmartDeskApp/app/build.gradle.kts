@@ -18,17 +18,19 @@ android {
         versionName = "1.2.0"
 
         // Firebase adresi depoya konmaz: önce FIREBASE_URL ortam değişkeni (GitHub Actions),
-        // yoksa local.properties'teki firebase.url okunur.
+        // yoksa local.properties'teki firebase.url okunur. "-Pgenel" ile ikisi de yok sayılır:
+        // uygulama ilk açılışta adresi sorar, böylece aynı APK'yı herkes kendi projesiyle kullanır.
+        val genel = project.hasProperty("genel")
         val yerel = Properties().apply {
             val f = rootProject.file("local.properties")
             if (f.exists()) f.inputStream().use { load(it) }
         }
-        val firebaseUrl = System.getenv("FIREBASE_URL") ?: yerel.getProperty("firebase.url") ?: ""
-        if (firebaseUrl.isBlank()) logger.warn("UYARI: Firebase adresi yok (FIREBASE_URL / firebase.url)")
+        val firebaseUrl = if (genel) "" else System.getenv("FIREBASE_URL") ?: yerel.getProperty("firebase.url") ?: ""
+        if (firebaseUrl.isBlank()) logger.lifecycle("Genel APK: Firebase adresi ilk açılışta sorulacak")
         buildConfigField("String", "FIREBASE_URL", "\"$firebaseUrl\"")
 
         // Boşsa uygulama giriş istemez (kurallar kapatılmadan önceki düzen)
-        val apiKey = System.getenv("FIREBASE_API_KEY") ?: yerel.getProperty("firebase.apiKey") ?: ""
+        val apiKey = if (firebaseUrl.isBlank()) "" else System.getenv("FIREBASE_API_KEY") ?: yerel.getProperty("firebase.apiKey") ?: ""
         buildConfigField("String", "FIREBASE_API_KEY", "\"$apiKey\"")
     }
 

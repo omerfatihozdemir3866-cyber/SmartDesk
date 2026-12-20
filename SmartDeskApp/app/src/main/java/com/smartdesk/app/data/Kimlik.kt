@@ -1,6 +1,5 @@
 package com.smartdesk.app.data
 
-import com.smartdesk.app.BuildConfig
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
@@ -17,13 +16,13 @@ enum class GirisSonucu { TAMAM, HATALI_BILGI, COK_DENEME, AG_YOK, SUNUCU }
 
 /**
  * Firebase Authentication (e-posta + şifre), REST ile.
- * Derlemede FIREBASE_API_KEY yoksa giriş istenmez, istekler kimliksiz gider.
+ * Adresle derlenmiş APK'da API anahtarı yoksa giriş istenmez, istekler kimliksiz gider.
  * Şifre hiçbir yere kaydedilmez; yalnızca yenileme anahtarı şifreli saklanır.
  */
 object Kimlik {
-    val gerekli: Boolean = BuildConfig.FIREBASE_API_KEY.isNotBlank()
+    val gerekli: Boolean get() = Sunucu.apiKey.isNotBlank()
 
-    private val _girisli = MutableStateFlow(!gerekli)
+    private val _girisli = MutableStateFlow(Sunucu.gomulu && !gerekli)
     val girisli: StateFlow<Boolean> = _girisli.asStateFlow()
 
     private var depo: JetonDeposu? = null
@@ -36,7 +35,7 @@ object Kimlik {
 
     fun baslat(d: JetonDeposu) {
         depo = d
-        if (!gerekli) return
+        if (!gerekli) return    // kurulum yapılmamış ya da giriş kullanılmıyor
         yenileme = d.oku()
         _girisli.value = yenileme != null
     }
@@ -44,7 +43,7 @@ object Kimlik {
     suspend fun giris(eposta: String, sifre: String): GirisSonucu = kilit.withLock {
         val govde = JSONObject().put("email", eposta.trim()).put("password", sifre).put("returnSecureToken", true)
         val (kod, metin) = gonder(
-            "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${BuildConfig.FIREBASE_API_KEY}",
+            "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${Sunucu.apiKey}",
             "application/json", govde.toString()
         ) ?: return@withLock GirisSonucu.AG_YOK
         val o = if (kod == 200) oturumCoz(metin, "idToken", "refreshToken", "expiresIn") else null
@@ -59,7 +58,7 @@ object Kimlik {
         yenileme = null
         jetonBitis = 0L
         depo?.yaz(null)
-        _girisli.value = !gerekli
+        _girisli.value = Sunucu.gomulu && !gerekli
     }
 
     /** Geçerli kimlik; alınamazsa null. Süresi 5 dk'dan az kaldıysa yeniler. */
@@ -67,7 +66,7 @@ object Kimlik {
         if (System.currentTimeMillis() < jetonBitis) jeton?.let { return@withLock it }
         val y = yenileme ?: return@withLock null
         val (kod, metin) = gonder(
-            "https://securetoken.googleapis.com/v1/token?key=${BuildConfig.FIREBASE_API_KEY}",
+            "https://securetoken.googleapis.com/v1/token?key=${Sunucu.apiKey}",
             "application/x-www-form-urlencoded",
             "grant_type=refresh_token&refresh_token=" + URLEncoder.encode(y, "UTF-8")
         ) ?: return@withLock null

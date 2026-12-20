@@ -14,6 +14,7 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 - **İngilizce:** uygulama (sürüm 1.1.0) telefonun diline göre Türkçe ya da İngilizce açılıyor; `README.en.md` eklendi.
 - **STL:** depodaki gövde, 14 Aralık 2026'da basılan sürüm. Breadboard kullanmayanlar için düz tabanlı gövde eklendi (henüz basılmadı).
 - **Güvenlik:** Firebase girişi (masa ve uygulama için ayrı hesap), alan denetimli kurallar, kartta sertifika doğrulaması.
+- **Herkes için APK:** adres içermeyen genel APK ilk açılışta kullanıcının kendi Firebase projesini sorar; sıfırdan Firebase rehberi yazıldı.
 - **Mimari:** kart kodu tek dosyadan 14 modüle bölündü; uygulamaya ve Firebase kurallarına otomatik testler eklendi.
 - **Paket adı:** uygulamanın paket adı `com.smartdesk.app` oldu; telefondaki eski uygulama elle silinmeli.
 - **APK imzası:** GitHub derlemesi artık hep aynı anahtarla imzalıyor.

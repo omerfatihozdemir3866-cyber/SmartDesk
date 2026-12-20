@@ -1,8 +1,10 @@
 package com.smartdesk.app.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,6 +26,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import com.smartdesk.app.R
 import com.smartdesk.app.data.GirisSonucu
 import com.smartdesk.app.data.Kimlik
+import com.smartdesk.app.data.Sunucu
 import com.smartdesk.app.ui.theme.Arkaplan
 import com.smartdesk.app.ui.theme.Kirmizi
 import com.smartdesk.app.ui.theme.Mavi
@@ -77,6 +81,37 @@ fun GirisEkrani() {
         }
     }
 
+    KarsilamaDuzeni(R.string.g_aciklama) {
+        OutlinedTextField(
+            value = eposta, onValueChange = { eposta = it },
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text(yazi(R.string.g_eposta)) }, singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
+        )
+        Spacer(Modifier.height(12.dp))
+        OutlinedTextField(
+            value = sifre, onValueChange = { sifre = it },
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text(yazi(R.string.g_sifre)) }, singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { gir() }),
+        )
+        HataYazisi(hata)
+        Spacer(Modifier.height(22.dp))
+        AnaDugme(if (bekliyor) R.string.g_bekle else R.string.g_gir, hazir) { gir() }
+        if (!Sunucu.gomulu) {
+            Spacer(Modifier.height(8.dp))
+            TextButton(onClick = { Sunucu.degistir() }, enabled = !bekliyor) {
+                Text(yazi(R.string.kr_degistir), color = MetinIkinci)
+            }
+        }
+    }
+}
+
+/** Giriş ve kurulum ekranlarının ortak düzeni: simge, ad, açıklama, altında form. */
+@Composable
+internal fun KarsilamaDuzeni(@StringRes aciklama: Int, form: @Composable ColumnScope.() -> Unit) {
     Column(
         Modifier
             .fillMaxSize()
@@ -100,37 +135,29 @@ fun GirisEkrani() {
         Text("SmartDesk", style = MaterialTheme.typography.headlineMedium, color = MetinAna)
         Spacer(Modifier.height(6.dp))
         Text(
-            yazi(R.string.g_aciklama), style = MaterialTheme.typography.bodyMedium,
+            yazi(aciklama), style = MaterialTheme.typography.bodyMedium,
             color = MetinIkinci, textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(28.dp))
-        OutlinedTextField(
-            value = eposta, onValueChange = { eposta = it },
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text(yazi(R.string.g_eposta)) }, singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
-        )
-        Spacer(Modifier.height(12.dp))
-        OutlinedTextField(
-            value = sifre, onValueChange = { sifre = it },
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text(yazi(R.string.g_sifre)) }, singleLine = true,
-            visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { gir() }),
-        )
-        hata?.let {
-            Spacer(Modifier.height(12.dp))
-            Text(yazi(it), color = Kirmizi, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
-        }
-        Spacer(Modifier.height(22.dp))
-        Button(
-            onClick = { gir() }, enabled = hazir,
-            modifier = Modifier.fillMaxWidth().height(52.dp),
-            shape = RoundedCornerShape(16.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Mor, contentColor = Color.White),
-        ) {
-            Text(yazi(if (bekliyor) R.string.g_bekle else R.string.g_gir))
-        }
+        form()
+    }
+}
+
+@Composable
+internal fun HataYazisi(@StringRes hata: Int?) {
+    if (hata == null) return
+    Spacer(Modifier.height(12.dp))
+    Text(yazi(hata), color = Kirmizi, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+}
+
+@Composable
+internal fun AnaDugme(@StringRes metin: Int, etkin: Boolean, tikla: () -> Unit) {
+    Button(
+        onClick = tikla, enabled = etkin,
+        modifier = Modifier.fillMaxWidth().height(52.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = Mor, contentColor = Color.White),
+    ) {
+        Text(yazi(metin))
     }
 }

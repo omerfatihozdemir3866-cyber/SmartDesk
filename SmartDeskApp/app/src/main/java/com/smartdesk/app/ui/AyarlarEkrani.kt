@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import com.smartdesk.app.R
 import com.smartdesk.app.data.Ayarlar
 import com.smartdesk.app.data.Kimlik
+import com.smartdesk.app.data.Sunucu
 import com.smartdesk.app.ui.theme.Amber
 import com.smartdesk.app.ui.theme.Indigo
 import com.smartdesk.app.ui.theme.Mavi
@@ -145,6 +146,9 @@ fun AyarlarEkrani(
                 if (Kimlik.gerekli) {
                     Spacer(Modifier.height(6.dp))
                     TextButton(onClick = cikis) { Text(yazi(R.string.g_cikis), color = MetinIkinci) }
+                }
+                if (!Sunucu.gomulu) {
+                    TextButton(onClick = { Sunucu.degistir() }) { Text(yazi(R.string.kr_degistir), color = MetinIkinci) }
                 }
             }
         }
