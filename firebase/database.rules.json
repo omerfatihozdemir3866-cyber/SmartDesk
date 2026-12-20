@@ -1,0 +1,90 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "smartdesk": {
+      ".read": "auth != null && root.child('yetkiler').child(auth.uid).exists()",
+      "durum": {
+        ".write": "auth != null && root.child('yetkiler').child(auth.uid).val() === 'masa'",
+        ".validate": "newData.hasChildren(['mod', 'guncelleme'])",
+        "mod": { ".validate": "newData.isString() && newData.val().matches(/^(BEKLEME|CALISMA|DURAKLADI|MOLA|KAPALI)$/)" },
+        "masada": { ".validate": "newData.isBoolean()" },
+        "hareket": { ".validate": "newData.isBoolean()" },
+        "kalanSn": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "hedefSn": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "oturumSn": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "bugunCalismaSn": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "bugunMola": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "bugunOturum": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "isik": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+        "isikHam": { ".validate": "newData.isNumber()" },
+        "sicaklik": { ".validate": "newData.isNumber()" },
+        "nem": { ".validate": "newData.isNumber()" },
+        "gurultu": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "mesafe": { ".validate": "newData.isNumber()" },
+        "guncelleme": { ".validate": "newData.isNumber() && newData.val() <= now" },
+        "$diger": { ".validate": false }
+      },
+      "kontrol": {
+        "ayarlar": {
+          ".write": "auth != null && (root.child('yetkiler').child(auth.uid).val() === 'uygulama' || (root.child('yetkiler').child(auth.uid).val() === 'masa' && !data.exists()))",
+          ".validate": "newData.hasChildren(['calismaDk', 'molaDk', 'mesafeCm', 'buzzer', 'otoBaslat'])",
+          "calismaDk": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 180" },
+          "molaDk": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 60" },
+          "mesafeCm": { ".validate": "newData.isNumber() && newData.val() >= 10 && newData.val() <= 300" },
+          "buzzer": { ".validate": "newData.isBoolean()" },
+          "otoBaslat": { ".validate": "newData.isBoolean()" },
+          "$diger": { ".validate": false }
+        },
+        "komut": {
+          ".write": "auth != null && root.child('yetkiler').child(auth.uid).val() === 'uygulama'",
+          ".validate": "newData.hasChildren(['komutId', 'islem'])",
+          "komutId": { ".validate": "newData.isNumber()" },
+          "islem": { ".validate": "newData.isString() && newData.val().matches(/^(baslat|duraklat|devam|mola|atla|sifirla|bip|kapat|ac)$/)" },
+          "$diger": { ".validate": false }
+        }
+      },
+      "gunluk": {
+        "$tarih": {
+          ".write": "auth != null && root.child('yetkiler').child(auth.uid).val() === 'masa' && newData.exists()",
+          ".validate": "$tarih.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && newData.hasChildren(['calismaSn', 'molaSayisi', 'oturumSayisi'])",
+          "calismaSn": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "molaSayisi": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "oturumSayisi": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "$diger": { ".validate": false }
+        }
+      },
+      "olcumler": {
+        "$tarih": {
+          ".validate": "$tarih.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)",
+          "$saat": {
+            ".write": "auth != null && root.child('yetkiler').child(auth.uid).val() === 'masa' && newData.exists()",
+            ".validate": "$saat.matches(/^[0-9]{2}:[0-9]{2}$/) && newData.hasChildren(['mod'])",
+            "mod": { ".validate": "newData.isString() && newData.val().length < 16" },
+            "masadaSn": { ".validate": "newData.isNumber()" },
+            "isik": { ".validate": "newData.isNumber()" },
+            "sicaklik": { ".validate": "newData.isNumber()" },
+            "nem": { ".validate": "newData.isNumber()" },
+            "gurultu": { ".validate": "newData.isNumber()" },
+            "mesafe": { ".validate": "newData.isNumber()" },
+            "$diger": { ".validate": false }
+          }
+        }
+      },
+      "oturumlar": {
+        "$id": {
+          ".write": "auth != null && root.child('yetkiler').child(auth.uid).val() === 'masa' && !data.exists()",
+          ".validate": "newData.hasChildren(['sureSn', 'tamamlandi', 'bitis'])",
+          "sureSn": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "tamamlandi": { ".validate": "newData.isBoolean()" },
+          "ortIsik": { ".validate": "newData.isNumber()" },
+          "ortSicaklik": { ".validate": "newData.isNumber()" },
+          "gurultu": { ".validate": "newData.isNumber()" },
+          "baslangic": { ".validate": "newData.isNumber()" },
+          "bitis": { ".validate": "newData.isNumber()" },
+          "$diger": { ".validate": false }
+        }
+      }
+    }
+  }
+}

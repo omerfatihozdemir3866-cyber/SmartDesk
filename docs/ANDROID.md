@@ -1,9 +1,9 @@
 # SmartDesk Android uygulaması
 
-- **Paket adı:** `com.smartdesk.app` · **Sürüm:** 1.1.0
+- **Paket adı:** `com.smartdesk.app` · **Sürüm:** 1.2.0
 - **En düşük Android:** 8.0 (API 26) · **Hedef:** Android 14 (API 34)
 - **Teknoloji:** Kotlin, Jetpack Compose, Material 3, koyu tema
-- **Kurulum dosyası:** GitHub'da **Actions → son "Derle" çalışması → SmartDesk-APK** (şifreli zip, şifre proje sahibinde)
+- **Kurulum dosyası:** GitHub'da **Actions → son "Derle" çalışması → SmartDesk-APK-genel** ([ayrıntı](#apk))
 - **Dil:** telefon Türkçeyse Türkçe, başka bir dildeyse İngilizce açılır. Android 13 ve üstünde telefonun uygulama ayarlarından ayrıca seçilebilir. Metinler: `res/values-tr` (Türkçe), `res/values` (İngilizce).
 
 ## Ekranlar
@@ -49,7 +49,15 @@ Uygulama Firebase SDK'sı veya `google-services.json` kullanmaz. Doğrudan REST 
   koparsa 3 sn sonra yeniden bağlanır.
 - Komut ve ayarlar `PUT` ile yazılır; geçmiş `orderBy="$key"&limitToLast=N` sorgularıyla okunur.
 
-Veritabanı adresi kodda yazmaz: `local.properties`'teki `firebase.url` satırından derleme sırasında alınır.
+Veritabanı adresi kodda yazmaz. Genel APK ilk açılışta kullanıcının kendi adresini ve Web API anahtarını sorar;
+sonradan Ayarlar → Hakkında → **Firebase projesini değiştir** ile değiştirilebilir.
+
+## APK
+
+| APK | Adres | Nereden |
+|---|---|---|
+| **Genel** (`SmartDesk-genel.apk`) | İlk açılışta sorulur; herkes kullanabilir | GitHub (giriş yapmış olarak) **Actions → son "Derle" çalışması → SmartDesk-APK-genel**, ya da `gradle assembleRelease -Pgenel` |
+| **Kişisel** | APK'nın içinde; yalnızca adres sahibi kullanmalı | `local.properties`'e `firebase.url=...` ve `firebase.apiKey=...` yazıp `gradle assembleRelease` |
 
 ## Kod yapısı
 
@@ -58,8 +66,13 @@ SmartDeskApp/app/src/main/java/com/smartdesk/app/
 ├── MainActivity.kt          ← üst bar, alt menü, sekmeler
 ├── data/
 │   ├── Models.kt            ← Durum, Ayarlar, Gunluk, Oturum
+│   ├── Sunucu.kt            ← hangi Firebase projesine bağlanılacağı
+│   ├── Kimlik.kt            ← Firebase girişi
+│   ├── SifreliDepo.kt       ← oturum anahtarını şifreli saklar
 │   └── FirebaseRepo.kt      ← REST + canlı akış, JSON ağaç güncelleme
 └── ui/
+    ├── KurulumEkrani.kt     ← ilk açılış: adres ve API anahtarı
+    ├── GirisEkrani.kt
     ├── MainViewModel.kt     ← ekran durumu (StateFlow)
     ├── PanelEkrani.kt
     ├── GecmisEkrani.kt
@@ -86,6 +99,6 @@ Android Studio ile açmak için `SmartDeskApp` klasörünü açmak yeterlidir.
 
 ## Telefona kurma
 
-1. `SmartDesk.apk`'yı telefona gönder (USB, Drive, WhatsApp vb.).
+1. `SmartDesk-genel.apk`'yı telefona gönder (USB, Drive, WhatsApp vb.).
 2. Dosyaya dokun; "bilinmeyen kaynaklardan yükleme" izni istenirse ver.
 3. Uygulamayı aç; masa açıksa birkaç saniye içinde üstte **Canlı** yazar.

@@ -9,6 +9,8 @@ Masa, öğrencinin oturup oturmadığını kendisi algılar, çalışma süresin
 uyarıyla mola verdirir ve ortamın çalışmaya uygun olup olmadığını (ışık, sıcaklık, nem, gürültü) ölçer.
 Bütün veriler buluta (Firebase) kaydedilir ve Android uygulamasından canlı izlenir.
 
+> 🛠️ **Kendi SmartDesk'ini yapmak ister misin?** Baştan sona adım adım: **[Kurulum rehberi](docs/KURULUM.md)**
+
 ---
 
 ## Problem
@@ -88,25 +90,22 @@ Kutu OpenSCAD ile tasarlandı. STL dosyaları, baskı ayarları ve montaj adıml
 | [`SmartDesk/`](SmartDesk/) | Asıl kart yazılımı (`SmartDesk.ino`); gizli bilgiler `gizli.h`'de (depoda yok, örnek: `gizli.h.ornek`) |
 | `SaatTest/`, `SaatAyarla/`, `SDKartTest/` | DS1302 saat modülü ve SD kart test kodları |
 | [`DeneyapProje/`](DeneyapProje/) | Sensör test sketch'i: tüm sensörleri tek tek denemek için |
+| [`firebase/`](firebase/) | Veritabanı güvenlik kuralları ve testleri |
 | [`SmartDeskApp/`](SmartDeskApp/) | Android uygulamasının kaynak kodu (Kotlin + Jetpack Compose) |
 | [`Kutu/`](Kutu/) | 3D baskı kutusu: OpenSCAD tasarımı, STL dosyaları, parça ölçüleri, montaj kılavuzu |
-| `SmartDesk.apk` | Telefona kurulabilir uygulama (depoda yok; GitHub Actions çıktısından indirilir) |
+| `SmartDesk-genel.apk` | Herkesin kurabileceği uygulama (depoda yok; GitHub Actions çıktısından indirilir) |
 | [`.github/workflows/derle.yml`](.github/workflows/derle.yml) | Otomatik derleme: her gönderimde kart kodları ve APK |
 | [`SECURITY.md`](SECURITY.md) | Gizli bilgilerin nerede durduğu, güvenlik kuralları |
+| [`docs/KURULUM.md`](docs/KURULUM.md) | **Sıfırdan kurulum rehberi** |
 | [`docs/DONANIM.md`](docs/DONANIM.md) | Malzeme listesi, bağlantı şeması, montaj notları |
 | [`docs/KART_YAZILIMI.md`](docs/KART_YAZILIMI.md) | Kart yazılımının çalışma mantığı ve yükleme adımları |
 | [`docs/FIREBASE.md`](docs/FIREBASE.md) | Veritabanı yapısı ve güvenlik kuralları |
 | [`docs/ANDROID.md`](docs/ANDROID.md) | Uygulamanın ekranları, derleme ve kurulum |
 | [`KAYIT_GUNLUGU.md`](KAYIT_GUNLUGU.md) | Projenin geliştirme günlüğü |
 
-## Hızlı başlangıç
+## Kurulum
 
-1. Devreyi [docs/DONANIM.md](docs/DONANIM.md)'deki tabloya göre kur.
-2. Önce `DeneyapProje/DeneyapProje.ino` ile bütün sensörleri test et.
-3. `SmartDesk/gizli.h.ornek`'i `gizli.h` adıyla kopyala, Firebase adresini yaz. Wi-Fi ağlarını SD karttaki
-   `wifi.txt`'ye yaz (örnek: `SD_Kart_Icerigi/wifi.txt.ornek`).
-4. Arduino IDE'de kart olarak **Deneyap Kart v2**'yi, **Araçlar → Partition Scheme** olarak **Minimal SPIFFS**'i seç, `SmartDesk/SmartDesk.ino`'yu yükle.
-5. APK'yı GitHub'da **Actions → son "Derle" çalışması → SmartDesk-APK**'dan indir (şifreli zip, şifre proje sahibinde), telefona kur ve aç. Üstte **"Canlı"** yazıyorsa masa ile telefon haberleşiyordur.
+Bütün adımlar **[kurulum rehberinde](docs/KURULUM.md)**: devre, kendi ücretsiz Firebase projen, kartın ayarı, uygulama ve sık karşılaşılan sorunlar.
 
 ## Kullanılan teknolojiler
 

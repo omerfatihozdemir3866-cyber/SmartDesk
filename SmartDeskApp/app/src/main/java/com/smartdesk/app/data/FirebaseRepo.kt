@@ -1,5 +1,6 @@
 package com.smartdesk.app.data
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -7,6 +8,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
@@ -17,8 +19,6 @@ import java.net.URLEncoder
  * Canlı veri için Firebase'in "Server-Sent Events" akışı kullanılır.
  */
 object FirebaseRepo {
-    // Adres depoda yazmaz: local.properties'teki firebase.url ya da derlemede FIREBASE_URL ortam değişkeni
-    val DB_URL: String = com.smartdesk.app.BuildConfig.FIREBASE_URL
     private const val KOK = "/smartdesk"
 
     sealed interface Olay {
@@ -27,18 +27,27 @@ object FirebaseRepo {
         data object Baglandi : Olay
     }
 
+    /** İsteğin tam adresi; giriş gerekiyorsa kimliği ekler. Kimlik alınamazsa null. */
+    private suspend fun adres(yol: String, sorgu: String = ""): URL? {
+        if (!Kimlik.gerekli) return URL("${Sunucu.url}$KOK/$yol.json$sorgu")
+        val jeton = Kimlik.jetonAl() ?: return null
+        return URL("${Sunucu.url}$KOK/$yol.json" + (if (sorgu.isEmpty()) "?" else "$sorgu&") + "auth=$jeton")
+    }
+
     /** /smartdesk/{yol} düğümünü canlı dinler; bağlantı koparsa yeniden bağlanır. */
     fun dinle(yol: String): Flow<Olay> = flow {
         while (true) {
+            var jetonBitti = false
             var baglanti: HttpURLConnection? = null
             try {
-                baglanti = (URL("$DB_URL$KOK/$yol.json").openConnection() as HttpURLConnection).apply {
+                baglanti = ((adres(yol) ?: throw IOException("Kimlik alınamadı")).openConnection() as HttpURLConnection).apply {
                     setRequestProperty("Accept", "text/event-stream")
                     connectTimeout = 10_000
                     readTimeout = 75_000   // Firebase her 30 sn'de keep-alive gönderir
                     instanceFollowRedirects = true
                 }
                 if (baglanti.responseCode != 200) {
+                    if (baglanti.responseCode == 401) Kimlik.jetonuUnut()
                     emit(Olay.Hata("Sunucu yanıtı: ${baglanti.responseCode}"))
                 } else {
                     emit(Olay.Baglandi)
@@ -52,27 +61,34 @@ object FirebaseRepo {
                                 val j = JSONObject(satir.substringAfter(":").trim())
                                 emit(Olay.Veri(tur, j.optString("path", "/"), j.opt("data")))
                             }
-                            satir.startsWith("data:") && (tur == "cancel" || tur == "auth_revoked") ->
-                                emit(Olay.Hata("Erişim reddedildi (güvenlik kuralları?)"))
+                            // Kimliğin 1 saati doldu: hata göstermeden yenisiyle hemen yeniden bağlan
+                            satir.startsWith("data:") && tur == "auth_revoked" -> { jetonBitti = true; break }
+                            satir.startsWith("data:") && tur == "cancel" -> break   // erişim reddedildi
                         }
                     }
-                    emit(Olay.Hata("Bağlantı kapandı"))
+                    if (jetonBitti) Kimlik.jetonuUnut() else emit(Olay.Hata("Bağlantı kapandı"))
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 emit(Olay.Hata(e.message ?: "Bağlantı hatası"))
             } finally {
                 baglanti?.disconnect()
             }
-            delay(3_000)
+            delay(if (jetonBitti) 200 else 3_000)
         }
     }.flowOn(Dispatchers.IO)
 
     suspend fun oku(yol: String, sorgu: String = ""): String? = withContext(Dispatchers.IO) {
         try {
-            val c = URL("$DB_URL$KOK/$yol.json$sorgu").openConnection() as HttpURLConnection
+            val c = (adres(yol, sorgu) ?: return@withContext null).openConnection() as HttpURLConnection
             c.connectTimeout = 10_000
             c.readTimeout = 10_000
-            if (c.responseCode == 200) c.inputStream.bufferedReader().readText() else null
+            when (c.responseCode) {
+                200 -> c.inputStream.bufferedReader().use { it.readText() }
+                401 -> { Kimlik.jetonuUnut(); null }
+                else -> null
+            }
         } catch (e: Exception) {
             null
         }
@@ -80,13 +96,14 @@ object FirebaseRepo {
 
     suspend fun yaz(yol: String, govde: String): Boolean = withContext(Dispatchers.IO) {
         try {
-            val c = URL("$DB_URL$KOK/$yol.json").openConnection() as HttpURLConnection
+            val c = (adres(yol) ?: return@withContext false).openConnection() as HttpURLConnection
             c.requestMethod = "PUT"
             c.doOutput = true
             c.connectTimeout = 10_000
             c.readTimeout = 10_000
             c.setRequestProperty("Content-Type", "application/json")
             c.outputStream.use { it.write(govde.toByteArray()) }
+            if (c.responseCode == 401) Kimlik.jetonuUnut()
             c.responseCode == 200
         } catch (e: Exception) {
             false

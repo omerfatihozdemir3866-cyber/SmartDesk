@@ -9,6 +9,8 @@ The desk detects by itself whether the student is sitting at it, counts study ti
 when time is up, and measures whether the room is suitable for studying (light, temperature, humidity, noise).
 All data is stored in the cloud (Firebase) and can be followed live in the Android app.
 
+> 🛠️ **Want to build your own SmartDesk?** Step by step: **[Setup guide](docs/SETUP.md)**
+
 ---
 
 ## The problem
@@ -79,19 +81,16 @@ The box was designed in OpenSCAD. STL files, print settings and assembly steps: 
 | [`SmartDesk/`](SmartDesk/) | Main board firmware (`SmartDesk.ino`); secrets live in `gizli.h`, which is not in the repository (example: `gizli.h.ornek`) |
 | `SaatTest/`, `SaatAyarla/`, `SDKartTest/` | Test code for the DS1302 clock module and the SD card |
 | [`DeneyapProje/`](DeneyapProje/) | Sketch for testing every sensor one by one |
+| [`firebase/`](firebase/) | Database security rules and their tests |
 | [`SmartDeskApp/`](SmartDeskApp/) | Android app source code (Kotlin + Jetpack Compose) |
 | [`Kutu/`](Kutu/) | 3D printed box: OpenSCAD design, STL files, part dimensions, assembly guide |
+| [`docs/SETUP.md`](docs/SETUP.md) | **Setup guide from scratch** |
 | [`docs/`](docs/) | Hardware, firmware, Firebase and Android documents (in Turkish) |
 | [`SECURITY.md`](SECURITY.md) | Where secrets are kept and the security rules (in Turkish) |
 
-## Quick start
+## Setup
 
-1. Wire the circuit according to the table in [docs/DONANIM.md](docs/DONANIM.md).
-2. Test all sensors with `DeneyapProje/DeneyapProje.ino`.
-3. Copy `SmartDesk/gizli.h.ornek` as `gizli.h` and enter your Firebase address. Put your Wi-Fi networks in
-   `wifi.txt` on the SD card (example: `SD_Kart_Icerigi/wifi.txt.ornek`).
-4. In the Arduino IDE select the **Deneyap Kart v2** board and **Tools → Partition Scheme → Minimal SPIFFS**, then upload `SmartDesk/SmartDesk.ino`.
-5. Download the APK from **Actions → latest "Derle" run → SmartDesk-APK** (password-protected zip; the project owner has the password) and install it. If it says **"Live"** at the top, the desk and the phone are connected.
+All steps are in the **[setup guide](docs/SETUP.md)**: circuit, your own free Firebase project, board settings, the app and troubleshooting.
 
 ## Technologies
 

@@ -182,4 +182,26 @@
     <string name="test">Test the desk (sound the buzzer)</string>
     <string name="hakkinda">About</string>
     <string name="program">SmartDesk · Deneyap Teams Term 2026</string>
+    <string name="g_aciklama">Sign in to connect to your desk</string>
+    <string name="g_eposta">Email</string>
+    <string name="g_sifre">Password</string>
+    <string name="g_gir">Sign in</string>
+    <string name="g_bekle">Signing in…</string>
+    <string name="g_hatali">Wrong email or password.</string>
+    <string name="g_cok_deneme">Too many attempts. Wait a little and try again.</string>
+    <string name="g_ag_yok">Could not reach the internet.</string>
+    <string name="g_sunucu">The sign-in server refused the request. Check the Firebase setup.</string>
+    <string name="g_cikis">Sign out</string>
+    <string name="g_acik">Protected by sign-in</string>
+    <string name="g_kapali">Sign-in protection is off</string>
+    <string name="kr_aciklama">Connect your own Firebase project</string>
+    <string name="kr_adres">Database URL</string>
+    <string name="kr_anahtar">Web API key</string>
+    <string name="kr_devam">Continue</string>
+    <string name="kr_bekle">Checking…</string>
+    <string name="kr_yardim">URL: Firebase console → Realtime Database\nKey: Project settings → General\nThese are stored only on this phone.</string>
+    <string name="kr_adres_hatali">This is not a Firebase database URL. It ends with firebaseio.com or firebasedatabase.app.</string>
+    <string name="kr_anahtar_hatali">The API key is incomplete or was copied incorrectly.</string>
+    <string name="kr_bulunamadi">No database was found at this URL. Copy it again from the console.</string>
+    <string name="kr_degistir">Change Firebase project</string>
 </resources>

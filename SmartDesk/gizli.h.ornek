@@ -8,3 +8,8 @@
 
 // Firebase Realtime Database adresi (sonunda / yok)
 #define FIREBASE_URL  "https://PROJE-ADI-default-rtdb.europe-west1.firebasedatabase.app"
+
+// Firebase girisi (kurulum: docs/KURULUM.md). Bos kalirsa kart kimliksiz baglanir.
+#define FIREBASE_API_KEY  ""   // Proje ayarlari > Genel > Web API anahtari
+#define MASA_EPOSTA       ""   // Authentication'da masa icin acilan hesap
+#define MASA_SIFRE        ""

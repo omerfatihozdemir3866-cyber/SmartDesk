@@ -56,10 +56,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.smartdesk.app.data.Kimlik
+import com.smartdesk.app.data.Sunucu
 import com.smartdesk.app.ui.AyarlarEkrani
 import com.smartdesk.app.ui.Baglanti
 import com.smartdesk.app.ui.Etiket
 import com.smartdesk.app.ui.GecmisEkrani
+import com.smartdesk.app.ui.GirisEkrani
+import com.smartdesk.app.ui.KurulumEkrani
 import com.smartdesk.app.ui.MainViewModel
 import com.smartdesk.app.ui.PanelEkrani
 import com.smartdesk.app.ui.UiDurum
@@ -82,7 +86,17 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
-        setContent { SmartDeskTheme { Uygulama() } }
+        setContent {
+            SmartDeskTheme {
+                val kurulu by Sunucu.hazir.collectAsStateWithLifecycle()
+                val girisli by Kimlik.girisli.collectAsStateWithLifecycle()
+                when {
+                    !kurulu -> KurulumEkrani()
+                    !girisli -> GirisEkrani()
+                    else -> Uygulama()
+                }
+            }
+        }
     }
 }
 
@@ -141,7 +155,7 @@ fun Uygulama(vm: MainViewModel = viewModel()) {
                 when (s) {
                     0 -> PanelEkrani(ui, vm::komut)
                     1 -> GecmisEkrani(ui, vm::gecmisiYukle, vm::ortamGunu)
-                    else -> AyarlarEkrani(ui, vm::ayarlariKaydet, vm::ayarlariYukle, vm::komut)
+                    else -> AyarlarEkrani(ui, vm::ayarlariKaydet, vm::ayarlariYukle, vm::komut, vm::cikisYap)
                 }
             }
         }
