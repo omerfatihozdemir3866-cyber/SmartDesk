@@ -5,7 +5,7 @@
     KY-038 Ses Sensörü (3 pin, dijital çıkış) -> D0
     Işık Seviyesi Ölçer                       -> D1
     PIR Hareket Sensörü                       -> D4
-    DHT11 Sıcaklık/Nem                        -> D5
+    DHT22 (AM2302) Sıcaklık/Nem               -> D5
     TTP223B Dokunmatik Buton                  -> D6
     HC-SR04 Echo -> D7 , Trig -> D8
     Aktif Buzzer (altı kapalı)                -> D9
@@ -34,7 +34,7 @@
 #define TRIG_PIN      D8
 #define BUZZER_PIN    D9   // Aktif buzzer (+ bacak D9, - bacak GND)
 
-#define DHT_TIPI      DHT11
+#define DHT_TIPI      DHT22   // beyaz modul; mavi DHT11 icin: DHT11
 
 // Işık modülünüz analog değer veriyorsa 1, sadece dijital (aydınlık/karanlık) veriyorsa 0
 #define ISIK_ANALOG   1
@@ -146,7 +146,7 @@ void setup() {
 
   dht.begin();
   bip(100); delay(100); bip(100);   // açılış testi: iki kısa bip
-  delay(1300);  // DHT11 ve PIR'in ısınması için kısa bekleme
+  delay(1300);  // DHT22 ve PIR'in ısınması için kısa bekleme
   lcd.clear();
 }
 
@@ -177,7 +177,7 @@ void loop() {
   isikDegeri = digitalRead(ISIK_PIN);
 #endif
 
-  // DHT11 en fazla 2 sn'de bir okunmalı
+  // DHT22 en fazla 2 sn'de bir okunmalı
   if (simdi - sonDhtOkuma >= 2000) {
     sonDhtOkuma = simdi;
     float t = dht.readTemperature();

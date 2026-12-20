@@ -3,7 +3,7 @@
 - **Paket adı:** `com.nebula.smartdesk` · **Sürüm:** 1.0.0
 - **En düşük Android:** 8.0 (API 26) · **Hedef:** Android 14 (API 34)
 - **Teknoloji:** Kotlin, Jetpack Compose, Material 3, koyu tema
-- **Kurulum dosyası:** proje kökündeki [`SmartDesk.apk`](../SmartDesk.apk)
+- **Kurulum dosyası:** GitHub'da **Actions → son "Derle" çalışması → SmartDesk-APK** (şifreli zip, şifre takımda)
 
 ## Ekranlar
 
@@ -11,13 +11,17 @@
 |---|---|---|
 | ![Panel](ekran_goruntuleri/1_panel.png) | ![Geçmiş](ekran_goruntuleri/2_gecmis.png) | ![Ayarlar](ekran_goruntuleri/3_ayarlar.png) |
 
-*Ekran görüntüleri emülatörde, kartı taklit eden deneme verisiyle alınmıştır.*
+*Ekran görüntüleri 20 Aralık 2026'da emülatörde, gerçek masa bağlıyken alınmıştır.*
+
+### Üst çubuk (her sekmede)
+- Bağlantı göstergesi: **Canlı / Kapatıldı / Masa kapalı / Bağlantı yok**.
+- Masa canlıyken yanında kırmızı **güç tuşu** çıkar; "Masa kapatılsın mı?" onayından sonra masayı kapatır.
 
 ### Panel
 - Mod rengine göre değişen **gradyanlı halka zamanlayıcı** (çalışma: mor-mavi, mola: turkuaz-yeşil,
   duraklatma: amber). Kart her 3 sn'de veri gönderir; uygulama aradaki saniyeleri kendisi sayar, bu
   yüzden geri sayım akıcıdır.
-- "Masada / Masada değil" etiketi ve üstte **Canlı / Masa kapalı / Bağlantı yok** göstergesi.
+- "Masada / Masada değil" etiketi. Masa kapatıldıysa burada **Masayı aç** düğmesi çıkar.
 - **Uzaktan kontrol:** Başlat · Duraklat · Devam · Molaya geç · Molayı atla · Sıfırla.
 - **Bugün** kartı: toplam çalışma, oturum ve mola sayısı.
 - **Ortam** kartları: ışık, sıcaklık, nem, gürültü, masaya uzaklık. Uygun olmayan değerler kırmızı
@@ -35,6 +39,7 @@
 - Masada sayılma mesafesi (20–150 cm), otomatik başlat ve sesli uyarı anahtarları.
 - **Kaydet ve masaya gönder:** ayarlar Firebase'e yazılır, kart birkaç saniye içinde uygular.
 - **Masayı test et:** karttaki buzzer'ı çaldırır (bağlantıyı denemek için).
+- **Masayı kapat:** üst çubuktaki güç tuşuyla aynı komutu gönderir.
 
 ## Firebase bağlantısı
 
@@ -43,7 +48,7 @@ Uygulama Firebase SDK'sı veya `google-services.json` kullanmaz. Doğrudan REST 
   koparsa 3 sn sonra yeniden bağlanır.
 - Komut ve ayarlar `PUT` ile yazılır; geçmiş `orderBy="$key"&limitToLast=N` sorgularıyla okunur.
 
-Veritabanı adresi `data/FirebaseRepo.kt` içindeki `DB_URL` sabitindedir.
+Veritabanı adresi kodda yazmaz: `local.properties`'teki `firebase.url` satırından derleme sırasında alınır.
 
 ## Kod yapısı
 

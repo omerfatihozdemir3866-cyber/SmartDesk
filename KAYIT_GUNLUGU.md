@@ -4,6 +4,17 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 
 ---
 
+## 20 Aralık 2026 – Kutu, DHT22 ve uygulamada güç tuşu
+
+- **Kutu:** OpenSCAD ile 3D baskı kutusu tasarlandı (`Kutu/`): gövde, kapak, STL dosyaları, kâğıt şablon ve
+  montaj kılavuzu. Gövde PETG ile basıldı.
+- **DHT11 → DHT22:** sıcaklık/nem sensörü beyaz DHT22 (AM2302) modülüyle değiştirildi; pin aynı (D5), VCC 3.3V.
+- **Mesafe ölçümü:** yankı gelmeyen (-1) ölçümler medyana katılmıyor; en az 2 geçerli ölçüm yoksa -1 dönüyor.
+- **Uygulama:** masa canlıyken her sekmede üstte kırmızı güç tuşu var, kapatmadan önce onay soruyor.
+- Ekran görüntüleri ve belgeler yenilendi.
+
+---
+
 ## 13 Aralık 2026 – Bölme ayarı: Minimal SPIFFS
 
 - Kod, 1,25 MB'lık kod bölmesinin %88'ini dolduruyordu. Bölme ayarı **Minimal SPIFFS** yapıldı:

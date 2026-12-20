@@ -8,7 +8,7 @@
 | 2 | HC-SR04 ultrasonik mesafe sensörü | Öğrencinin masada olup olmadığını ölçer |
 | 3 | PIR hareket sensörü | Ultrasonik okuyamadığında yedek varlık algılama |
 | 4 | Işık seviyesi ölçer (LDR modülü) | Ortam ışığını ölçer |
-| 5 | DHT11 | Sıcaklık ve nem |
+| 5 | DHT22 (AM2302) | Sıcaklık ve nem (VCC 3.3V) |
 | 6 | KY-038 ses sensörü (3 pinli, dijital çıkış) | Ortam gürültüsü |
 | 7 | TTP223B kapasitif dokunmatik buton | Başlat / duraklat / sıfırla |
 | 8 | Aktif buzzer (altı kapalı tip) | Mola ve uyarı sesleri |
@@ -23,7 +23,7 @@
 | KY-038 | D0 (dijital çıkış) | **D0** | GPIO1 |
 | Işık sensörü | AO (analog çıkış) | **D1** | GPIO2 (ADC, A12) |
 | PIR | OUT | **D4** | GPIO42 |
-| DHT11 | DATA | **D5** | GPIO41 |
+| DHT22 | DATA | **D5** | GPIO41 |
 | TTP223B | SIG / I/O | **D12** | GPIO11 (eskiden D6; VCC mutlaka 3.3V) |
 | HC-SR04 | Echo | **D7** (gerilim bölücü ile) | GPIO39 |
 | HC-SR04 | Trig | **D8** | GPIO38 |

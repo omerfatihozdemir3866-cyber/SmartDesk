@@ -25,10 +25,10 @@ Telefon tabanlı zamanlayıcılar ise öğrenciyi telefonun başına çağırdı
 | **Masada mı?** | HC-SR04 ultrasonik sensör öğrenciye olan mesafeyi ölçer, PIR hareket sensörü destekler |
 | **Otomatik sayaç** | Öğrenci oturunca 5 sn sonra çalışma sayacı kendiliğinden başlar, kalkınca 20 sn sonra duraklar |
 | **Mola yönetimi** | Süre dolunca buzzer çalar, mola sayacı başlar; molada masaya dönülürse dakikada bir hatırlatır |
-| **Ortam analizi** | Işık sensörü, DHT11 (sıcaklık/nem), KY-038 (gürültü) |
+| **Ortam analizi** | Işık sensörü, DHT22 (sıcaklık/nem), KY-038 (gürültü) |
 | **Ekran** | 16x2 LCD'de kalan süre, günlük toplam ve ortam uyarıları |
 | **Dokunmatik kontrol** | TTP223B: kısa dokunuş başlat/duraklat, 3 sn basılı tutup bırakma sıfırla, 7 sn basılı tutma kapat, kapalıyken 2 sn basılı tutma aç |
-| **Uzaktan aç/kapat** | Uygulamadan "Masayı kapat" (Ayarlar) ve "Masayı aç" (Panel) |
+| **Uzaktan aç/kapat** | Uygulamada her sekmede üstte duran kırmızı güç tuşu (onay sorar) ve Panel'de "Masayı aç" |
 | **Ortam kaydı** | Dakikada bir ölçüm SD karta CSV olarak (Excel'de açılır) ve Firebase'e; uygulamada Geçmiş → Ortam grafikleri. İnternet kopsa da SD'deki kayıtlar sonradan buluta yüklenir |
 | **Analiz** | Uygulamada haftalık karşılaştırma, gürültü–dikkat ilişkisi, en verimli ışık ve sıcaklık aralığı |
 | **Kesinti kurtarma** | Elektrik kesilirse yarım oturum hafızada kalır; açılışta "Devam? Dokun" |
@@ -43,11 +43,19 @@ Telefon tabanlı zamanlayıcılar ise öğrenciyi telefonun başına çağırdı
 |---|---|---|
 | ![Panel](docs/ekran_goruntuleri/1_panel.png) | ![Geçmiş](docs/ekran_goruntuleri/2_gecmis.png) | ![Ayarlar](docs/ekran_goruntuleri/3_ayarlar.png) |
 
+## Kutu (3D baskı)
+
+| Montaj | Kapak |
+|---|---|
+| ![Kutunun montaj görünümü](Kutu/tasarim/gorseller/montaj_on.png) | ![Kapağın üstten görünümü](Kutu/tasarim/gorseller/kapak_ust.png) |
+
+Kutu OpenSCAD ile tasarlandı. STL dosyaları, baskı ayarları ve montaj adımları: [Kutu/tasarim/README.md](Kutu/tasarim/README.md)
+
 ## Sistem mimarisi
 
 ```
  ┌───────────────── SmartDesk Masası ─────────────────┐
- │  HC-SR04  PIR  Işık  DHT11  KY-038  TTP223B         │
+ │  HC-SR04  PIR  Işık  DHT22  KY-038  TTP223B         │
  │       \    |    |     |      |      /               │
  │        ┌──────────────────────────┐   ┌──────────┐  │
  │        │   Deneyap Kart v2        │──►│ 16x2 LCD │  │
@@ -79,6 +87,7 @@ Telefon tabanlı zamanlayıcılar ise öğrenciyi telefonun başına çağırdı
 | `SaatTest/`, `SaatAyarla/`, `SDKartTest/` | DS1302 saat modülü ve SD kart test kodları |
 | [`DeneyapProje/`](DeneyapProje/) | Sensör test sketch'i: tüm sensörleri tek tek denemek için |
 | [`SmartDeskApp/`](SmartDeskApp/) | Android uygulamasının kaynak kodu (Kotlin + Jetpack Compose) |
+| [`Kutu/`](Kutu/) | 3D baskı kutusu: OpenSCAD tasarımı, STL dosyaları, parça ölçüleri, montaj kılavuzu |
 | `SmartDesk.apk` | Telefona kurulabilir uygulama (depoda yok; GitHub Actions çıktısından indirilir) |
 | [`.github/workflows/derle.yml`](.github/workflows/derle.yml) | Otomatik derleme: her gönderimde kart kodları ve APK |
 | [`SECURITY.md`](SECURITY.md) | Gizli bilgilerin nerede durduğu, güvenlik kuralları |
@@ -99,7 +108,7 @@ Telefon tabanlı zamanlayıcılar ise öğrenciyi telefonun başına çağırdı
 
 ## Kullanılan teknolojiler
 
-- **Donanım:** Deneyap Kart v2 (ESP32-S3), HC-SR04, HC-SR501 tipi PIR, LDR ışık modülü, DHT11, KY-038, TTP223B, aktif buzzer, 16x2 I2C LCD
+- **Donanım:** Deneyap Kart v2 (ESP32-S3), HC-SR04, HC-SR501 tipi PIR, LDR ışık modülü, DHT22 (AM2302), KY-038, TTP223B, aktif buzzer, 16x2 I2C LCD
 - **Kart yazılımı:** Arduino (C++), FreeRTOS görevleri, HTTPS REST istemcisi, NTP saat eşitleme
 - **Bulut:** Google Firebase Realtime Database (ücretsiz Spark planı)
 - **Mobil:** Kotlin, Jetpack Compose, Material 3, Server-Sent Events ile canlı veri

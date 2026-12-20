@@ -22,10 +22,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Insights
+import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.SpaceDashboard
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Weekend
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -35,10 +38,12 @@ import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -107,7 +112,7 @@ fun Uygulama(vm: MainViewModel = viewModel()) {
                 Snackbar(it, containerColor = Yuzey2, contentColor = Color.White, shape = RoundedCornerShape(16.dp))
             }
         },
-        topBar = { UstBar(ui) },
+        topBar = { UstBar(ui, vm::komut) },
         bottomBar = {
             NavigationBar(containerColor = Yuzey, tonalElevation = 0.dp) {
                 SEKMELER.forEachIndexed { i, s ->
@@ -141,7 +146,24 @@ fun Uygulama(vm: MainViewModel = viewModel()) {
 }
 
 @Composable
-private fun UstBar(ui: UiDurum) {
+private fun UstBar(ui: UiDurum, komut: (String, String) -> Unit) {
+    var kapatOnayi by remember { mutableStateOf(false) }
+    if (kapatOnayi) {
+        AlertDialog(
+            onDismissRequest = { kapatOnayi = false },
+            icon = { Icon(Icons.Rounded.PowerSettingsNew, contentDescription = null, tint = Kirmizi) },
+            title = { Text("Masa kapatılsın mı?") },
+            text = { Text("Masa uyku moduna geçer. Uygulamadan ya da dokunmatik tuşa 2 sn basılı tutarak tekrar açabilirsin.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    kapatOnayi = false
+                    komut("kapat", "Masaya kapatma komutu gönderildi")
+                }) { Text("Kapat", color = Kirmizi) }
+            },
+            dismissButton = { TextButton(onClick = { kapatOnayi = false }) { Text("Vazgeç") } },
+            containerColor = Yuzey2,
+        )
+    }
     Row(
         Modifier
             .statusBarsPadding()
@@ -168,6 +190,18 @@ private fun UstBar(ui: UiDurum) {
             ui.masaCevrimici -> Etiket("Canlı", Yesil, nokta = true)
             ui.masaKapatildi -> Etiket("Kapatıldı", MetinIkinci, nokta = true)
             else -> Etiket("Masa kapalı", MetinIkinci, nokta = true)
+        }
+        if (ui.masaCevrimici) {
+            Spacer(Modifier.width(6.dp))
+            IconButton(
+                onClick = { kapatOnayi = true },
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Kirmizi.copy(alpha = 0.15f))
+            ) {
+                Icon(Icons.Rounded.PowerSettingsNew, "Masayı kapat", tint = Kirmizi)
+            }
         }
     }
 }

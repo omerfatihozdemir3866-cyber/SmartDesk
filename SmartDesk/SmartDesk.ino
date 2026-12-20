@@ -28,7 +28,7 @@
 
    Baglantilar:
      KY-038 Ses (D0 cikisi) -> D0      PIR Hareket  -> D4
-     Isik Seviyesi Olcer    -> D1      DHT11        -> D5
+     Isik Seviyesi Olcer    -> D1      DHT22 (AM2302) -> D5 (VCC 3.3V)
      TTP223B Dokunmatik     -> D12 (VCC mutlaka 3.3V!)   Aktif Buzzer -> D9
      HC-SR04  Echo -> D7 (gerilim bolucu ile!)  Trig -> D8
      LCD 16x2 I2C (0x27)    -> SDA / SCL
@@ -70,6 +70,7 @@
 #define ISIK_PIN      D1
 #define PIR_PIN       D4
 #define DHT_PIN       D5
+#define DHT_TIPI      DHT22   // beyaz modul (AM2302). Mavi DHT11'e donulurse: DHT11
 #define DOKUNMA_PIN   D12   // GPIO11. D6 (GPIO40), sensor 5V ile beslenirken zarar gormus olabilir.
                            // D3 (UART0 RX) yerine baska isi olmayan D12 secildi.
 #define ECHO_PIN      D7
@@ -150,7 +151,7 @@ struct OturumKaydi {
 //  Nesneler ve paylasilan veriler
 // ------------------------------------------------------------------
 LiquidCrystal_I2C lcd(0x27, 16, 2);
-DHT dht(DHT_PIN, DHT11);
+DHT dht(DHT_PIN, DHT_TIPI);
 
 SemaphoreHandle_t kilit;
 QueueHandle_t     oturumKuyrugu;
@@ -247,13 +248,18 @@ float mesafeOlcTek() {
 float mesafeTampon[5] = { -1, -1, -1, -1, -1 };
 uint8_t mesafeIndex = 0;
 
+// Son 5 olcumden yalnizca GECERLI olanlarin (yanki gelenlerin) medyani.
+// Yanki kacirilan (-1) olcumler artik sonucu -1'e cekmez; en az 2 gecerli olcum yoksa -1 doner.
 float medyanMesafe() {
   float s[5];
-  memcpy(s, mesafeTampon, sizeof(s));
-  for (int i = 0; i < 4; i++)
-    for (int j = i + 1; j < 5; j++)
+  int n = 0;
+  for (int i = 0; i < 5; i++)
+    if (mesafeTampon[i] > 0) s[n++] = mesafeTampon[i];
+  if (n < 2) return -1;
+  for (int i = 0; i < n - 1; i++)
+    for (int j = i + 1; j < n; j++)
       if (s[j] < s[i]) { float t = s[i]; s[i] = s[j]; s[j] = t; }
-  return s[2];
+  return s[n / 2];
 }
 
 // ------------------------------------------------------------------
@@ -1594,7 +1600,7 @@ void loop() {
   int yuzde = map(d.isikHam, 0, 4095, 0, 100);
   d.isikYuzde = ISIK_TERS ? 100 - yuzde : yuzde;
 
-  // ---- DHT11 ----
+  // ---- DHT22 (en az 2 sn arayla okunmali) ----
   if (simdi - sonDht >= 2500) {
     sonDht = simdi;
     float t = dht.readTemperature(), h = dht.readHumidity();
