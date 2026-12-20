@@ -25,7 +25,14 @@
 extern const uint8_t kokSertifikaBas[] asm("_binary_x509_crt_bundle_start");
 extern const uint8_t kokSertifikaSon[] asm("_binary_x509_crt_bundle_end");
 
-WiFiClientSecure tlsIstemci;
+// Kutuphane stop() icinde sertifika listesi ayarini da siler; geri yuklenmezse sonraki
+// baglantilar -1 ile basarisiz olur. Bu yuzden her kapanistan sonra yeniden verilir.
+class GuvenliIstemci : public WiFiClientSecure {
+public:
+  void sertifikalariYukle() { setCACertBundle(kokSertifikaBas, kokSertifikaSon - kokSertifikaBas); }
+  void stop() override { WiFiClientSecure::stop(); sertifikalariYukle(); }
+};
+GuvenliIstemci tlsIstemci;
 
 String kimlikJeton;                  // istege eklenen kimlik (1 saatlik)
 String yenilemeJetonu;               // yenisini almak icin
@@ -35,7 +42,7 @@ unsigned long girisBeklemeMs = 0;    // basarisiz giriste artar: 30 sn, 60 sn ..
 
 void tlsBaslat() {
   // Sunucunun sertifikasi dogrulanir: araya giren sahte bir sunucuya veri gitmez.
-  tlsIstemci.setCACertBundle(kokSertifikaBas, kokSertifikaSon - kokSertifikaBas);
+  tlsIstemci.sertifikalariYukle();
 }
 
 bool girisGerekli() { return FIREBASE_API_KEY[0] != 0; }
@@ -122,5 +129,10 @@ bool kimlikHazir() {
   jetonuUnut();
   girisBeklemeMs = girisBeklemeMs ? min(girisBeklemeMs * 2, 600000UL) : 30000UL;
   Serial.printf("[Kimlik] Giris yapilamadi (%d), %lu sn sonra yeniden denenecek\n", kod, girisBeklemeMs / 1000);
+  if (kod < 0) {
+    char neden[80] = "";
+    int tls = tlsIstemci.lastError(neden, sizeof(neden));
+    Serial.printf("[Kimlik] Sunucuya baglanilamadi (TLS %d) %s\n", tls, neden);
+  }
   return false;
 }
