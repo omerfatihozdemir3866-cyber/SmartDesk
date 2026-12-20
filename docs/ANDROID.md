@@ -3,7 +3,7 @@
 - **Paket adı:** `com.smartdesk.app` · **Sürüm:** 1.2.0
 - **En düşük Android:** 8.0 (API 26) · **Hedef:** Android 14 (API 34)
 - **Teknoloji:** Kotlin, Jetpack Compose, Material 3, koyu tema
-- **Kurulum dosyası:** GitHub'da **Actions → son "Derle" çalışması → SmartDesk-APK-genel** ([ayrıntı](#apk))
+- **Kurulum dosyası:** **[SmartDesk-genel.apk'yı indir](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)** ([ayrıntı](#apk))
 - **Dil:** telefon Türkçeyse Türkçe, başka bir dildeyse İngilizce açılır. Android 13 ve üstünde telefonun uygulama ayarlarından ayrıca seçilebilir. Metinler: `res/values-tr` (Türkçe), `res/values` (İngilizce).
 
 ## Ekranlar
@@ -56,7 +56,7 @@ sonradan Ayarlar → Hakkında → **Firebase projesini değiştir** ile değiş
 
 | APK | Adres | Nereden |
 |---|---|---|
-| **Genel** (`SmartDesk-genel.apk`) | İlk açılışta sorulur; herkes kullanabilir | GitHub (giriş yapmış olarak) **Actions → son "Derle" çalışması → SmartDesk-APK-genel**, ya da `gradle assembleRelease -Pgenel` |
+| **Genel** (`SmartDesk-genel.apk`) | İlk açılışta sorulur; herkes kullanabilir | [Releases](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest) (GitHub hesabı gerekmez), ya da `gradle assembleRelease -Pgenel` |
 | **Kişisel** | APK'nın içinde; yalnızca adres sahibi kullanmalı | `local.properties`'e `firebase.url=...` ve `firebase.apiKey=...` yazıp `gradle assembleRelease` |
 
 ## Kod yapısı
@@ -99,6 +99,6 @@ Android Studio ile açmak için `SmartDeskApp` klasörünü açmak yeterlidir.
 
 ## Telefona kurma
 
-1. `SmartDesk-genel.apk`'yı telefona gönder (USB, Drive, WhatsApp vb.).
+1. Telefondan **[SmartDesk-genel.apk'yı indir](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)**.
 2. Dosyaya dokun; "bilinmeyen kaynaklardan yükleme" izni istenirse ver.
 3. Uygulamayı aç; masa açıksa birkaç saniye içinde üstte **Canlı** yazar.

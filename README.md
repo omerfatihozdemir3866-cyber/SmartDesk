@@ -10,6 +10,8 @@ uyarıyla mola verdirir ve ortamın çalışmaya uygun olup olmadığını (ış
 Bütün veriler buluta (Firebase) kaydedilir ve Android uygulamasından canlı izlenir.
 
 > 🛠️ **Kendi SmartDesk'ini yapmak ister misin?** Baştan sona adım adım: **[Kurulum rehberi](docs/KURULUM.md)**
+>
+> 📱 **Android uygulaması:** **[APK'yı indir](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)** (Android 8+, GitHub hesabı gerekmez)
 
 ---
 
@@ -93,7 +95,7 @@ Kutu OpenSCAD ile tasarlandı. STL dosyaları, baskı ayarları ve montaj adıml
 | [`firebase/`](firebase/) | Veritabanı güvenlik kuralları ve testleri |
 | [`SmartDeskApp/`](SmartDeskApp/) | Android uygulamasının kaynak kodu (Kotlin + Jetpack Compose) |
 | [`Kutu/`](Kutu/) | 3D baskı kutusu: OpenSCAD tasarımı, STL dosyaları, parça ölçüleri, montaj kılavuzu |
-| `SmartDesk-genel.apk` | Herkesin kurabileceği uygulama (depoda yok; GitHub Actions çıktısından indirilir) |
+| `SmartDesk-genel.apk` | Herkesin kurabileceği uygulama ([indir](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)) |
 | [`.github/workflows/derle.yml`](.github/workflows/derle.yml) | Otomatik derleme: her gönderimde kart kodları ve APK |
 | [`SECURITY.md`](SECURITY.md) | Gizli bilgilerin nerede durduğu, güvenlik kuralları |
 | [`docs/KURULUM.md`](docs/KURULUM.md) | **Sıfırdan kurulum rehberi** |
