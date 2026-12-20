@@ -15,13 +15,15 @@ Tüm parçaları alan tek kutu + vidalı üst kapak. Kaynak dosya: [`SmartDesk_k
 | **Ön** | LCD penceresi (üstte), HC-SR04'ün iki gözü (sol altta), PIR kubbesi (sağ altta) |
 | **Üst (kapak)** | Ön-sağ köşede Ø12 dokunma deliği (TTP223B'nin pedi hemen altında), ışık sensörü deliği, ortada oyma "SmartDesk" yazısı (tek renk baskıya uygun, 1 mm derin) |
 | **Sol** | USB-C girişi (Deneyap Kart), üstte havalandırma yarıkları |
-| **Sağ** | Mikrofon ızgarası (üstte), DHT22 havalandırması (altta, öne yakın) |
+| **Sağ** | Mikrofon ızgarası (üstte), DHT22 havalandırması (altta) |
 | **Arka** | Buzzer ses delikleri |
 | **İç** | Tabanda yarım boy breadboard (yuvalı), Deneyap Kart üstünde; DS1302 arka duvarda yuvada |
 
-DHT22, kartın ısısından etkilenmesin diye kartın tam karşı tarafında ve altta; mikrofon kartıyla çakışmasın diye öne alındı.
+DHT22, kartın ısısından etkilenmesin diye kartın tam karşı tarafında ve altta.
 
 ## Dosyalar
+
+Gövde STL'si 14 Aralık 2026'da PETG ile **basılan** sürümdür.
 
 | Dosya | Ne | Süre* | PLA |
 |---|---|---|---|
@@ -88,6 +90,7 @@ SVG olarak alın, sonra `python sablon_pdf.py <svg_klasörü> SmartDesk_kagit_sa
 5. **DS1302**: Pil tarafı içeri bakacak şekilde arka duvardaki yuvaya köpük bantla yapıştır (pinler yukarı).
 6. **Buzzer**: Arka duvardaki kovana it.
 7. **DHT22**: Beyaz ızgaralı yüzü sağ duvardaki yarıklara dayalı, iki çitin arasına; **sensör altta, pinler yukarıda**.
+   Yuva DHT11 ölçüsüne göre çizildi; mikrofon kartına değiyorsa modülü biraz öne kaydırıp silikonla tuttur.
    Kartın arkasından silikonla sabitle. VCC 3V3, DATA D5.
 8. **Mikrofon**: Kapsülü sağ duvardaki kovana it (kapsül duvara değsin, sıkışmasın), kartı silikonla tuttur.
 9. **Kapak**: TTP223B'yi kapak altındaki kare cebe, yuvarlak pedli yüzü yukarı (delikten görünecek şekilde) **ince** bantla

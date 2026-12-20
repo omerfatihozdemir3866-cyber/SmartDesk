@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.nebula.smartdesk.R
 import com.nebula.smartdesk.data.Olcum
 import com.nebula.smartdesk.ui.theme.Amber
 import com.nebula.smartdesk.ui.theme.Cizgi
@@ -56,9 +57,6 @@ import com.nebula.smartdesk.ui.theme.Pembe
 import com.nebula.smartdesk.ui.theme.Turuncu
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.util.Locale
-
-private val gunBicimi = DateTimeFormatter.ofPattern("d MMMM EEEE", Locale("tr", "TR"))
 
 private fun saatMetni(dk: Int) = "%02d:%02d".format(dk / 60, dk % 60)
 
@@ -74,19 +72,19 @@ fun OrtamBolumu(tarih: LocalDate, olcumler: List<Olcum>, yukleniyor: Boolean, gu
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
             Column(Modifier.weight(1f)) {
-                Text("Ortam", style = MaterialTheme.typography.titleLarge)
+                Text(yazi(R.string.ortam), style = MaterialTheme.typography.titleLarge)
                 Text(
-                    if (tarih == bugun) "Bugün" else tarih.format(gunBicimi),
+                    if (tarih == bugun) yazi(R.string.bugun) else tarih.format(DateTimeFormatter.ofPattern(yazi(R.string.tarih_gun), dil())),
                     style = MaterialTheme.typography.labelMedium, color = MetinIkinci
                 )
             }
             if (yukleniyor) CircularProgressIndicator(Modifier.padding(12.dp).width(20.dp), strokeWidth = 2.dp)
             IconButton(onClick = { gunDegistir(-1) }) {
-                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, "Önceki gün", tint = MetinIkinci)
+                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, yazi(R.string.onceki_gun), tint = MetinIkinci)
             }
             IconButton(onClick = { gunDegistir(1) }, enabled = tarih.isBefore(bugun)) {
                 Icon(
-                    Icons.AutoMirrored.Rounded.KeyboardArrowRight, "Sonraki gün",
+                    Icons.AutoMirrored.Rounded.KeyboardArrowRight, yazi(R.string.sonraki_gun),
                     tint = if (tarih.isBefore(bugun)) MetinIkinci else Cizgi
                 )
             }
@@ -95,9 +93,8 @@ fun OrtamBolumu(tarih: LocalDate, olcumler: List<Olcum>, yukleniyor: Boolean, gu
         if (olcumler.isEmpty()) {
             Kart(Modifier.fillMaxWidth()) {
                 Text(
-                    if (yukleniyor) "Yükleniyor…"
-                    else "Bu gün için ölçüm yok. Masa açıkken her dakika bir ölçüm gelir; " +
-                        "aynı veriler kartın SD kartına da CSV olarak yazılır.",
+                    if (yukleniyor) yazi(R.string.yukleniyor)
+                    else yazi(R.string.olcum_yok),
                     color = MetinIkinci, style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -114,38 +111,38 @@ fun OrtamBolumu(tarih: LocalDate, olcumler: List<Olcum>, yukleniyor: Boolean, gu
         val masadaDk = olcumler.sumOf { it.masadaSn } / 60
         val sicaklar = olcumler.mapNotNull { it.sicaklik }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OzetMini(Modifier.weight(1f), "Masada", kisaSure(masadaDk * 60))
-            OzetMini(Modifier.weight(1f), "Sıcaklık",
-                if (sicaklar.isEmpty()) "–" else "%.1f°C".format(sicaklar.average()))
-            OzetMini(Modifier.weight(1f), "Ort. ışık", "%${olcumler.map { it.isik }.average().toInt()}")
+            OzetMini(Modifier.weight(1f), yazi(R.string.masada), kisaSure(masadaDk * 60))
+            OzetMini(Modifier.weight(1f), yazi(R.string.sicaklik),
+                if (sicaklar.isEmpty()) "–" else derece(sicaklar.average()))
+            OzetMini(Modifier.weight(1f), yazi(R.string.ort_isik), yuzde(olcumler.map { it.isik }.average().toInt()))
         }
 
         val ortak = GrafikOrtak(xMin, xMax, secili) { secili = it }
 
-        GrafikKarti(Icons.Rounded.Thermostat, Turuncu, "Sıcaklık", seciliOlcum, olcumler.last(),
-            deger = { it.sicaklik?.let { v -> "%.1f°C".format(v) } ?: "–" }) {
+        GrafikKarti(Icons.Rounded.Thermostat, Turuncu, yazi(R.string.sicaklik), seciliOlcum, olcumler.last(),
+            deger = { it.sicaklik?.let { v -> derece(v) } ?: "–" }) {
             CizgiGrafik(olcumler.map { it.dk to it.sicaklik?.toFloat() }, Turuncu, ortak,
-                minAralik = 4f, esik = 28f, esikEtiketi = "sıcak")
+                minAralik = 4f, esik = 28f, esikEtiketi = yazi(R.string.e_sicak))
         }
-        GrafikKarti(Icons.Rounded.Air, Mavi, "Nem", seciliOlcum, olcumler.last(),
-            deger = { it.nem?.let { v -> "%${v.toInt()}" } ?: "–" }) {
+        GrafikKarti(Icons.Rounded.Air, Mavi, yazi(R.string.nem), seciliOlcum, olcumler.last(),
+            deger = { it.nem?.let { v -> yuzde(v.toInt()) } ?: "–" }) {
             CizgiGrafik(olcumler.map { it.dk to it.nem?.toFloat() }, Mavi, ortak, minAralik = 10f)
         }
-        GrafikKarti(Icons.Rounded.WbSunny, Amber, "Işık", seciliOlcum, olcumler.last(),
-            deger = { "%${it.isik}" }) {
+        GrafikKarti(Icons.Rounded.WbSunny, Amber, yazi(R.string.isik), seciliOlcum, olcumler.last(),
+            deger = { yuzde(it.isik) }) {
             CizgiGrafik(olcumler.map { it.dk to it.isik.toFloat() }, Amber, ortak,
-                sabitMin = 0f, sabitMax = 100f, esik = 30f, esikEtiketi = "yetersiz")
+                sabitMin = 0f, sabitMax = 100f, esik = 30f, esikEtiketi = yazi(R.string.e_yetersiz))
         }
-        GrafikKarti(null, Pembe, "Gürültü (ses olayı / dk)", seciliOlcum, olcumler.last(),
+        GrafikKarti(null, Pembe, yazi(R.string.gurultu_dk), seciliOlcum, olcumler.last(),
             deger = { "${it.gurultu}" }) {
             CubukGrafik(olcumler.map { it.dk to it.gurultu.toFloat() }, Pembe, ortak, minUst = 5f)
         }
-        GrafikKarti(Icons.Rounded.Chair, Mor, "Masada geçen süre (sn / dk)", seciliOlcum, olcumler.last(),
-            deger = { "${it.masadaSn} sn" }) {
+        GrafikKarti(Icons.Rounded.Chair, Mor, yazi(R.string.masada_dk), seciliOlcum, olcumler.last(),
+            deger = { yazi(R.string.sn, it.masadaSn) }) {
             CubukGrafik(olcumler.map { it.dk to it.masadaSn.toFloat() }, Mor, ortak, minUst = 60f)
         }
         Text(
-            "Grafiğe dokunup parmağını kaydırırsan o dakikanın değerleri görünür.",
+            yazi(R.string.grafik_ipucu),
             style = MaterialTheme.typography.labelMedium, color = MetinIkinci,
             modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center
         )
@@ -167,7 +164,7 @@ private fun OzetMini(modifier: Modifier, baslik: String, deger: String) {
 @Composable
 private fun GrafikKarti(
     ikon: ImageVector?, renk: Color, baslik: String,
-    secili: Olcum?, son: Olcum, deger: (Olcum) -> String,
+    secili: Olcum?, son: Olcum, deger: @Composable (Olcum) -> String,
     grafik: @Composable () -> Unit,
 ) {
     val gosterilen = secili ?: son
@@ -183,7 +180,7 @@ private fun GrafikKarti(
                 Text(deger(gosterilen), style = MaterialTheme.typography.titleMedium, color = MetinAna)
                 Spacer(Modifier.width(6.dp))
                 Text(
-                    if (secili != null) saatMetni(secili.dk) else "son",
+                    if (secili != null) saatMetni(secili.dk) else yazi(R.string.son),
                     style = MaterialTheme.typography.labelMedium, color = MetinIkinci
                 )
             }
@@ -232,7 +229,7 @@ private fun CizgiGrafik(
 ) {
     val degerler = noktalar.mapNotNull { it.second }
     if (degerler.isEmpty()) {
-        Text("Bu sensörden veri yok", color = MetinIkinci, style = MaterialTheme.typography.bodyMedium)
+        Text(yazi(R.string.sensor_yok), color = MetinIkinci, style = MaterialTheme.typography.bodyMedium)
         return
     }
     var yMin = sabitMin ?: degerler.min()

@@ -97,10 +97,8 @@ ds_kart = [23, 44];
 bz_x = 30; bz_z = 72; bz_cap = 12.4;
 
 // ---------------- DHT11 (sağ duvar, havalandırmalı) ----------------
-// DHT22 (AM2302) modülü: beyaz sensör 15,1 x 25 x 7,7 mm, siyah kart ~16 x 40 mm (üreticiye göre 37-40).
-// Izgaralı yüzü duvara, sensör altta, pinler YUKARIDA durur. Mikrofon kartıyla çakışmasın diye öne (y=25) alındı.
-dht_y = 25; dht_z = 8; dht_gen = 15.5;   // çitler arası = dht_gen + 1 = 16,5 (beyaz gövde 15,1)
-dht_kart = [16, 40, 1.6]; dht_govde = [15.1, 25, 7.7];
+// Basılan sürüm (14 Aralık 2026). Yuva DHT11 ölçüsüne göre çizildi.
+dht_y = 50; dht_z = 8; dht_gen = 15.5;
 
 // ---------------- Mikrofon KY-038 (sağ duvar) ----------------
 mik_y = 50; mik_z = 64; mik_cap = 10.3;
@@ -313,10 +311,8 @@ module parcalar() {
     color("Silver") translate([ds_x+11.5, D-1.6-1, ds_z+14]) rotate([90,0,0]) cylinder(d=20, h=5);
     // Buzzer
     color("Black") yatay_silindir_y(bz_x, bz_z, 6, D-0.6-9.7, D-0.6);
-    // DHT22: beyaz gövde duvara dayalı, arkasında siyah kart, üstte 3 pin + Dupont fişleri
-    color("White") translate([W-dht_govde[2], dht_y-dht_govde[0]/2, dht_z]) cube([dht_govde[2], dht_govde[0], dht_govde[1]]);
-    color("Black") translate([W-dht_govde[2]-dht_kart[2], dht_y-dht_kart[0]/2, dht_z]) cube([dht_kart[2], dht_kart[0], dht_kart[1]]);
-    color("DimGray") translate([W-dht_govde[2]-dht_kart[2]-1.3, dht_y-4, dht_z+dht_kart[1]]) cube([2.6, 8, 14]);
+    // DHT11
+    color("DeepSkyBlue") translate([W-5.5, dht_y-dht_gen/2, dht_z+2]) cube([5.5, dht_gen, 12]);
     // Mikrofon
     color("Black") yatay_silindir_x(mik_y, mik_z, 4.85, W-0.6-6.7, W-0.6);
     color("Gold") translate([W-0.6-6.7-1.6, mik_y-7.5, mik_z-25]) cube([1.6, 15, 35]);

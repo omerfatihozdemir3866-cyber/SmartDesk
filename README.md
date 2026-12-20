@@ -1,5 +1,7 @@
 # SmartDesk – Akıllı Çalışma Masası
 
+**Türkçe** | [English](README.en.md)
+
 **Hazırlayan:** [omerfatihozdemir3866-cyber](https://github.com/omerfatihozdemir3866-cyber) · **Kategori:** Eğitim Teknolojileri · **Program:** Deneyap Takımlar Dönemi 2026
 
 SmartDesk, öğrencilerin daha düzenli ve verimli ders çalışmasına yardım eden akıllı bir masa sistemidir.
@@ -34,7 +36,7 @@ Telefon tabanlı zamanlayıcılar ise öğrenciyi telefonun başına çağırdı
 | **Kesinti kurtarma** | Elektrik kesilirse yarım oturum hafızada kalır; açılışta "Devam? Dokun" |
 | **Saat modülü** | DS1302 + pil: internet yokken de kayıtlar doğru tarih/saatle tutulur |
 | **Bulut kaydı** | Firebase Realtime Database: anlık durum, günlük özetler, tüm oturumlar |
-| **Android uygulaması** | Canlı zamanlayıcı, uzaktan kontrol, haftalık grafik, oturum geçmişi, ayarlar |
+| **Android uygulaması** | Canlı zamanlayıcı, uzaktan kontrol, haftalık grafik, oturum geçmişi, ayarlar; telefonun diline göre Türkçe ya da İngilizce |
 | **İnternetsiz çalışma** | Wi-Fi yoksa masa tek başına tüm özellikleriyle çalışmaya devam eder |
 
 ## Uygulamadan görüntüler

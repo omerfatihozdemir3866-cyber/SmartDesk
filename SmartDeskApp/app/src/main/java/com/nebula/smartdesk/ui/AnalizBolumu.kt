@@ -1,5 +1,6 @@
 package com.nebula.smartdesk.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.nebula.smartdesk.R
 import com.nebula.smartdesk.data.Gunluk
 import com.nebula.smartdesk.data.Olcum
 import com.nebula.smartdesk.data.Oturum
@@ -48,7 +50,7 @@ private const val EN_AZ_DK = 10          // bir grubun yorumlanması için en az
 private const val GURULTULU_ESIK = 3     // dakikada bu kadar ses olayı -> gürültülü dakika
 
 /** Bir grup dakikada "masada kalma oranı" (0-1) ve kaç dakikaya dayandığı. */
-data class Bant(val ad: String, val aralik: String, val oran: Float?, val dk: Int)
+data class Bant(@StringRes val ad: Int, @StringRes val aralik: Int, val oran: Float?, val dk: Int)
 
 data class Analiz(
     val calismaDk: Int,
@@ -62,7 +64,7 @@ data class Analiz(
     val yarida: List<Oturum>,
 )
 
-private fun bant(ad: String, aralik: String, dakikalar: List<Olcum>) = Bant(
+private fun bant(@StringRes ad: Int, @StringRes aralik: Int, dakikalar: List<Olcum>) = Bant(
     ad, aralik,
     if (dakikalar.size >= EN_AZ_DK) dakikalar.map { it.masadaSn / 60f }.average().toFloat() else null,
     dakikalar.size
@@ -86,17 +88,17 @@ fun analizEt(olcumler: List<Olcum>, gunlukler: List<Gunluk>, bugunCanliSn: Int?,
         calismaDk = calisma.size,
         buHaftaSn = (0..6).sumOf { gunSn(it) },
         gecenHaftaSn = (7..13).sumOf { gunSn(it) },
-        sessiz = bant("Sessiz", "< $GURULTULU_ESIK ses/dk", calisma.filter { it.gurultu < GURULTULU_ESIK }),
-        gurultulu = bant("Gürültülü", "≥ $GURULTULU_ESIK ses/dk", calisma.filter { it.gurultu >= GURULTULU_ESIK }),
+        sessiz = bant(R.string.sessiz, R.string.ar_sessiz, calisma.filter { it.gurultu < GURULTULU_ESIK }),
+        gurultulu = bant(R.string.gurultulu, R.string.ar_gurultulu, calisma.filter { it.gurultu >= GURULTULU_ESIK }),
         isik = listOf(
-            bant("Loş", "%0–30", isikli.filter { it.isik < 30 }),
-            bant("Orta", "%30–60", isikli.filter { it.isik in 30..60 }),
-            bant("Aydınlık", "%60+", isikli.filter { it.isik > 60 }),
+            bant(R.string.los, R.string.ar_los, isikli.filter { it.isik < 30 }),
+            bant(R.string.orta, R.string.ar_orta, isikli.filter { it.isik in 30..60 }),
+            bant(R.string.aydinlik, R.string.ar_aydinlik, isikli.filter { it.isik > 60 }),
         ),
         sicaklik = listOf(
-            bant("Serin", "< 22°C", sicakli.filter { it.sicaklik!! < 22.0 }),
-            bant("Ilık", "22–26°C", sicakli.filter { it.sicaklik!! in 22.0..26.0 }),
-            bant("Sıcak", "> 26°C", sicakli.filter { it.sicaklik!! > 26.0 }),
+            bant(R.string.serin, R.string.ar_serin, sicakli.filter { it.sicaklik!! < 22.0 }),
+            bant(R.string.ilik, R.string.ar_ilik, sicakli.filter { it.sicaklik!! in 22.0..26.0 }),
+            bant(R.string.sicak, R.string.ar_sicak, sicakli.filter { it.sicaklik!! > 26.0 }),
         ),
         tamamlanan = oturumlar.filter { it.tamamlandi },
         yarida = oturumlar.filter { !it.tamamlandi },
@@ -118,8 +120,8 @@ fun AnalizBolumu(ui: UiDurum) {
             Icon(Icons.Rounded.Insights, null, tint = MetinIkinci)
             Spacer(Modifier.width(8.dp))
             Column(Modifier.weight(1f)) {
-                Text("Analiz", style = MaterialTheme.typography.titleLarge)
-                Text("Son 7 gün · ${a.calismaDk} dk çalışma verisi",
+                Text(yazi(R.string.analiz), style = MaterialTheme.typography.titleLarge)
+                Text(yazi(R.string.analiz_alt, a.calismaDk),
                     style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
             }
             if (ui.analizYukleniyor) CircularProgressIndicator(Modifier.padding(12.dp).width(20.dp), strokeWidth = 2.dp)
@@ -130,8 +132,7 @@ fun AnalizBolumu(ui: UiDurum) {
         if (a.calismaDk < 30) {
             Kart(Modifier.fillMaxWidth()) {
                 Text(
-                    "Ortam analizi için en az 30 dakikalık çalışma verisi gerekiyor (şu an ${a.calismaDk} dk). " +
-                        "Masa açıkken her dakika bir ölçüm toplanır; birkaç gün kullanınca burası dolacak.",
+                    yazi(R.string.analiz_az, a.calismaDk),
                     color = MetinIkinci, style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -140,38 +141,38 @@ fun AnalizBolumu(ui: UiDurum) {
 
         Kart(Modifier.fillMaxWidth()) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Baslik("Gürültü ve dikkat", "Çalışırken masada kalma oranı")
+                Baslik(yazi(R.string.gd_baslik), yazi(R.string.gd_alt))
                 OranCubugu(a.sessiz, enIyi = false)
                 OranCubugu(a.gurultulu, enIyi = false)
                 val s = a.sessiz.oran; val g = a.gurultulu.oran
                 if (s != null && g != null) {
                     val fark = ((s - g) * 100).roundToInt()
                     Yorum(when {
-                        fark >= 5 -> "Gürültülü dakikalarda masada kalma $fark puan daha düşük: gürültü dikkatini dağıtıyor olabilir."
-                        fark <= -5 -> "Gürültülü dakikalarda bile masada daha çok kalmışsın (${-fark} puan). Gürültü seni pek etkilemiyor."
-                        else -> "Gürültülü ve sessiz dakikalar arasında belirgin bir fark yok."
+                        fark >= 5 -> yazi(R.string.gd_dusuk, fark)
+                        fark <= -5 -> yazi(R.string.gd_yuksek, -fark)
+                        else -> yazi(R.string.gd_ayni)
                     })
                 } else {
-                    Yorum("Karşılaştırma için her iki gruptan da en az $EN_AZ_DK dakika gerekiyor.")
+                    Yorum(yazi(R.string.gd_az, EN_AZ_DK))
                 }
             }
         }
 
-        BantKarti("Işık", "Hangi ışıkta masada daha çok kaldın?", a.isik)
-        BantKarti("Sıcaklık", "Hangi sıcaklıkta masada daha çok kaldın?", a.sicaklik)
+        BantKarti(yazi(R.string.isik), yazi(R.string.isik_soru), a.isik)
+        BantKarti(yazi(R.string.sicaklik), yazi(R.string.sicaklik_soru), a.sicaklik)
 
         if (a.tamamlanan.isNotEmpty() && a.yarida.isNotEmpty()) {
             Kart(Modifier.fillMaxWidth()) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Baslik("Oturumlar", "Tamamlanan ve yarıda kalan oturumların ortamı")
-                    OturumOzeti("Tamamlanan", a.tamamlanan, Yesil)
-                    OturumOzeti("Yarıda kalan", a.yarida, Amber)
+                    Baslik(yazi(R.string.oturumlar), yazi(R.string.oturumlar_alt))
+                    OturumOzeti(yazi(R.string.tamamlanan), a.tamamlanan, Yesil)
+                    OturumOzeti(yazi(R.string.yarida_kalan), a.yarida, Amber)
                 }
             }
         }
 
         Text(
-            "Bunlar birlikte görülen eğilimler, kesin sebep göstermez. Veri arttıkça sonuçlar daha güvenilir olur.",
+            yazi(R.string.egilim),
             style = MaterialTheme.typography.labelMedium, color = MetinIkinci,
             modifier = Modifier.padding(horizontal = 4.dp)
         )
@@ -196,22 +197,22 @@ private fun HaftaKarsilastirma(bu: Int, gecen: Int) {
     Kart(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Bu hafta", style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
+                Text(yazi(R.string.bu_hafta), style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
                 Text(kisaSure(bu), style = MaterialTheme.typography.titleMedium)
             }
             Column(Modifier.weight(1f)) {
-                Text("Geçen hafta", style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
+                Text(yazi(R.string.gecen_hafta), style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
                 Text(kisaSure(gecen), style = MaterialTheme.typography.titleMedium)
             }
             val (ikon, metin, renk) = when {
-                gecen == 0 && bu == 0 -> Triple(Icons.AutoMirrored.Rounded.TrendingFlat, "veri yok", MetinIkinci)
-                gecen == 0 -> Triple(Icons.AutoMirrored.Rounded.TrendingUp, "yeni", Yesil)
+                gecen == 0 && bu == 0 -> Triple(Icons.AutoMirrored.Rounded.TrendingFlat, yazi(R.string.veri_yok), MetinIkinci)
+                gecen == 0 -> Triple(Icons.AutoMirrored.Rounded.TrendingUp, yazi(R.string.yeni), Yesil)
                 else -> {
                     val y = ((bu - gecen) * 100f / gecen).roundToInt()
                     when {
-                        y > 0 -> Triple(Icons.AutoMirrored.Rounded.TrendingUp, "+%$y", Yesil)
-                        y < 0 -> Triple(Icons.AutoMirrored.Rounded.TrendingDown, "-%${-y}", Amber)
-                        else -> Triple(Icons.AutoMirrored.Rounded.TrendingFlat, "aynı", MetinIkinci)
+                        y > 0 -> Triple(Icons.AutoMirrored.Rounded.TrendingUp, "+" + yuzde(y), Yesil)
+                        y < 0 -> Triple(Icons.AutoMirrored.Rounded.TrendingDown, "-" + yuzde(-y), Amber)
+                        else -> Triple(Icons.AutoMirrored.Rounded.TrendingFlat, yazi(R.string.ayni), MetinIkinci)
                     }
                 }
             }
@@ -232,8 +233,8 @@ private fun BantKarti(baslik: String, alt: String, bantlar: List<Bant>) {
             bantlar.forEach { OranCubugu(it, enIyi = gecerli >= 2 && it == enIyi) }
             Yorum(
                 if (gecerli >= 2 && enIyi != null)
-                    "En çok \"${enIyi.ad.lowercase()}\" (${enIyi.aralik}) ortamda masada kaldın: %${(enIyi.oran!! * 100).roundToInt()}."
-                else "Karşılaştırma için en az iki aralıkta $EN_AZ_DK'ar dakika veri gerekiyor."
+                    yazi(R.string.en_cok, yazi(enIyi.ad).lowercase(dil()), yazi(enIyi.aralik, GURULTULU_ESIK), yuzde((enIyi.oran!! * 100).roundToInt()))
+                else yazi(R.string.aralik_az, EN_AZ_DK)
             )
         }
     }
@@ -243,15 +244,15 @@ private fun BantKarti(baslik: String, alt: String, bantlar: List<Bant>) {
 private fun OranCubugu(b: Bant, enIyi: Boolean) {
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(b.ad, style = MaterialTheme.typography.labelLarge, color = MetinAna)
+            Text(yazi(b.ad), style = MaterialTheme.typography.labelLarge, color = MetinAna)
             Spacer(Modifier.width(6.dp))
-            Text(b.aralik, style = MaterialTheme.typography.labelMedium, color = MetinIkinci, modifier = Modifier.weight(1f))
+            Text(yazi(b.aralik, GURULTULU_ESIK), style = MaterialTheme.typography.labelMedium, color = MetinIkinci, modifier = Modifier.weight(1f))
             if (enIyi) {
-                Text("en iyi", style = MaterialTheme.typography.labelMedium, color = Yesil)
+                Text(yazi(R.string.en_iyi), style = MaterialTheme.typography.labelMedium, color = Yesil)
                 Spacer(Modifier.width(8.dp))
             }
             Text(
-                b.oran?.let { "%${(it * 100).roundToInt()}" } ?: "az veri",
+                b.oran?.let { yuzde((it * 100).roundToInt()) } ?: yazi(R.string.az_veri),
                 style = MaterialTheme.typography.labelLarge,
                 color = if (b.oran != null) MetinAna else MetinIkinci
             )
@@ -266,7 +267,7 @@ private fun OranCubugu(b: Bant, enIyi: Boolean) {
                 )
             }
         }
-        Text("${b.dk} dk", style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
+        Text(yazi(R.string.dk, b.dk), style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
     }
 }
 
@@ -280,7 +281,8 @@ private fun OturumOzeti(ad: String, liste: List<Oturum>, renk: Color) {
         Spacer(Modifier.width(8.dp))
         Text("$ad (${liste.size})", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
         Text(
-            "ışık %$isik" + (if (sicaklar.isNotEmpty()) " · %.1f°C".format(sicaklar.average()) else "") + " · $gurultu ses",
+            yazi(R.string.isik_n, yuzde(isik)) + (if (sicaklar.isNotEmpty()) " · " + derece(sicaklar.average()) else "") +
+                " · " + yazi(R.string.n_ses, gurultu),
             style = MaterialTheme.typography.labelMedium, color = MetinIkinci
         )
     }

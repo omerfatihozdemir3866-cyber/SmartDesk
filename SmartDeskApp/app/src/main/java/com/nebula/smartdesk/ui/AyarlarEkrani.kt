@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import com.nebula.smartdesk.R
 import com.nebula.smartdesk.data.Ayarlar
 import com.nebula.smartdesk.data.FirebaseRepo
 import com.nebula.smartdesk.ui.theme.Amber
@@ -53,7 +54,7 @@ fun AyarlarEkrani(
     ui: UiDurum,
     kaydet: (Ayarlar) -> Unit,
     yenile: () -> Unit,
-    komut: (String, String) -> Unit,
+    komut: (String, Int) -> Unit,
 ) {
     LaunchedEffect(Unit) { yenile() }
     val kayitli = ui.ayarlar ?: Ayarlar()
@@ -72,71 +73,71 @@ fun AyarlarEkrani(
             .padding(horizontal = 20.dp)
     ) {
         Spacer(Modifier.height(8.dp))
-        Text("Zamanlayıcı", style = MaterialTheme.typography.titleLarge)
+        Text(yazi(R.string.zamanlayici), style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.height(10.dp))
 
         Kart(Modifier.fillMaxWidth()) {
             Column {
-                KaydiriciSatiri(Icons.Rounded.Timer, Mor, "Çalışma süresi", "${calisma.toInt()} dk",
+                KaydiriciSatiri(Icons.Rounded.Timer, Mor, yazi(R.string.calisma_suresi), yazi(R.string.dk, calisma.toInt()),
                     calisma, 5f..90f, 16) { calisma = it }
                 Spacer(Modifier.height(18.dp))
-                KaydiriciSatiri(Icons.Rounded.Coffee, Turkuaz, "Mola süresi", "${mola.toInt()} dk",
+                KaydiriciSatiri(Icons.Rounded.Coffee, Turkuaz, yazi(R.string.mola_suresi), yazi(R.string.dk, mola.toInt()),
                     mola, 1f..30f, 28) { mola = it }
                 Spacer(Modifier.height(12.dp))
                 Row {
                     HazirAyar("Pomodoro 25/5") { calisma = 25f; mola = 5f }
-                    HazirAyar("Uzun 50/10") { calisma = 50f; mola = 10f }
-                    HazirAyar("Kısa 15/3") { calisma = 15f; mola = 3f }
+                    HazirAyar(yazi(R.string.uzun)) { calisma = 50f; mola = 10f }
+                    HazirAyar(yazi(R.string.kisa)) { calisma = 15f; mola = 3f }
                 }
             }
         }
 
         Spacer(Modifier.height(20.dp))
-        Text("Masa", style = MaterialTheme.typography.titleLarge)
+        Text(yazi(R.string.masa), style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.height(10.dp))
 
         Kart(Modifier.fillMaxWidth()) {
             Column {
-                KaydiriciSatiri(Icons.Rounded.Straighten, Indigo, "Algılama mesafesi", "${mesafe.toInt()} cm",
+                KaydiriciSatiri(Icons.Rounded.Straighten, Indigo, yazi(R.string.algilama), "${mesafe.toInt()} cm",
                     mesafe, 20f..150f, 12) { mesafe = it }
                 Text(
-                    "Ultrasonik sensör bu mesafeden yakın bir şey görürse öğrenci masada sayılır.",
+                    yazi(R.string.algilama_alt),
                     style = MaterialTheme.typography.bodyMedium, color = MetinIkinci,
                     modifier = Modifier.padding(start = 52.dp)
                 )
                 Spacer(Modifier.height(18.dp))
-                AnahtarSatiri(Icons.Rounded.AutoMode, Mavi, "Otomatik başlat",
-                    "Masaya oturunca sayaç kendiliğinden başlar", otoBaslat) { otoBaslat = it }
+                AnahtarSatiri(Icons.Rounded.AutoMode, Mavi, yazi(R.string.oto),
+                    yazi(R.string.oto_alt), otoBaslat) { otoBaslat = it }
                 Spacer(Modifier.height(14.dp))
-                AnahtarSatiri(if (buzzer) Icons.Rounded.Campaign else Icons.Rounded.VolumeOff, Amber, "Sesli uyarı",
-                    "Mola zamanı buzzer ile bildirilir", buzzer) { buzzer = it }
+                AnahtarSatiri(if (buzzer) Icons.Rounded.Campaign else Icons.Rounded.VolumeOff, Amber, yazi(R.string.sesli),
+                    yazi(R.string.sesli_alt), buzzer) { buzzer = it }
             }
         }
 
         Spacer(Modifier.height(16.dp))
         GradyanDugme(
-            if (ui.ayarKaydediliyor) "Gönderiliyor..." else if (degisti) "Kaydet ve masaya gönder" else "Ayarlar güncel",
+            if (ui.ayarKaydediliyor) yazi(R.string.gonderiliyor) else if (degisti) yazi(R.string.kaydet) else yazi(R.string.guncel),
             Icons.Rounded.Save, Mor, Mavi, Modifier.fillMaxWidth(), degisti && !ui.ayarKaydediliyor
         ) { kaydet(yeni) }
 
         Spacer(Modifier.height(10.dp))
-        TextButton(onClick = { komut("bip", "Masaya bip komutu gönderildi") }, modifier = Modifier.fillMaxWidth()) {
-            Text("Masayı test et (buzzer çalsın)")
+        TextButton(onClick = { komut("bip", R.string.k_bip) }, modifier = Modifier.fillMaxWidth()) {
+            Text(yazi(R.string.test))
         }
         TextButton(
-            onClick = { komut("kapat", "Masaya kapatma komutu gönderildi") },
+            onClick = { komut("kapat", R.string.k_kapat) },
             enabled = ui.masaCevrimici,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Masayı kapat", color = if (ui.masaCevrimici) com.nebula.smartdesk.ui.theme.Kirmizi else MetinIkinci)
+            Text(yazi(R.string.masayi_kapat), color = if (ui.masaCevrimici) com.nebula.smartdesk.ui.theme.Kirmizi else MetinIkinci)
         }
 
         Spacer(Modifier.height(16.dp))
-        Text("Hakkında", style = MaterialTheme.typography.titleLarge)
+        Text(yazi(R.string.hakkinda), style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.height(10.dp))
         Kart(Modifier.fillMaxWidth()) {
             Column {
-                BilgiSatiri(Icons.Rounded.Person, Pembe, "omerfatihozdemir3866-cyber", "SmartDesk · Deneyap Takımlar Dönemi 2026")
+                BilgiSatiri(Icons.Rounded.Person, Pembe, "omerfatihozdemir3866-cyber", yazi(R.string.program))
                 Spacer(Modifier.height(14.dp))
                 BilgiSatiri(Icons.Rounded.Storage, Turkuaz, "Firebase Realtime Database",
                     FirebaseRepo.DB_URL.removePrefix("https://"))

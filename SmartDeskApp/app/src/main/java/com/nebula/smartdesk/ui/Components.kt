@@ -1,5 +1,6 @@
 package com.nebula.smartdesk.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -34,14 +35,17 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.nebula.smartdesk.R
 import com.nebula.smartdesk.ui.theme.Cizgi
 import com.nebula.smartdesk.ui.theme.MetinIkinci
 import com.nebula.smartdesk.ui.theme.Yuzey
 import com.nebula.smartdesk.ui.theme.Yuzey2
+import java.util.Locale
 
 /** Yumuşak kenarlı koyu kart */
 @Composable
@@ -238,17 +242,33 @@ fun IkincilDugme(ikon: ImageVector, aciklama: String, renk: Color, etkin: Boolea
 fun Modifier.tiklanabilir(etkin: Boolean, tikla: () -> Unit): Modifier =
     this.clickable(enabled = etkin, onClick = tikla)
 
+/** Telefonun diline göre metin (values = İngilizce, values-tr = Türkçe) */
+@Composable
+fun yazi(@StringRes id: Int, vararg deger: Any): String = stringResource(id, *deger)
+
+/** Uygulamanın o an kullandığı dil (tarih ve sayı biçimi için) */
+@Composable
+fun dil(): Locale = Locale.forLanguageTag(stringResource(R.string.dil))
+
+@Composable
+fun yuzde(n: Int): String = yazi(R.string.yuzde, n)
+
+@Composable
+fun derece(v: Double): String = "%.1f°C".format(dil(), v)
+
+@Composable
 fun sureMetni(sn: Int): String {
     val s = sn / 3600
     val d = (sn % 3600) / 60
-    return if (s > 0) "${s} sa ${d} dk" else "${d} dk"
+    return if (s > 0) yazi(R.string.sa_dk, s, d) else yazi(R.string.dk, d)
 }
 
 /** Dar kutular için kısa biçim: "7sa 35dk" */
+@Composable
 fun kisaSure(sn: Int): String {
     val s = sn / 3600
     val d = (sn % 3600) / 60
-    return if (s > 0) "${s}sa ${d}dk" else "${d}dk"
+    return if (s > 0) yazi(R.string.kisa_sa_dk, s, d) else yazi(R.string.kisa_dk, d)
 }
 
 fun sayacMetni(sn: Int): String = "%02d:%02d".format(sn / 60, sn % 60)

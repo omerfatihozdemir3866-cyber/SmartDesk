@@ -52,6 +52,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -62,6 +63,7 @@ import com.nebula.smartdesk.ui.GecmisEkrani
 import com.nebula.smartdesk.ui.MainViewModel
 import com.nebula.smartdesk.ui.PanelEkrani
 import com.nebula.smartdesk.ui.UiDurum
+import com.nebula.smartdesk.ui.yazi
 import com.nebula.smartdesk.ui.theme.Arkaplan
 import com.nebula.smartdesk.ui.theme.Amber
 import com.nebula.smartdesk.ui.theme.Kirmizi
@@ -84,12 +86,12 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private data class Sekme(val baslik: String, val ikon: androidx.compose.ui.graphics.vector.ImageVector)
+private data class Sekme(val baslik: Int, val ikon: androidx.compose.ui.graphics.vector.ImageVector)
 
 private val SEKMELER = listOf(
-    Sekme("Panel", Icons.Rounded.SpaceDashboard),
-    Sekme("Geçmiş", Icons.Rounded.Insights),
-    Sekme("Ayarlar", Icons.Rounded.Tune),
+    Sekme(R.string.sekme_panel, Icons.Rounded.SpaceDashboard),
+    Sekme(R.string.sekme_gecmis, Icons.Rounded.Insights),
+    Sekme(R.string.sekme_ayarlar, Icons.Rounded.Tune),
 )
 
 @Composable
@@ -98,9 +100,10 @@ fun Uygulama(vm: MainViewModel = viewModel()) {
     var sekme by rememberSaveable { mutableIntStateOf(0) }
     val snackbar = remember { SnackbarHostState() }
 
+    val baglam = LocalContext.current
     LaunchedEffect(ui.bildirim) {
         ui.bildirim?.let {
-            snackbar.showSnackbar(it)
+            snackbar.showSnackbar(baglam.getString(it))
             vm.bildirimGosterildi()
         }
     }
@@ -119,8 +122,8 @@ fun Uygulama(vm: MainViewModel = viewModel()) {
                     NavigationBarItem(
                         selected = sekme == i,
                         onClick = { sekme = i },
-                        icon = { Icon(s.ikon, s.baslik) },
-                        label = { Text(s.baslik) },
+                        icon = { Icon(s.ikon, yazi(s.baslik)) },
+                        label = { Text(yazi(s.baslik)) },
                         colors = NavigationBarItemDefaults.colors(
                             selectedIconColor = Color.White,
                             selectedTextColor = Color.White,
@@ -146,21 +149,21 @@ fun Uygulama(vm: MainViewModel = viewModel()) {
 }
 
 @Composable
-private fun UstBar(ui: UiDurum, komut: (String, String) -> Unit) {
+private fun UstBar(ui: UiDurum, komut: (String, Int) -> Unit) {
     var kapatOnayi by remember { mutableStateOf(false) }
     if (kapatOnayi) {
         AlertDialog(
             onDismissRequest = { kapatOnayi = false },
             icon = { Icon(Icons.Rounded.PowerSettingsNew, contentDescription = null, tint = Kirmizi) },
-            title = { Text("Masa kapatılsın mı?") },
-            text = { Text("Masa uyku moduna geçer. Uygulamadan ya da dokunmatik tuşa 2 sn basılı tutarak tekrar açabilirsin.") },
+            title = { Text(yazi(R.string.kapat_soru)) },
+            text = { Text(yazi(R.string.kapat_aciklama)) },
             confirmButton = {
                 TextButton(onClick = {
                     kapatOnayi = false
-                    komut("kapat", "Masaya kapatma komutu gönderildi")
-                }) { Text("Kapat", color = Kirmizi) }
+                    komut("kapat", R.string.k_kapat)
+                }) { Text(yazi(R.string.kapat), color = Kirmizi) }
             },
-            dismissButton = { TextButton(onClick = { kapatOnayi = false }) { Text("Vazgeç") } },
+            dismissButton = { TextButton(onClick = { kapatOnayi = false }) { Text(yazi(R.string.vazgec)) } },
             containerColor = Yuzey2,
         )
     }
@@ -182,14 +185,14 @@ private fun UstBar(ui: UiDurum, komut: (String, String) -> Unit) {
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text("SmartDesk", style = MaterialTheme.typography.headlineMedium)
-            Text("Akıllı Çalışma Masası", style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
+            Text(yazi(R.string.alt_baslik), style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
         }
         when {
-            ui.baglanti == Baglanti.HATA -> Etiket("Bağlantı yok", Kirmizi, nokta = true)
-            ui.baglanti == Baglanti.BAGLANIYOR -> Etiket("Bağlanıyor", Amber, nokta = true)
-            ui.masaCevrimici -> Etiket("Canlı", Yesil, nokta = true)
-            ui.masaKapatildi -> Etiket("Kapatıldı", MetinIkinci, nokta = true)
-            else -> Etiket("Masa kapalı", MetinIkinci, nokta = true)
+            ui.baglanti == Baglanti.HATA -> Etiket(yazi(R.string.b_yok), Kirmizi, nokta = true)
+            ui.baglanti == Baglanti.BAGLANIYOR -> Etiket(yazi(R.string.b_baglaniyor), Amber, nokta = true)
+            ui.masaCevrimici -> Etiket(yazi(R.string.b_canli), Yesil, nokta = true)
+            ui.masaKapatildi -> Etiket(yazi(R.string.b_kapatildi), MetinIkinci, nokta = true)
+            else -> Etiket(yazi(R.string.b_kapali), MetinIkinci, nokta = true)
         }
         if (ui.masaCevrimici) {
             Spacer(Modifier.width(6.dp))
@@ -200,7 +203,7 @@ private fun UstBar(ui: UiDurum, komut: (String, String) -> Unit) {
                     .clip(RoundedCornerShape(12.dp))
                     .background(Kirmizi.copy(alpha = 0.15f))
             ) {
-                Icon(Icons.Rounded.PowerSettingsNew, "Masayı kapat", tint = Kirmizi)
+                Icon(Icons.Rounded.PowerSettingsNew, yazi(R.string.masayi_kapat), tint = Kirmizi)
             }
         }
     }

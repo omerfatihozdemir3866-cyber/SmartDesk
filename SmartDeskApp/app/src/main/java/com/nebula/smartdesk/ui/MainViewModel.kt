@@ -1,7 +1,9 @@
 package com.nebula.smartdesk.ui
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.nebula.smartdesk.R
 import com.nebula.smartdesk.data.Ayarlar
 import com.nebula.smartdesk.data.Durum
 import com.nebula.smartdesk.data.FirebaseRepo
@@ -38,7 +40,7 @@ data class UiDurum(
     val olcumYukleniyor: Boolean = false,
     val analizOlcumleri: List<Olcum> = emptyList(),   // son 7 günün dakikalık ölçümleri
     val analizYukleniyor: Boolean = false,
-    val bildirim: String? = null,
+    @StringRes val bildirim: Int? = null,
 ) {
     /** Masa dokunmatik tuşla kapatıldıysa son durum "KAPALI" olur. */
     val masaKapatildi: Boolean
@@ -100,10 +102,10 @@ class MainViewModel : ViewModel() {
         gecmisiYukle()
     }
 
-    fun komut(islem: String, aciklama: String) {
+    fun komut(islem: String, @StringRes aciklama: Int) {
         viewModelScope.launch {
             val ok = FirebaseRepo.komutGonder(islem)
-            bildir(if (ok) aciklama else "Komut gönderilemedi")
+            bildir(if (ok) aciklama else R.string.h_komut)
         }
     }
 
@@ -118,7 +120,7 @@ class MainViewModel : ViewModel() {
             _ui.update { it.copy(ayarKaydediliyor = true) }
             val ok = FirebaseRepo.ayarlariKaydet(a)
             _ui.update { it.copy(ayarKaydediliyor = false, ayarlar = if (ok) a else it.ayarlar) }
-            bildir(if (ok) "Ayarlar masaya gönderildi" else "Ayarlar kaydedilemedi")
+            bildir(if (ok) R.string.ayar_gitti else R.string.h_ayar)
         }
     }
 
@@ -164,11 +166,11 @@ class MainViewModel : ViewModel() {
                 if (it.ortamTarihi != tarih) it   // bu arada başka güne geçildi
                 else it.copy(olcumler = o ?: emptyList(), olcumYukleniyor = false)
             }
-            if (o == null) bildir("Ölçümler alınamadı")
+            if (o == null) bildir(R.string.h_olcum)
         }
     }
 
     fun bildirimGosterildi() = _ui.update { it.copy(bildirim = null) }
 
-    private fun bildir(m: String) = _ui.update { it.copy(bildirim = m) }
+    private fun bildir(@StringRes m: Int) = _ui.update { it.copy(bildirim = m) }
 }

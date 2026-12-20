@@ -37,6 +37,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nebula.smartdesk.R
 import com.nebula.smartdesk.data.Gunluk
 import com.nebula.smartdesk.data.Oturum
 import com.nebula.smartdesk.ui.theme.Amber
@@ -51,9 +52,6 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
-import java.util.Locale
-
-private val TR = Locale("tr", "TR")
 
 @Composable
 fun GecmisEkrani(ui: UiDurum, yenile: () -> Unit, ortamGunu: (Long) -> Unit) {
@@ -79,23 +77,23 @@ fun GecmisEkrani(ui: UiDurum, yenile: () -> Unit, ortamGunu: (Long) -> Unit) {
     ) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
-                Text("Bu hafta", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                Text(yazi(R.string.bu_hafta), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                 if (ui.gecmisYukleniyor) CircularProgressIndicator(Modifier.padding(12.dp).width(20.dp), strokeWidth = 2.dp)
-                else IconButton(onClick = yenile) { Icon(Icons.Rounded.Refresh, "Yenile", tint = MetinIkinci) }
+                else IconButton(onClick = yenile) { Icon(Icons.Rounded.Refresh, yazi(R.string.yenile), tint = MetinIkinci) }
             }
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OzetKutusu(Modifier.weight(1f), Icons.Rounded.Timer, Mor, "Toplam", kisaSure(haftaToplam))
-                OzetKutusu(Modifier.weight(1f), Icons.Rounded.Schedule, Mavi, "Ortalama",
+                OzetKutusu(Modifier.weight(1f), Icons.Rounded.Timer, Mor, yazi(R.string.toplam), kisaSure(haftaToplam))
+                OzetKutusu(Modifier.weight(1f), Icons.Rounded.Schedule, Mavi, yazi(R.string.ortalama),
                     kisaSure(if (aktifGun > 0) haftaToplam / aktifGun else 0))
-                OzetKutusu(Modifier.weight(1f), Icons.Rounded.Coffee, Turkuaz, "Mola", "$haftaMola")
+                OzetKutusu(Modifier.weight(1f), Icons.Rounded.Coffee, Turkuaz, yazi(R.string.molalar), "$haftaMola")
             }
         }
         item {
             Kart(Modifier.fillMaxWidth()) {
                 Column {
-                    Text("Günlük çalışma (dakika)", style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
+                    Text(yazi(R.string.gunluk), style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
                     Spacer(Modifier.height(16.dp))
                     HaftaGrafigi(hafta)
                 }
@@ -107,14 +105,14 @@ fun GecmisEkrani(ui: UiDurum, yenile: () -> Unit, ortamGunu: (Long) -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
                 Icon(Icons.Rounded.History, null, tint = MetinIkinci)
                 Spacer(Modifier.width(8.dp))
-                Text("Son oturumlar", style = MaterialTheme.typography.titleLarge)
+                Text(yazi(R.string.son_oturumlar), style = MaterialTheme.typography.titleLarge)
             }
         }
         if (ui.oturumlar.isEmpty() && !ui.gecmisYukleniyor) {
             item {
                 Kart(Modifier.fillMaxWidth()) {
                     Text(
-                        "Henüz kayıtlı oturum yok. Bir çalışma oturumu bitince burada görünecek.",
+                        yazi(R.string.oturum_yok),
                         color = MetinIkinci, style = MaterialTheme.typography.bodyMedium
                     )
                 }
@@ -184,7 +182,7 @@ private fun HaftaGrafigi(hafta: List<Pair<LocalDate, Int>>) {
         Row(Modifier.fillMaxWidth()) {
             hafta.forEachIndexed { i, (t, _) ->
                 Text(
-                    if (i == hafta.size - 1) "Bugün" else t.dayOfWeek.getDisplayName(TextStyle.SHORT, TR),
+                    if (i == hafta.size - 1) yazi(R.string.bugun) else t.dayOfWeek.getDisplayName(TextStyle.SHORT, dil()),
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.labelMedium,
                     color = if (i == hafta.size - 1) Amber else MetinIkinci,
@@ -195,10 +193,9 @@ private fun HaftaGrafigi(hafta: List<Pair<LocalDate, Int>>) {
     }
 }
 
-private val saatBicimi = DateTimeFormatter.ofPattern("d MMMM, HH:mm", TR)
-
 @Composable
 private fun OturumSatiri(o: Oturum) {
+    val saatBicimi = DateTimeFormatter.ofPattern(yazi(R.string.tarih_saat), dil())
     val zaman = (o.baslangic ?: (o.bitis - o.sureSn * 1000L)).let {
         Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).format(saatBicimi)
     }
@@ -210,13 +207,13 @@ private fun OturumSatiri(o: Oturum) {
             )
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(sureMetni(o.sureSn) + if (o.tamamlandi) " · tamamlandı" else " · yarıda kaldı",
+                Text(yazi(if (o.tamamlandi) R.string.tamamlandi else R.string.yarida, sureMetni(o.sureSn)),
                     style = MaterialTheme.typography.titleMedium)
                 Text(zaman, style = MaterialTheme.typography.bodyMedium, color = MetinIkinci)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text("ışık %${o.ortIsik}", style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
-                o.ortSicaklik?.let { Text("%.1f°C".format(it), style = MaterialTheme.typography.labelMedium, color = MetinIkinci) }
+                Text(yazi(R.string.isik_n, yuzde(o.ortIsik)), style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
+                o.ortSicaklik?.let { Text(derece(it), style = MaterialTheme.typography.labelMedium, color = MetinIkinci) }
             }
         }
     }

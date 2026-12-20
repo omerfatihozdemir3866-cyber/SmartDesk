@@ -11,6 +11,9 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 - **DHT11 → DHT22:** sıcaklık/nem sensörü beyaz DHT22 (AM2302) modülüyle değiştirildi; pin aynı (D5), VCC 3.3V.
 - **Mesafe ölçümü:** yankı gelmeyen (-1) ölçümler medyana katılmıyor; en az 2 geçerli ölçüm yoksa -1 dönüyor.
 - **Uygulama:** masa canlıyken her sekmede üstte kırmızı güç tuşu var, kapatmadan önce onay soruyor.
+- **İngilizce:** uygulama (sürüm 1.1.0) telefonun diline göre Türkçe ya da İngilizce açılıyor; `README.en.md` eklendi.
+- **STL:** depodaki gövde, 14 Aralık 2026'da basılan sürüm.
+- **APK imzası:** GitHub derlemesi artık hep aynı anahtarla imzalıyor.
 - Ekran görüntüleri ve belgeler yenilendi.
 
 ---
