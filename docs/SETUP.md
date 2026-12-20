@@ -39,7 +39,7 @@ The free Spark plan is enough; no credit card is needed. Menu names may change o
      <UID of the desk user>:    "masa"
      <UID of the phone user>:   "uygulama"
    ```
-8. Note the **Web API key** from **Project settings → General**. It appears after Authentication is enabled.
+8. In **Project settings → General → Your apps**, press the **`</>`** (Web) icon, name the app `SmartDesk`, leave Hosting unticked and press **Register app**. This is only a registration and costs nothing. Note the `apiKey: "..."` value in the code: this is your **Web API key**.
 
 ✅ You have a database URL, a Web API key, a desk account and a phone account.
 

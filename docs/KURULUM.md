@@ -64,7 +64,9 @@ yetkiler/
 ```
 
 ### 3.5 API anahtarını al
-**Project settings (dişli) → General → Web API key** değerini not al. Anahtar, Authentication açıldıktan sonra görünür.
+1. **Project settings (dişli) → General → Your apps** altında **`</>`** (Web) simgesine bas, ad olarak `SmartDesk` yaz,
+   Hosting kutusunu boş bırak ve **Register app** de. Bu yalnızca bir kayıttır; web sitesi açmaz, ücretsizdir.
+2. Açılan kodda `apiKey: "..."` satırındaki değeri not al. Sonradan yine aynı sayfada, **Your apps** altında görünür.
 
 ✅ Elinde şunlar olmalı: veritabanı adresi, Web API anahtarı, masa hesabı, telefon hesabı.
 
