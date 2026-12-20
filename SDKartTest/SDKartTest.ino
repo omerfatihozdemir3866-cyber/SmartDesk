@@ -10,6 +10,7 @@
   exFAT ise bilgisayarda FAT32 olarak bicimlendir.
 
   Serial Monitor: 115200 baud. Test bitince 'r' gonderirsen tekrarlar.
+  Bu test yalnizca SD kart icindir; masanin asil kodu SmartDesk/SmartDesk.ino.
 */
 
 #include "FS.h"
