@@ -20,7 +20,7 @@ Bu depo herkese açıktır. Aşağıdaki bilgiler **depoya asla girmez**:
   sonra depodan kaldır. Commit geçmişinde kalan sır silinmiş sayılmaz.
 
 ## Erişim denetimi
-- Firebase'e yalnızca yetki verilmiş iki hesap ulaşır; kurallar ve kurulum: [docs/FIREBASE.md](docs/FIREBASE.md).
+- Firebase'e yalnızca yetki verilmiş iki hesap ulaşır; kurallar: [docs/FIREBASE.md](docs/FIREBASE.md), kurulum: [docs/KURULUM.md](docs/KURULUM.md).
 - Kart ve uygulama yalnızca HTTPS kullanır, ikisi de sunucunun sertifikasını doğrular.
 
 ## Güvenlik açığı bildirme

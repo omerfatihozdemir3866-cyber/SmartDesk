@@ -5,7 +5,7 @@
 1. Arduino IDE'de **Kart Yöneticisi**'nden `esp32` (Espressif) paketini kur. Deneyap kartları bu pakette.
 2. **Kütüphane Yöneticisi**'nden kur: `LiquidCrystal I2C` (Frank de Brabander),
    `DHT sensor library` (Adafruit) ve `Adafruit Unified Sensor`.
-3. `SmartDesk/gizli.h` dosyasını aç, `WIFI_ADI` ve `WIFI_SIFRE` alanlarını doldur; Firebase girişi için [FIREBASE.md](FIREBASE.md).
+3. `SmartDesk/gizli.h` dosyasını aç, `WIFI_ADI` ve `WIFI_SIFRE` alanlarını doldur; Firebase girişi için [kurulum rehberi](KURULUM.md#3-firebase).
    Yarışmada salonun Wi-Fi'si yoksa telefonun **mobil erişim noktasının** bilgilerini yaz.
 4. **Araçlar → Kart → Deneyap Kart v2**'yi seç, portu seç, **Yükle**.
 5. Seri Monitör'ü 115200 baud ile aç; her 2 saniyede bir durum satırı görünür.

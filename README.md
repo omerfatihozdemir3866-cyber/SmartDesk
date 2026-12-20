@@ -9,6 +9,8 @@ Masa, öğrencinin oturup oturmadığını kendisi algılar, çalışma süresin
 uyarıyla mola verdirir ve ortamın çalışmaya uygun olup olmadığını (ışık, sıcaklık, nem, gürültü) ölçer.
 Bütün veriler buluta (Firebase) kaydedilir ve Android uygulamasından canlı izlenir.
 
+> 🛠️ **Kendi SmartDesk'ini yapmak ister misin?** Baştan sona adım adım: **[Kurulum rehberi](docs/KURULUM.md)**
+
 ---
 
 ## Problem
@@ -94,21 +96,16 @@ Kutu OpenSCAD ile tasarlandı. STL dosyaları, baskı ayarları ve montaj adıml
 | `SmartDesk-genel.apk` | Herkesin kurabileceği uygulama (depoda yok; GitHub Actions çıktısından indirilir) |
 | [`.github/workflows/derle.yml`](.github/workflows/derle.yml) | Otomatik derleme: her gönderimde kart kodları ve APK |
 | [`SECURITY.md`](SECURITY.md) | Gizli bilgilerin nerede durduğu, güvenlik kuralları |
+| [`docs/KURULUM.md`](docs/KURULUM.md) | **Sıfırdan kurulum rehberi** |
 | [`docs/DONANIM.md`](docs/DONANIM.md) | Malzeme listesi, bağlantı şeması, montaj notları |
 | [`docs/KART_YAZILIMI.md`](docs/KART_YAZILIMI.md) | Kart yazılımının çalışma mantığı ve yükleme adımları |
 | [`docs/FIREBASE.md`](docs/FIREBASE.md) | Veritabanı yapısı ve güvenlik kuralları |
 | [`docs/ANDROID.md`](docs/ANDROID.md) | Uygulamanın ekranları, derleme ve kurulum |
 | [`KAYIT_GUNLUGU.md`](KAYIT_GUNLUGU.md) | Projenin geliştirme günlüğü |
 
-## Hızlı başlangıç
+## Kurulum
 
-1. Devreyi [docs/DONANIM.md](docs/DONANIM.md)'deki tabloya göre kur.
-2. Önce `DeneyapProje/DeneyapProje.ino` ile bütün sensörleri test et.
-3. Kendi ücretsiz Firebase projeni aç: [adım adım rehber](docs/FIREBASE.md#sıfırdan-kurulum). Veriler yalnızca senin projende durur.
-4. `SmartDesk/gizli.h.ornek`'i `gizli.h` adıyla kopyala, Firebase bilgilerini yaz. Wi-Fi ağlarını SD karttaki
-   `wifi.txt`'ye yaz (örnek: `SD_Kart_Icerigi/wifi.txt.ornek`).
-5. Arduino IDE'de kart olarak **Deneyap Kart v2**'yi, **Araçlar → Partition Scheme** olarak **Minimal SPIFFS**'i seç, `SmartDesk/SmartDesk.ino`'yu yükle.
-6. APK'yı GitHub'a giriş yapıp **Actions → son "Derle" çalışması → SmartDesk-APK-genel**'den indir, telefona kur. İlk açılışta kendi Firebase bilgilerini yaz ve giriş yap. Üstte **"Canlı"** yazıyorsa masa ile telefon haberleşiyordur.
+Bütün adımlar **[kurulum rehberinde](docs/KURULUM.md)**: devre, kendi ücretsiz Firebase projen, kartın ayarı, uygulama ve sık karşılaşılan sorunlar.
 
 ## Kullanılan teknolojiler
 

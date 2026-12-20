@@ -36,7 +36,7 @@ void kapaliAgDongusu() {
 
 void agGorevi(void *) {
   tlsBaslat();
-  if (!girisGerekli()) Serial.println("[Kimlik] gizli.h'de giris bilgisi yok: kimliksiz baglaniliyor (docs/FIREBASE.md)");
+  if (!girisGerekli()) Serial.println("[Kimlik] gizli.h'de giris bilgisi yok: kimliksiz baglaniliyor (docs/KURULUM.md)");
   bool ilkKurulum = false;
   char yuklenenTarih[11] = "";
   unsigned long sonGonderim = 0, sonKontrol = 0;
