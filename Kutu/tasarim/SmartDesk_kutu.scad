@@ -1,5 +1,5 @@
 // =====================================================================
-//  SmartDesk – Akıllı Çalışma Masası kutusu (Nebula Takımı)
+//  SmartDesk – Akıllı Çalışma Masası kutusu
 //  OpenSCAD ile parametrik tasarım. Tüm ölçüler mm.
 //
 //  Hangi parçanın üretileceğini "parca" belirler:
