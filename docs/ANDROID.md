@@ -3,7 +3,7 @@
 - **Paket adı:** `com.nebula.smartdesk` · **Sürüm:** 1.0.0
 - **En düşük Android:** 8.0 (API 26) · **Hedef:** Android 14 (API 34)
 - **Teknoloji:** Kotlin, Jetpack Compose, Material 3, koyu tema
-- **Kurulum dosyası:** GitHub'da **Actions → son "Derle" çalışması → SmartDesk-APK** (şifreli zip, şifre takımda)
+- **Kurulum dosyası:** GitHub'da **Actions → son "Derle" çalışması → SmartDesk-APK** (şifreli zip, şifre proje sahibinde)
 
 ## Ekranlar
 
