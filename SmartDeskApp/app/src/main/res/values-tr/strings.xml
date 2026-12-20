@@ -2,6 +2,7 @@
 <!-- Türkçe: telefonun dili Türkçeyse kullanılır -->
 <resources>
     <string name="dil">tr</string>
+    <string name="dil_baslik">Dil</string>
     <string name="yuzde">%%%1$d</string>
     <string name="dk">%1$d dk</string>
     <string name="sn">%1$d sn</string>

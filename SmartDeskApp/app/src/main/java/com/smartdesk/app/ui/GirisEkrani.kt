@@ -119,9 +119,11 @@ internal fun KarsilamaDuzeni(@StringRes aciklama: Int, form: @Composable ColumnS
             .systemBarsPadding()
             .imePadding()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 28.dp, vertical = 64.dp),
+            .padding(start = 28.dp, end = 28.dp, top = 16.dp, bottom = 64.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        DilSecici(Modifier.align(Alignment.End))
+        Spacer(Modifier.height(32.dp))
         Box(
             Modifier
                 .size(72.dp)

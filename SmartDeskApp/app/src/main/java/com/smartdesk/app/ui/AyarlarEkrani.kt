@@ -135,6 +135,11 @@ fun AyarlarEkrani(
         }
 
         Spacer(Modifier.height(16.dp))
+        Text(yazi(R.string.dil_baslik), style = MaterialTheme.typography.titleLarge)
+        Spacer(Modifier.height(10.dp))
+        DilSecici()
+
+        Spacer(Modifier.height(16.dp))
         Text(yazi(R.string.hakkinda), style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.height(10.dp))
         Kart(Modifier.fillMaxWidth()) {

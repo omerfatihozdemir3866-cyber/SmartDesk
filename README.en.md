@@ -40,7 +40,7 @@ Phone-based timers are distracting because they pull the student back to the pho
 | **Power-cut recovery** | If the power goes out, the unfinished session stays on the SD card (or in the board's own memory if there is no card); the desk offers to continue at start-up |
 | **Clock module** | DS1302 with battery: records keep the correct date and time without internet |
 | **Cloud** | Firebase Realtime Database: live status, daily summaries, all sessions |
-| **Android app** | Live timer, remote control, weekly chart, session history, settings; Turkish or English depending on the phone's language |
+| **Android app** | Live timer, remote control, weekly chart, session history, settings; Turkish or English depending on the phone's language (can be changed in the app) |
 | **Works offline** | Without Wi-Fi the desk keeps working on its own with all its features |
 
 The text on the desk's own LCD is in Turkish.

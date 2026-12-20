@@ -3,6 +3,7 @@
 <resources>
     <string name="app_name" translatable="false">SmartDesk</string>
     <string name="dil">en</string>
+    <string name="dil_baslik">Language</string>
     <string name="yuzde">%1$d%%</string>
     <string name="dk">%1$d min</string>
     <string name="sn">%1$d s</string>

@@ -40,7 +40,7 @@ Telefon tabanlı zamanlayıcılar ise öğrenciyi telefonun başına çağırdı
 | **Kesinti kurtarma** | Elektrik kesilirse yarım oturum SD kartta kalır (SD yoksa kartın hafızasında); açılışta "Devam? Dokun" |
 | **Saat modülü** | DS1302 + pil: internet yokken de kayıtlar doğru tarih/saatle tutulur |
 | **Bulut kaydı** | Firebase Realtime Database: anlık durum, günlük özetler, tüm oturumlar |
-| **Android uygulaması** | Canlı zamanlayıcı, uzaktan kontrol, haftalık grafik, oturum geçmişi, ayarlar; telefonun diline göre Türkçe ya da İngilizce |
+| **Android uygulaması** | Canlı zamanlayıcı, uzaktan kontrol, haftalık grafik, oturum geçmişi, ayarlar; telefonun diline göre Türkçe ya da İngilizce (uygulamadan değiştirilebilir) |
 | **İnternetsiz çalışma** | Wi-Fi yoksa masa tek başına tüm özellikleriyle çalışmaya devam eder |
 
 ## Uygulamadan görüntüler

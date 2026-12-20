@@ -242,7 +242,7 @@ fun IkincilDugme(ikon: ImageVector, aciklama: String, renk: Color, etkin: Boolea
 fun Modifier.tiklanabilir(etkin: Boolean, tikla: () -> Unit): Modifier =
     this.clickable(enabled = etkin, onClick = tikla)
 
-/** Telefonun diline göre metin (values = İngilizce, values-tr = Türkçe) */
+/** Seçilen dile, seçim yoksa telefonun diline göre metin (values = İngilizce, values-tr = Türkçe) */
 @Composable
 fun yazi(@StringRes id: Int, vararg deger: Any): String = stringResource(id, *deger)
 

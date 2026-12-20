@@ -1,5 +1,6 @@
 package com.smartdesk.app
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -60,6 +61,7 @@ import com.smartdesk.app.data.Kimlik
 import com.smartdesk.app.data.Sunucu
 import com.smartdesk.app.ui.AyarlarEkrani
 import com.smartdesk.app.ui.Baglanti
+import com.smartdesk.app.ui.Dil
 import com.smartdesk.app.ui.Etiket
 import com.smartdesk.app.ui.GecmisEkrani
 import com.smartdesk.app.ui.GirisEkrani
@@ -80,6 +82,8 @@ import com.smartdesk.app.ui.theme.Yuzey
 import com.smartdesk.app.ui.theme.Yuzey2
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(b: Context) = super.attachBaseContext(Dil.uygula(b))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
