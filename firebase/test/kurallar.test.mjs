@@ -99,6 +99,6 @@ test('bozuk veri reddedilir', async () => {
 test('kimse yetki listesini okuyamaz ve degistiremez', async () => {
   for (const kim of ['kimse', 'yabanci', 'masa', 'uygulama']) {
     await ret('GET', '/yetkiler', undefined, kim);
-    await ret('PUT', '/yetkiler/uid-yabanci', 'masa', kim);
+    await ret('PUT', '/yetkiler/uid-yabanci', '"masa"', kim);   // gecerli JSON metni
   }
 });
