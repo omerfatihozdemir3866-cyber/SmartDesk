@@ -20,6 +20,7 @@
 
 parca = "montaj";
 kapak_goster = true;   // montajda kapak görünsün mü
+breadboard = true;     // false: breadboard yuvası yok, taban içten düz; USB deliği aşağı uzar
 
 // ---------------- Genel ----------------
 duvar   = 2.4;     // yan duvar kalınlığı
@@ -156,8 +157,10 @@ module ekler() {
     for (s=[-1,1]) yatay_silindir_y(pir_x + s*pir_delik_ara/2, pir_z, 2, -0.1, pir_ara);
     for (s=[-1,1], sy=[-1,1]) ucgen_takviye(pir_x + s*pir_delik_ara/2, pir_z, 2, sy, 2.5, pir_ara-0.2);
     // Breadboard yuvası: sağ ve arka (yuvalı, düz) kenarlarda durdurucu; sol ve ön çıkıntılara açık
-    translate([bb_x+bb[0]+bb_pay, bb_y+6, -0.1]) cube([2, bb[1]-6+bb_pay+1.6, 5.1]);
-    translate([bb_x+12, bb_y+bb[1]+bb_pay, -0.1]) cube([bb[0]-12+bb_pay, 1.6, 5.1]);
+    if (breadboard) {
+        translate([bb_x+bb[0]+bb_pay, bb_y+6, -0.1]) cube([2, bb[1]-6+bb_pay+1.6, 5.1]);
+        translate([bb_x+12, bb_y+bb[1]+bb_pay, -0.1]) cube([bb[0]-12+bb_pay, 1.6, 5.1]);
+    }
     // DS1302 yuvası: alt raf (45° destekli) + iki yan çit
     translate([ds_x-0.6, D, ds_z]) rotate([90,0,90]) linear_extrude(ds_kart[0]+1.2)
         polygon([[0,0],[-5,0],[0,-5]]);
@@ -213,6 +216,10 @@ module oyuklar() {
     hull() {
         translate([-0.5, uy, uz]) cube([2, dk_usb_delik[0], dk_usb_delik[1]], center=true);   // iç yüzü (x=0) 0,5 mm aşar
         translate([-duvar-0.01, uy, uz]) cube([0.02, dk_usb_delik[0]+2, dk_usb_delik[1]+2], center=true);
+        if (!breadboard) {   // kart tabana yakın da durabilir: aynı deliğin altı z=1'e iner
+            translate([-0.5, uy, 1+dk_usb_delik[1]/2]) cube([2, dk_usb_delik[0], dk_usb_delik[1]], center=true);
+            translate([-duvar-0.01, uy, 1+dk_usb_delik[1]/2]) cube([0.02, dk_usb_delik[0]+2, dk_usb_delik[1]+2], center=true);
+        }
     }
     // Buzzer ses delikleri + kovan içi
     yatay_silindir_y(bz_x, bz_z, bz_cap/2, D-6.1, D-0.6);
@@ -296,7 +303,8 @@ module parcalar() {
     // PIR
     color("Green") translate([pir_x-pir_kart[0]/2, pir_ara, pir_z-pir_kart[1]/2]) cube([pir_kart[0], 1.6, pir_kart[1]]);
     color("White") translate([pir_x, pir_ara, pir_z]) rotate([90,0,0]) sphere(d=23);
-    // Deneyap Kart
+    // Deneyap Kart + breadboard
+    if (breadboard) {
     color("Crimson") translate([dk_x, dk_y, dk_ayak]) cube([dk_boy, dk_en, dk_pcb]);
     color("Silver") translate([dk_x+28, dk_y+3, dk_ayak+dk_pcb]) cube([20, 18, 3.2]);
     color("Black") for (v=[1.27, 24.13]) translate([dk_x+dk_ilk_pin-1.27, dk_y+v-1.27, dk_ayak-2.53]) cube([16*2.54, 2.54, 2.53]);
@@ -305,6 +313,7 @@ module parcalar() {
     color("Gainsboro") {   // geçme çıkıntıları (temsili)
         translate([bb_x-2, bb_y+bb[1]/2-3, 0]) cube([2, 6, bb[2]]);
         for (xx=[15, bb[0]-21]) translate([bb_x+xx, bb_y-2, 0]) cube([6, 2, bb[2]]);
+    }
     }
     // DS1302
     color("Teal") translate([ds_x, D-1.6-1, ds_z]) cube([ds_kart[0], 1.6, ds_kart[1]]);

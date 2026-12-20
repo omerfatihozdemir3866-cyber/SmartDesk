@@ -12,7 +12,7 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 - **Mesafe ölçümü:** yankı gelmeyen (-1) ölçümler medyana katılmıyor; en az 2 geçerli ölçüm yoksa -1 dönüyor.
 - **Uygulama:** masa canlıyken her sekmede üstte kırmızı güç tuşu var, kapatmadan önce onay soruyor.
 - **İngilizce:** uygulama (sürüm 1.1.0) telefonun diline göre Türkçe ya da İngilizce açılıyor; `README.en.md` eklendi.
-- **STL:** depodaki gövde, 14 Aralık 2026'da basılan sürüm.
+- **STL:** depodaki gövde, 14 Aralık 2026'da basılan sürüm. Breadboard kullanmayanlar için düz tabanlı gövde eklendi (henüz basılmadı).
 - **APK imzası:** GitHub derlemesi artık hep aynı anahtarla imzalıyor.
 - Ekran görüntüleri ve belgeler yenilendi.
 

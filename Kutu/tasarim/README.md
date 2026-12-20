@@ -23,15 +23,25 @@ DHT22, kartın ısısından etkilenmesin diye kartın tam karşı tarafında ve 
 
 ## Dosyalar
 
-Gövde STL'si 14 Aralık 2026'da PETG ile **basılan** sürümdür.
+İki gövdeden **yalnızca birini** basın; kapak ikisine de uyar. `SmartDesk_govde.stl`, 14 Aralık 2026'da PETG ile **basılan** sürümdür. Düz tabanlı gövde henüz basılmadı.
 
 | Dosya | Ne | Süre* | PLA |
 |---|---|---|---|
 | `stl/SmartDesk_deneme.stl` | **Önce bunu basın.** Ön panelin ince dilimi + dokunmatik deneme karesi (delikli) | ~1 sa 45 dk | ~18 g |
-| `stl/SmartDesk_govde.stl` | Ana kutu – tabanı yatağa gelecek şekilde, olduğu gibi | ~13 sa 10 dk | ~140 g |
+| `stl/SmartDesk_govde.stl` | Ana kutu, tabanında yarım boy breadboard yuvası var; tabanı yatağa gelecek şekilde, olduğu gibi | ~13 sa 10 dk | ~140 g |
+| `stl/SmartDesk_govde_duz_taban.stl` | Breadboard kullanmayanlar için: **tabanı içten düz**, USB-C deliği aşağı doğru uzun | ~13 sa 5 dk | ~140 g |
 | `stl/SmartDesk_kapak.stl` | Kapak – zaten ters çevrilmiş (yazılı yüz yatağa gelir) | ~2 sa | ~21 g |
 
 \* PrusaSlicer'ın varsayılan (yavaş, 60–80 mm/s) ayarıyla; hızlı yazıcılarda (Bambu, Prusa MK4 vb.) yaklaşık üçte biri. Toplam ~180 g PLA.
+
+### Düz tabanlı gövde
+
+![Düz tabanlı gövde](gorseller/duz_taban.png)
+
+Breadboard durdurucuları yok; kartı istediğin gibi (lehimli delikli plaket, bant, yükseltici) yerleştirebilirsin.
+USB-C deliği tabandan 1–19,6 mm arasında açık, yani kart tabana yakın da breadboard yüksekliğinde de durabilir.
+USB-C ucu sol duvara dönük ve kutunun ön-arka ortasına yakın (iç ön duvardan 36 mm) olmalı. Diğer her şey aynı.
+OpenSCAD'de `breadboard = false` ile üretilir.
 
 ## Kâğıt şablon (yazıcı olmadan deneme)
 
