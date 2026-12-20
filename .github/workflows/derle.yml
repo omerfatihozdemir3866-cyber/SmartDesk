@@ -5,6 +5,8 @@
 #   FIREBASE_URL        : Firebase Realtime Database adresi
 #   CIKTI_SIFRE         : SmartDesk.bin ve SmartDesk.apk bu sifreyle sifreli zip olarak saklanir
 #                         (depo herkese acik; derlenmis dosyalarin icinde Firebase adresi var)
+#   FIREBASE_API_KEY    : (istege bagli) Web API anahtari. Varsa uygulama giris ister.
+#   MASA_EPOSTA, MASA_SIFRE : (istege bagli) masanin Firebase hesabi. Yoksa .bin kimliksiz baglanir.
 #   DEBUG_KEYSTORE_B64  : (istege bagli) APK imza anahtari, base64. Yoksa yeni anahtarla imzalanir.
 name: Derle
 
@@ -55,9 +57,16 @@ jobs:
         if: matrix.kod == 'SmartDesk'
         env:
           FIREBASE_URL: ${{ secrets.FIREBASE_URL }}
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+          MASA_EPOSTA: ${{ secrets.MASA_EPOSTA }}
+          MASA_SIFRE: ${{ secrets.MASA_SIFRE }}
         run: |
           if [ -z "$FIREBASE_URL" ]; then echo "::warning::FIREBASE_URL gizli anahtari yok; kod derlenir ama buluta baglanamaz."; fi
           printf '#pragma once\n#define WIFI_ADI ""\n#define WIFI_SIFRE ""\n#define FIREBASE_URL "%s"\n' "$FIREBASE_URL" > SmartDesk/gizli.h
+          # Masa hesabi tanimli degilse API anahtarini da yazma: kart bos bilgiyle giris denemesin
+          if [ -n "$FIREBASE_API_KEY" ] && [ -n "$MASA_EPOSTA" ] && [ -n "$MASA_SIFRE" ]; then
+            printf '#define FIREBASE_API_KEY "%s"\n#define MASA_EPOSTA "%s"\n#define MASA_SIFRE "%s"\n' "$FIREBASE_API_KEY" "$MASA_EPOSTA" "$MASA_SIFRE" >> SmartDesk/gizli.h
+          fi
 
       - name: Derle
         # Minimal SPIFFS: kod bolmesi 1,25 MB yerine 1,9 MB (veriler SD karta yazildigi icin SPIFFS'e gerek yok)
@@ -87,6 +96,26 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+  kurallar:
+    name: Firebase kurallari (test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Kurallari emulatorde dene (gercek veritabanina dokunmaz)
+        working-directory: firebase
+        run: npx --yes firebase-tools@14 emulators:exec --only database --project demo-smartdesk "node --test test/kurallar.test.mjs"
+
   apk:
     name: Android uygulamasi (APK)
     runs-on: ubuntu-latest
@@ -114,10 +143,15 @@ jobs:
             echo "::warning::DEBUG_KEYSTORE_B64 yok; APK yeni bir anahtarla imzalanir, telefondaki eski surumun ustune kurulamaz."
           fi
 
+      - name: Uygulama testleri
+        working-directory: SmartDeskApp
+        run: gradle testReleaseUnitTest --console=plain
+
       - name: APK derle
         working-directory: SmartDeskApp
         env:
           FIREBASE_URL: ${{ secrets.FIREBASE_URL }}
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
         run: gradle assembleRelease --console=plain
 
       - name: APK'yi sifrele

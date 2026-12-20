@@ -9,6 +9,7 @@ import com.smartdesk.app.data.Durum
 import com.smartdesk.app.data.FirebaseRepo
 import com.smartdesk.app.data.Gunluk
 import com.smartdesk.app.data.JsonAgac
+import com.smartdesk.app.data.Kimlik
 import com.smartdesk.app.data.Olcum
 import com.smartdesk.app.data.Oturum
 import java.time.LocalDate
@@ -18,6 +19,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.json.JSONObject
@@ -73,22 +75,15 @@ class MainViewModel : ViewModel() {
 
     init {
         viewModelScope.launch {
-            FirebaseRepo.dinle("durum").collect { olay ->
-                when (olay) {
-                    is FirebaseRepo.Olay.Baglandi ->
-                        _ui.update { it.copy(baglanti = Baglanti.CANLI, hataMesaji = null) }
-                    is FirebaseRepo.Olay.Hata ->
-                        _ui.update { it.copy(baglanti = Baglanti.HATA, hataMesaji = olay.mesaj) }
-                    is FirebaseRepo.Olay.Veri -> {
-                        durumJson = JsonAgac.uygula(durumJson, olay.tur, olay.yol, olay.veri)
-                        _ui.update {
-                            it.copy(
-                                durum = Durum.from(durumJson),
-                                alinmaZamani = System.currentTimeMillis(),
-                                baglanti = Baglanti.CANLI,
-                            )
-                        }
-                    }
+            // Giriş yapılınca her şey baştan yüklenir, çıkışta ekrandaki veriler silinir
+            Kimlik.girisli.collectLatest { girisli ->
+                durumJson = null
+                gunOnbellek.clear()
+                _ui.value = UiDurum()
+                if (girisli) {
+                    ayarlariYukle()
+                    gecmisiYukle()
+                    durumuDinle()
                 }
             }
         }
@@ -98,9 +93,30 @@ class MainViewModel : ViewModel() {
                 delay(500)
             }
         }
-        ayarlariYukle()
-        gecmisiYukle()
     }
+
+    private suspend fun durumuDinle() {
+        FirebaseRepo.dinle("durum").collect { olay ->
+            when (olay) {
+                is FirebaseRepo.Olay.Baglandi ->
+                    _ui.update { it.copy(baglanti = Baglanti.CANLI, hataMesaji = null) }
+                is FirebaseRepo.Olay.Hata ->
+                    _ui.update { it.copy(baglanti = Baglanti.HATA, hataMesaji = olay.mesaj) }
+                is FirebaseRepo.Olay.Veri -> {
+                    durumJson = JsonAgac.uygula(durumJson, olay.tur, olay.yol, olay.veri)
+                    _ui.update {
+                        it.copy(
+                            durum = Durum.from(durumJson),
+                            alinmaZamani = System.currentTimeMillis(),
+                            baglanti = Baglanti.CANLI,
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    fun cikisYap() = Kimlik.cikis()
 
     fun komut(islem: String, @StringRes aciklama: Int) {
         viewModelScope.launch {

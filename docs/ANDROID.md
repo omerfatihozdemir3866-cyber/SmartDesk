@@ -1,6 +1,6 @@
 # SmartDesk Android uygulaması
 
-- **Paket adı:** `com.smartdesk.app` · **Sürüm:** 1.1.0
+- **Paket adı:** `com.smartdesk.app` · **Sürüm:** 1.2.0
 - **En düşük Android:** 8.0 (API 26) · **Hedef:** Android 14 (API 34)
 - **Teknoloji:** Kotlin, Jetpack Compose, Material 3, koyu tema
 - **Kurulum dosyası:** GitHub'da **Actions → son "Derle" çalışması → SmartDesk-APK** (şifreli zip, şifre proje sahibinde)

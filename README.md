@@ -88,6 +88,7 @@ Kutu OpenSCAD ile tasarlandı. STL dosyaları, baskı ayarları ve montaj adıml
 | [`SmartDesk/`](SmartDesk/) | Asıl kart yazılımı (`SmartDesk.ino`); gizli bilgiler `gizli.h`'de (depoda yok, örnek: `gizli.h.ornek`) |
 | `SaatTest/`, `SaatAyarla/`, `SDKartTest/` | DS1302 saat modülü ve SD kart test kodları |
 | [`DeneyapProje/`](DeneyapProje/) | Sensör test sketch'i: tüm sensörleri tek tek denemek için |
+| [`firebase/`](firebase/) | Veritabanı güvenlik kuralları ve testleri |
 | [`SmartDeskApp/`](SmartDeskApp/) | Android uygulamasının kaynak kodu (Kotlin + Jetpack Compose) |
 | [`Kutu/`](Kutu/) | 3D baskı kutusu: OpenSCAD tasarımı, STL dosyaları, parça ölçüleri, montaj kılavuzu |
 | `SmartDesk.apk` | Telefona kurulabilir uygulama (depoda yok; GitHub Actions çıktısından indirilir) |

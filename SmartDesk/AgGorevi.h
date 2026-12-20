@@ -35,7 +35,8 @@ void kapaliAgDongusu() {
 }
 
 void agGorevi(void *) {
-  tlsIstemci.setInsecure();   // sertifika dogrulamasi yok (ogrenci projesi icin yeterli)
+  tlsBaslat();
+  if (!girisGerekli()) Serial.println("[Kimlik] gizli.h'de giris bilgisi yok: kimliksiz baglaniliyor (docs/FIREBASE.md)");
   bool ilkKurulum = false;
   char yuklenenTarih[11] = "";
   unsigned long sonGonderim = 0, sonKontrol = 0;

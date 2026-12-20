@@ -39,7 +39,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.smartdesk.app.R
 import com.smartdesk.app.data.Ayarlar
-import com.smartdesk.app.data.FirebaseRepo
+import com.smartdesk.app.data.Kimlik
 import com.smartdesk.app.ui.theme.Amber
 import com.smartdesk.app.ui.theme.Indigo
 import com.smartdesk.app.ui.theme.Mavi
@@ -55,6 +55,7 @@ fun AyarlarEkrani(
     kaydet: (Ayarlar) -> Unit,
     yenile: () -> Unit,
     komut: (String, Int) -> Unit,
+    cikis: () -> Unit,
 ) {
     LaunchedEffect(Unit) { yenile() }
     val kayitli = ui.ayarlar ?: Ayarlar()
@@ -140,7 +141,11 @@ fun AyarlarEkrani(
                 BilgiSatiri(Icons.Rounded.Person, Pembe, "omerfatihozdemir3866-cyber", yazi(R.string.program))
                 Spacer(Modifier.height(14.dp))
                 BilgiSatiri(Icons.Rounded.Storage, Turkuaz, "Firebase Realtime Database",
-                    FirebaseRepo.DB_URL.removePrefix("https://"))
+                    yazi(if (Kimlik.gerekli) R.string.g_acik else R.string.g_kapali))
+                if (Kimlik.gerekli) {
+                    Spacer(Modifier.height(6.dp))
+                    TextButton(onClick = cikis) { Text(yazi(R.string.g_cikis), color = MetinIkinci) }
+                }
             }
         }
         Spacer(Modifier.height(24.dp))

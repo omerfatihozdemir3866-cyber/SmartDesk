@@ -14,8 +14,8 @@ android {
         applicationId = "com.smartdesk.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
 
         // Firebase adresi depoya konmaz: önce FIREBASE_URL ortam değişkeni (GitHub Actions),
         // yoksa local.properties'teki firebase.url okunur.
@@ -26,6 +26,10 @@ android {
         val firebaseUrl = System.getenv("FIREBASE_URL") ?: yerel.getProperty("firebase.url") ?: ""
         if (firebaseUrl.isBlank()) logger.warn("UYARI: Firebase adresi yok (FIREBASE_URL / firebase.url)")
         buildConfigField("String", "FIREBASE_URL", "\"$firebaseUrl\"")
+
+        // Boşsa uygulama giriş istemez (kurallar kapatılmadan önceki düzen)
+        val apiKey = System.getenv("FIREBASE_API_KEY") ?: yerel.getProperty("firebase.apiKey") ?: ""
+        buildConfigField("String", "FIREBASE_API_KEY", "\"$apiKey\"")
     }
 
     buildTypes {
@@ -59,4 +63,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.6")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.6")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")   // Android'deki org.json testlerde boş gövdelidir
 }

@@ -79,6 +79,7 @@ The box was designed in OpenSCAD. STL files, print settings and assembly steps: 
 | [`SmartDesk/`](SmartDesk/) | Main board firmware (`SmartDesk.ino`); secrets live in `gizli.h`, which is not in the repository (example: `gizli.h.ornek`) |
 | `SaatTest/`, `SaatAyarla/`, `SDKartTest/` | Test code for the DS1302 clock module and the SD card |
 | [`DeneyapProje/`](DeneyapProje/) | Sketch for testing every sensor one by one |
+| [`firebase/`](firebase/) | Database security rules and their tests |
 | [`SmartDeskApp/`](SmartDeskApp/) | Android app source code (Kotlin + Jetpack Compose) |
 | [`Kutu/`](Kutu/) | 3D printed box: OpenSCAD design, STL files, part dimensions, assembly guide |
 | [`docs/`](docs/) | Hardware, firmware, Firebase and Android documents (in Turkish) |

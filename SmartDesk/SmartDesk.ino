@@ -58,6 +58,7 @@
      WifiListesi.h   wifi.txt, ag secimi
      DurumMakinesi.h calisma / mola mantigi, kesinti kurtarma, komutlar
      Ekran.h         LCD sayfalari
+     Kimlik.h        Firebase girisi, sertifika dogrulamasi
      Bulut.h         Firebase istekleri
      Senkron.h       SD -> Firebase
      AgGorevi.h      cekirdek 0 dongusu

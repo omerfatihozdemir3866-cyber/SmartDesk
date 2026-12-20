@@ -24,6 +24,27 @@ void gunIleri(char *tarih) {
   strftime(tarih, 11, "%Y-%m-%d", &t);
 }
 
+// Yalnizca rakamlardan (ve belirtilen ayractan) mi olusuyor? Bozuk bir satir butun paketi engellemesin.
+bool desenUygun(const String &s, const char *desen) {   // desende '0' = rakam, digerleri aynen
+  if (s.length() != strlen(desen)) return false;
+  for (size_t i = 0; i < s.length(); i++)
+    if (desen[i] == '0' ? !isDigit(s[i]) : s[i] != desen[i]) return false;
+  return true;
+}
+bool sayiUygun(const String &s) {
+  if (s == "null") return true;
+  bool rakam = false;
+  for (size_t i = 0; i < s.length(); i++) {
+    if (isDigit(s[i])) rakam = true;
+    else if (s[i] != '.' && !(s[i] == '-' && i == 0)) return false;
+  }
+  return rakam;
+}
+bool modUygun(const String &s) {
+  for (const char *m : MOD_ADI) if (s == m) return true;
+  return false;
+}
+
 // CSV satiri -> "2026-12-13/14:32":{...}  (baslik ya da bozuk satirsa bos)
 String olcumSatiriJson(const String &s) {
   String p[10];
@@ -31,11 +52,12 @@ String olcumSatiriJson(const String &s) {
   for (int i = 0; i <= (int)s.length() && n < 10; i++) {
     if (i == (int)s.length() || s[i] == ';') { p[n++] = s.substring(bas, i); bas = i + 1; }
   }
-  if (n < 9 || p[0].length() != 10 || p[1].length() != 5 || p[1][2] != ':') return "";
+  if (n < 9 || !desenUygun(p[0], "0000-00-00") || !desenUygun(p[1], "00:00") || !modUygun(p[2])) return "";
   for (int i = 3; i <= 8; i++) {
     p[i].trim();
     p[i].replace(',', '.');
     if (!p[i].length()) p[i] = "null";
+    if (!sayiUygun(p[i])) return "";
   }
   return String("\"") + p[0] + "/" + p[1] + "\":{\"mod\":\"" + p[2] + "\",\"masadaSn\":" + p[3] +
          ",\"isik\":" + p[4] + ",\"sicaklik\":" + p[5] + ",\"nem\":" + p[6] +
