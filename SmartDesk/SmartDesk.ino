@@ -1,6 +1,6 @@
 /*
   ===================================================================
-   SmartDesk - Akilli Calisma Masasi        (Nebula Takimi - Deneyap)
+   SmartDesk - Akilli Calisma Masasi
   ===================================================================
    Kart   : Deneyap Kart v2 (ESP32-S3)
    Bulut  : Firebase Realtime Database (REST API, ek kutuphane yok)
@@ -1395,7 +1395,7 @@ void setup() {
   lcd.init();
   lcd.backlight();
   satirYaz(0, "   SmartDesk");
-  satirYaz(1, " Nebula Takimi");
+  satirYaz(1, "  Akilli Masa");
 
   dht.begin();
   kilit = xSemaphoreCreateMutex();
@@ -1408,7 +1408,7 @@ void setup() {
   else Serial.println("[Saat] DS1302 modulu bulunamadi, saat internetten alinacak");
 
   sdVar = sdBaslat();
-  satirYaz(1, sdVar ? "  SD kart hazir" : " Nebula Takimi");
+  satirYaz(1, sdVar ? "  SD kart hazir" : "  Akilli Masa");
   if (!sdVar) Serial.println("[SD] Kart yok ya da okunamadi, kayit tutulmayacak");
 
   WiFi.mode(WIFI_STA);

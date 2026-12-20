@@ -18,4 +18,4 @@ Bu depo herkese açıktır. Aşağıdaki bilgiler **depoya asla girmez**:
   sonra depodan kaldır. Commit geçmişinde kalan sır silinmiş sayılmaz.
 
 ## Güvenlik açığı bildirme
-Bir sorun fark edersen herkese açık bir "issue" açma; takıma doğrudan haber ver.
+Bir sorun fark edersen herkese açık bir "issue" açma; proje sahibine doğrudan haber ver.

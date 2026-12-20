@@ -1,6 +1,5 @@
 // =============================================================
 //  SmartDesk - DS1302 saatini internetten hassas ayarlama
-//  (Nebula takimi)
 // -------------------------------------------------------------
 //  Ne yapar?
 //   1) SD karttaki /wifi.txt dosyasindan Wi-Fi aglarini okur,

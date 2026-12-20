@@ -1,4 +1,4 @@
-# SmartDesk - otomatik derleme (Nebula Takimi)
+# SmartDesk - otomatik derleme
 # main dalina her gonderimde Arduino kodlari ve Android uygulamasi derlenir.
 #
 # Gerekli gizli anahtarlar (Settings > Secrets and variables > Actions):
