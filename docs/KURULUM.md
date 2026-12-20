@@ -92,7 +92,7 @@ yetkiler/
 ## 5. Uygulama
 
 1. Bu sayfayı **telefonunda** aç ve şuna dokun: **[SmartDesk-genel.apk'yı indir](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)**.
-   GitHub hesabı gerekmez. Android 8 veya üstü gerekir.
+   Android 8 veya üstü gerekir.
    Elle bulmak istersen: proje sayfası → **Releases** → en üstteki sürüm → **Assets** → `SmartDesk-genel.apk`.
 2. İnen dosyaya dokun (bildirimden ya da **Dosyalar → İndirilenler**). "Bilinmeyen uygulamaları yükleme" izni istenirse ver,
    geri dön ve **Yükle**'ye bas. Eski bir SmartDesk sürümü kurulumu engellerse önce onu kaldır.

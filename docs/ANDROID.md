@@ -56,7 +56,7 @@ sonradan Ayarlar → Hakkında → **Firebase projesini değiştir** ile değiş
 
 | APK | Adres | Nereden |
 |---|---|---|
-| **Genel** (`SmartDesk-genel.apk`) | İlk açılışta sorulur; herkes kullanabilir | [Releases](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest) (GitHub hesabı gerekmez), ya da `gradle assembleRelease -Pgenel` |
+| **Genel** (`SmartDesk-genel.apk`) | İlk açılışta sorulur; herkes kullanabilir | [Releases](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest), ya da `gradle assembleRelease -Pgenel` |
 | **Kişisel** | APK'nın içinde; yalnızca adres sahibi kullanmalı | `local.properties`'e `firebase.url=...` ve `firebase.apiKey=...` yazıp `gradle assembleRelease` |
 
 ## Kod yapısı

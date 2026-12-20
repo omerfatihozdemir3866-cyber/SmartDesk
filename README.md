@@ -11,7 +11,7 @@ Bütün veriler buluta (Firebase) kaydedilir ve Android uygulamasından canlı i
 
 > 🛠️ **Kendi SmartDesk'ini yapmak ister misin?** Baştan sona adım adım: **[Kurulum rehberi](docs/KURULUM.md)**
 >
-> 📱 **Android uygulaması:** **[APK'yı indir](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)** (Android 8+, GitHub hesabı gerekmez)
+> **Android uygulaması:** **[APK'yı indir](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)** (Android 8+)
 
 ---
 

@@ -62,7 +62,7 @@ The free Spark plan is enough; no credit card is needed. Menu names may change o
 
 ## 5. App
 
-1. Open this page **on your phone** and tap **[Download SmartDesk-genel.apk](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)**. No GitHub account is needed. Android 8 or newer is required. To find it by hand: project page → **Releases** → the latest release → **Assets** → `SmartDesk-genel.apk`.
+1. Open this page **on your phone** and tap **[Download SmartDesk-genel.apk](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)**. Android 8 or newer is required. To find it by hand: project page → **Releases** → the latest release → **Assets** → `SmartDesk-genel.apk`.
 2. Open the downloaded file, allow installing from unknown sources if asked, and press **Install**. If an older SmartDesk version blocks the installation, remove it first.
 3. On first launch enter the **database URL** and the **Web API key**.
 4. Sign in with the **phone** account, not the desk account.

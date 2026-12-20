@@ -11,7 +11,7 @@ All data is stored in the cloud (Firebase) and can be followed live in the Andro
 
 > 🛠️ **Want to build your own SmartDesk?** Step by step: **[Setup guide](docs/SETUP.md)**
 >
-> 📱 **Android app:** **[Download the APK](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)** (Android 8+, no GitHub account needed)
+> **Android app:** **[Download the APK](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)** (Android 8+)
 
 ---
 
