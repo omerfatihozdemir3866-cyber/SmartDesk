@@ -1,4 +1,4 @@
-package com.nebula.smartdesk.ui.theme
+package com.smartdesk.app.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography

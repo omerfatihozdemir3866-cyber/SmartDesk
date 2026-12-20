@@ -1,16 +1,16 @@
-package com.nebula.smartdesk.ui
+package com.smartdesk.app.ui
 
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.nebula.smartdesk.R
-import com.nebula.smartdesk.data.Ayarlar
-import com.nebula.smartdesk.data.Durum
-import com.nebula.smartdesk.data.FirebaseRepo
-import com.nebula.smartdesk.data.Gunluk
-import com.nebula.smartdesk.data.JsonAgac
-import com.nebula.smartdesk.data.Olcum
-import com.nebula.smartdesk.data.Oturum
+import com.smartdesk.app.R
+import com.smartdesk.app.data.Ayarlar
+import com.smartdesk.app.data.Durum
+import com.smartdesk.app.data.FirebaseRepo
+import com.smartdesk.app.data.Gunluk
+import com.smartdesk.app.data.JsonAgac
+import com.smartdesk.app.data.Olcum
+import com.smartdesk.app.data.Oturum
 import java.time.LocalDate
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

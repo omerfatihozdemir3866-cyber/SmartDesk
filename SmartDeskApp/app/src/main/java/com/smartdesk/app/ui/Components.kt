@@ -1,4 +1,4 @@
-package com.nebula.smartdesk.ui
+package com.smartdesk.app.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.animateFloatAsState
@@ -40,11 +40,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.nebula.smartdesk.R
-import com.nebula.smartdesk.ui.theme.Cizgi
-import com.nebula.smartdesk.ui.theme.MetinIkinci
-import com.nebula.smartdesk.ui.theme.Yuzey
-import com.nebula.smartdesk.ui.theme.Yuzey2
+import com.smartdesk.app.R
+import com.smartdesk.app.ui.theme.Cizgi
+import com.smartdesk.app.ui.theme.MetinIkinci
+import com.smartdesk.app.ui.theme.Yuzey
+import com.smartdesk.app.ui.theme.Yuzey2
 import java.util.Locale
 
 /** Yumuşak kenarlı koyu kart */
@@ -112,7 +112,7 @@ fun OlcumKarti(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IkonKutusu(ikon, renk, 36.dp)
                 Spacer(Modifier.weight(1f))
-                if (uyari) Box(Modifier.size(8.dp).clip(CircleShape).background(com.nebula.smartdesk.ui.theme.Kirmizi))
+                if (uyari) Box(Modifier.size(8.dp).clip(CircleShape).background(com.smartdesk.app.ui.theme.Kirmizi))
             }
             Spacer(Modifier.height(14.dp))
             Text(baslik, style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
@@ -122,7 +122,7 @@ fun OlcumKarti(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(alt, style = MaterialTheme.typography.labelMedium, color = if (uyari) com.nebula.smartdesk.ui.theme.Kirmizi else MetinIkinci, maxLines = 1)
+            Text(alt, style = MaterialTheme.typography.labelMedium, color = if (uyari) com.smartdesk.app.ui.theme.Kirmizi else MetinIkinci, maxLines = 1)
             if (oran != null) {
                 Spacer(Modifier.height(10.dp))
                 Cubuk(oran, renk)

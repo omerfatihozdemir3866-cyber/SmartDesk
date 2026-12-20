@@ -1,4 +1,4 @@
-package com.nebula.smartdesk.ui
+package com.smartdesk.app.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -41,25 +41,25 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.nebula.smartdesk.ui.theme.Yuzey2
+import com.smartdesk.app.ui.theme.Yuzey2
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.nebula.smartdesk.R
-import com.nebula.smartdesk.data.Durum
-import com.nebula.smartdesk.ui.theme.Amber
-import com.nebula.smartdesk.ui.theme.Indigo
-import com.nebula.smartdesk.ui.theme.Kirmizi
-import com.nebula.smartdesk.ui.theme.MetinIkinci
-import com.nebula.smartdesk.ui.theme.Mavi
-import com.nebula.smartdesk.ui.theme.Mor
-import com.nebula.smartdesk.ui.theme.Pembe
-import com.nebula.smartdesk.ui.theme.Turkuaz
-import com.nebula.smartdesk.ui.theme.Turuncu
-import com.nebula.smartdesk.ui.theme.Yesil
-import com.nebula.smartdesk.ui.theme.modRenkleri
+import com.smartdesk.app.R
+import com.smartdesk.app.data.Durum
+import com.smartdesk.app.ui.theme.Amber
+import com.smartdesk.app.ui.theme.Indigo
+import com.smartdesk.app.ui.theme.Kirmizi
+import com.smartdesk.app.ui.theme.MetinIkinci
+import com.smartdesk.app.ui.theme.Mavi
+import com.smartdesk.app.ui.theme.Mor
+import com.smartdesk.app.ui.theme.Pembe
+import com.smartdesk.app.ui.theme.Turkuaz
+import com.smartdesk.app.ui.theme.Turuncu
+import com.smartdesk.app.ui.theme.Yesil
+import com.smartdesk.app.ui.theme.modRenkleri
 
 @Composable
 fun PanelEkrani(ui: UiDurum, komut: (String, Int) -> Unit) {

@@ -1,4 +1,4 @@
-package com.nebula.smartdesk.data
+package com.smartdesk.app.data
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -18,7 +18,7 @@ import java.net.URLEncoder
  */
 object FirebaseRepo {
     // Adres depoda yazmaz: local.properties'teki firebase.url ya da derlemede FIREBASE_URL ortam değişkeni
-    val DB_URL: String = com.nebula.smartdesk.BuildConfig.FIREBASE_URL
+    val DB_URL: String = com.smartdesk.app.BuildConfig.FIREBASE_URL
     private const val KOK = "/smartdesk"
 
     sealed interface Olay {

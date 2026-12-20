@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.nebula.smartdesk"
+    namespace = "com.smartdesk.app"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.nebula.smartdesk"
+        applicationId = "com.smartdesk.app"
         minSdk = 26
         targetSdk = 34
         versionCode = 2

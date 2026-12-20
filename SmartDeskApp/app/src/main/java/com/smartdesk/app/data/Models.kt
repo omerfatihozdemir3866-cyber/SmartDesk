@@ -1,4 +1,4 @@
-package com.nebula.smartdesk.data
+package com.smartdesk.app.data
 
 import org.json.JSONObject
 

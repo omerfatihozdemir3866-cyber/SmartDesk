@@ -1,4 +1,4 @@
-package com.nebula.smartdesk.ui
+package com.smartdesk.app.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -37,17 +37,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import com.nebula.smartdesk.R
-import com.nebula.smartdesk.data.Ayarlar
-import com.nebula.smartdesk.data.FirebaseRepo
-import com.nebula.smartdesk.ui.theme.Amber
-import com.nebula.smartdesk.ui.theme.Indigo
-import com.nebula.smartdesk.ui.theme.Mavi
-import com.nebula.smartdesk.ui.theme.MetinIkinci
-import com.nebula.smartdesk.ui.theme.Mor
-import com.nebula.smartdesk.ui.theme.Pembe
-import com.nebula.smartdesk.ui.theme.Turkuaz
-import com.nebula.smartdesk.ui.theme.Yuzey2
+import com.smartdesk.app.R
+import com.smartdesk.app.data.Ayarlar
+import com.smartdesk.app.data.FirebaseRepo
+import com.smartdesk.app.ui.theme.Amber
+import com.smartdesk.app.ui.theme.Indigo
+import com.smartdesk.app.ui.theme.Mavi
+import com.smartdesk.app.ui.theme.MetinIkinci
+import com.smartdesk.app.ui.theme.Mor
+import com.smartdesk.app.ui.theme.Pembe
+import com.smartdesk.app.ui.theme.Turkuaz
+import com.smartdesk.app.ui.theme.Yuzey2
 
 @Composable
 fun AyarlarEkrani(
@@ -129,7 +129,7 @@ fun AyarlarEkrani(
             enabled = ui.masaCevrimici,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(yazi(R.string.masayi_kapat), color = if (ui.masaCevrimici) com.nebula.smartdesk.ui.theme.Kirmizi else MetinIkinci)
+            Text(yazi(R.string.masayi_kapat), color = if (ui.masaCevrimici) com.smartdesk.app.ui.theme.Kirmizi else MetinIkinci)
         }
 
         Spacer(Modifier.height(16.dp))

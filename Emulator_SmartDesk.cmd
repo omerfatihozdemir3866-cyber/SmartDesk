@@ -38,7 +38,7 @@ if exist "%APK%" (
 )
 
 rem 3) Uygulamayi ac
-"%ADB%" shell monkey -p com.nebula.smartdesk -c android.intent.category.LAUNCHER 1 >nul 2>&1
+"%ADB%" shell monkey -p com.smartdesk.app -c android.intent.category.LAUNCHER 1 >nul 2>&1
 echo Hazir. Bu pencereyi kapatabilirsin.
 timeout /t 5 >nul
 endlocal

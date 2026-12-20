@@ -1,4 +1,4 @@
-package com.nebula.smartdesk.ui
+package com.smartdesk.app.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -45,16 +45,16 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.nebula.smartdesk.R
-import com.nebula.smartdesk.data.Olcum
-import com.nebula.smartdesk.ui.theme.Amber
-import com.nebula.smartdesk.ui.theme.Cizgi
-import com.nebula.smartdesk.ui.theme.Mavi
-import com.nebula.smartdesk.ui.theme.MetinAna
-import com.nebula.smartdesk.ui.theme.MetinIkinci
-import com.nebula.smartdesk.ui.theme.Mor
-import com.nebula.smartdesk.ui.theme.Pembe
-import com.nebula.smartdesk.ui.theme.Turuncu
+import com.smartdesk.app.R
+import com.smartdesk.app.data.Olcum
+import com.smartdesk.app.ui.theme.Amber
+import com.smartdesk.app.ui.theme.Cizgi
+import com.smartdesk.app.ui.theme.Mavi
+import com.smartdesk.app.ui.theme.MetinAna
+import com.smartdesk.app.ui.theme.MetinIkinci
+import com.smartdesk.app.ui.theme.Mor
+import com.smartdesk.app.ui.theme.Pembe
+import com.smartdesk.app.ui.theme.Turuncu
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 

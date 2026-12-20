@@ -1,4 +1,4 @@
-package com.nebula.smartdesk.ui
+package com.smartdesk.app.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -29,16 +29,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.nebula.smartdesk.R
-import com.nebula.smartdesk.data.Gunluk
-import com.nebula.smartdesk.data.Olcum
-import com.nebula.smartdesk.data.Oturum
-import com.nebula.smartdesk.ui.theme.Amber
-import com.nebula.smartdesk.ui.theme.MetinAna
-import com.nebula.smartdesk.ui.theme.MetinIkinci
-import com.nebula.smartdesk.ui.theme.Mor
-import com.nebula.smartdesk.ui.theme.Yesil
-import com.nebula.smartdesk.ui.theme.Yuzey2
+import com.smartdesk.app.R
+import com.smartdesk.app.data.Gunluk
+import com.smartdesk.app.data.Olcum
+import com.smartdesk.app.data.Oturum
+import com.smartdesk.app.ui.theme.Amber
+import com.smartdesk.app.ui.theme.MetinAna
+import com.smartdesk.app.ui.theme.MetinIkinci
+import com.smartdesk.app.ui.theme.Mor
+import com.smartdesk.app.ui.theme.Yesil
+import com.smartdesk.app.ui.theme.Yuzey2
 import java.time.LocalDate
 import kotlin.math.roundToInt
 

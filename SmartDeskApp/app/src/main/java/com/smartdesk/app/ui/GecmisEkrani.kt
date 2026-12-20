@@ -1,4 +1,4 @@
-package com.nebula.smartdesk.ui
+package com.smartdesk.app.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -37,16 +37,16 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.nebula.smartdesk.R
-import com.nebula.smartdesk.data.Gunluk
-import com.nebula.smartdesk.data.Oturum
-import com.nebula.smartdesk.ui.theme.Amber
-import com.nebula.smartdesk.ui.theme.Mavi
-import com.nebula.smartdesk.ui.theme.MetinIkinci
-import com.nebula.smartdesk.ui.theme.Mor
-import com.nebula.smartdesk.ui.theme.Turkuaz
-import com.nebula.smartdesk.ui.theme.Yesil
-import com.nebula.smartdesk.ui.theme.Yuzey2
+import com.smartdesk.app.R
+import com.smartdesk.app.data.Gunluk
+import com.smartdesk.app.data.Oturum
+import com.smartdesk.app.ui.theme.Amber
+import com.smartdesk.app.ui.theme.Mavi
+import com.smartdesk.app.ui.theme.MetinIkinci
+import com.smartdesk.app.ui.theme.Mor
+import com.smartdesk.app.ui.theme.Turkuaz
+import com.smartdesk.app.ui.theme.Yesil
+import com.smartdesk.app.ui.theme.Yuzey2
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId

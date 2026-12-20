@@ -1,4 +1,4 @@
-package com.nebula.smartdesk
+package com.smartdesk.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -56,24 +56,24 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.nebula.smartdesk.ui.AyarlarEkrani
-import com.nebula.smartdesk.ui.Baglanti
-import com.nebula.smartdesk.ui.Etiket
-import com.nebula.smartdesk.ui.GecmisEkrani
-import com.nebula.smartdesk.ui.MainViewModel
-import com.nebula.smartdesk.ui.PanelEkrani
-import com.nebula.smartdesk.ui.UiDurum
-import com.nebula.smartdesk.ui.yazi
-import com.nebula.smartdesk.ui.theme.Arkaplan
-import com.nebula.smartdesk.ui.theme.Amber
-import com.nebula.smartdesk.ui.theme.Kirmizi
-import com.nebula.smartdesk.ui.theme.Mavi
-import com.nebula.smartdesk.ui.theme.MetinIkinci
-import com.nebula.smartdesk.ui.theme.Mor
-import com.nebula.smartdesk.ui.theme.SmartDeskTheme
-import com.nebula.smartdesk.ui.theme.Yesil
-import com.nebula.smartdesk.ui.theme.Yuzey
-import com.nebula.smartdesk.ui.theme.Yuzey2
+import com.smartdesk.app.ui.AyarlarEkrani
+import com.smartdesk.app.ui.Baglanti
+import com.smartdesk.app.ui.Etiket
+import com.smartdesk.app.ui.GecmisEkrani
+import com.smartdesk.app.ui.MainViewModel
+import com.smartdesk.app.ui.PanelEkrani
+import com.smartdesk.app.ui.UiDurum
+import com.smartdesk.app.ui.yazi
+import com.smartdesk.app.ui.theme.Arkaplan
+import com.smartdesk.app.ui.theme.Amber
+import com.smartdesk.app.ui.theme.Kirmizi
+import com.smartdesk.app.ui.theme.Mavi
+import com.smartdesk.app.ui.theme.MetinIkinci
+import com.smartdesk.app.ui.theme.Mor
+import com.smartdesk.app.ui.theme.SmartDeskTheme
+import com.smartdesk.app.ui.theme.Yesil
+import com.smartdesk.app.ui.theme.Yuzey
+import com.smartdesk.app.ui.theme.Yuzey2
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
