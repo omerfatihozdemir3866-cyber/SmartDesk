@@ -43,7 +43,7 @@ Phone-based timers are distracting because they pull the student back to the pho
 | **Android app** | Live timer, remote control, weekly chart, session history, settings; Turkish or English depending on the phone's language (can be changed in the app) |
 | **Works offline** | Without Wi-Fi the desk keeps working on its own with all its features |
 
-The desk's own LCD shows Turkish by default. For English, set `#define LCD_ENGLISH 1` on the first lines of `SmartDesk/SmartDesk.ino` before uploading.
+The desk's own LCD shows English by default. For Turkish, set `#define LCD_ENGLISH 0` on the first lines of `SmartDesk/SmartDesk.ino` before uploading.
 
 ## Screenshots
 

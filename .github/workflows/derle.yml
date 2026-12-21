@@ -78,12 +78,14 @@ jobs:
         # Minimal SPIFFS: kod bolmesi 1,25 MB yerine 1,9 MB (veriler SD karta yazildigi icin SPIFFS'e gerek yok)
         run: arduino-cli compile --fqbn esp32:esp32:deneyapkartv2:PartitionScheme=min_spiffs --output-dir cikti ${{ matrix.kod }}
 
-      - name: Ingilizce LCD ile de derle (yalniz kontrol)
+      - name: LCD diger dille de derle (yalniz kontrol)
         if: matrix.kod == 'SmartDesk'
         run: |
           cp -r SmartDesk /tmp/SmartDesk
-          sed -i 's/^#define LCD_ENGLISH 0/#define LCD_ENGLISH 1/' /tmp/SmartDesk/SmartDesk.ino
-          grep -q '^#define LCD_ENGLISH 1' /tmp/SmartDesk/SmartDesk.ino
+          # Depodaki ayarin tersini dener: iki dil de her seferinde derlenir
+          sed -i -e 's/^#define LCD_ENGLISH 1/#define LCD_ENGLISH X/' -e 's/^#define LCD_ENGLISH 0/#define LCD_ENGLISH 1/' \
+                 -e 's/^#define LCD_ENGLISH X/#define LCD_ENGLISH 0/' /tmp/SmartDesk/SmartDesk.ino
+          if cmp -s SmartDesk/SmartDesk.ino /tmp/SmartDesk/SmartDesk.ino; then echo "::error::LCD_ENGLISH satiri bulunamadi"; exit 1; fi
           arduino-cli compile --fqbn esp32:esp32:deneyapkartv2:PartitionScheme=min_spiffs /tmp/SmartDesk
 
       - name: ESP32S3 Dev Module (DevKitC) ile de derle (yalniz kontrol)

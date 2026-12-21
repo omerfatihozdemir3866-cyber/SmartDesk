@@ -1,5 +1,5 @@
 // LCD dili / LCD language: 0 = Turkce, 1 = English
-#define LCD_ENGLISH 0
+#define LCD_ENGLISH 1
 
 /*
   ===================================================================
