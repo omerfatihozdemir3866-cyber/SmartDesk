@@ -97,6 +97,7 @@ All steps are in the **[setup guide](docs/SETUP.md)**: circuit, your own free Fi
 ## Technologies
 
 - **Hardware:** Deneyap Kart v2 (ESP32-S3), HC-SR04, HC-SR501 type PIR, LDR light module, DHT22 (AM2302), KY-038, TTP223B, active buzzer, 16x2 I2C LCD, DS1302
+- **Cost:** about **$45 – 80** for a full set (3D printed box and microSD included); itemised prices in the [parts list](docs/DONANIM.md#malzeme-listesi) (in Turkish)
 - **Firmware:** Arduino (C++), FreeRTOS tasks, HTTPS REST client, NTP time sync
 - **Cloud:** Google Firebase Realtime Database (free Spark plan)
 - **Mobile:** Kotlin, Jetpack Compose, Material 3, live data over Server-Sent Events

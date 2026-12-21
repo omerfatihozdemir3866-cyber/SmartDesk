@@ -2,19 +2,60 @@
 
 ## Malzeme listesi
 
-| # | Parça | Görevi |
-|---|---|---|
-| 1 | Deneyap Kart v2 (ESP32-S3) | Sistemin beyni; Wi-Fi ile buluta bağlanır |
-| 2 | HC-SR04 ultrasonik mesafe sensörü | Öğrencinin masada olup olmadığını ölçer |
-| 3 | PIR hareket sensörü | Ultrasonik okuyamadığında yedek varlık algılama |
-| 4 | Işık seviyesi ölçer (LDR modülü) | Ortam ışığını ölçer |
-| 5 | DHT22 (AM2302) | Sıcaklık ve nem (VCC 3.3V) |
-| 6 | KY-038 ses sensörü (3 pinli, dijital çıkış) | Ortam gürültüsü |
-| 7 | TTP223B kapasitif dokunmatik buton | Başlat / duraklat / sıfırla |
-| 8 | Aktif buzzer (altı kapalı tip) | Mola ve uyarı sesleri |
-| 9 | 16x2 LCD + I2C modülü (adres 0x27) | Bilgi ekranı |
-| 10 | 1 kΩ + 2 kΩ direnç | HC-SR04 Echo hattı için gerilim bölücü |
-| 11 | DS1302 saat modülü + CR2032 pil | İnternet yokken de doğru tarih/saat |
+Fiyatlar **tek adet, perakende** alım için yaklaşık **ABD doları** aralığıdır (Aralık 2026). Satıcıya, kura ve
+kargoya göre değişir; kargo dahil değildir.
+
+### Elektronik
+
+| # | Parça | Adet | Görevi | Yaklaşık fiyat (USD) |
+|---|---|---|---|---|
+| 1 | Deneyap Kart v2 (ESP32-S3) | 1 | Sistemin beyni; Wi-Fi ile buluta bağlanır, microSD yuvası üstünde | 20 – 25 ¹ |
+| 2 | HC-SR04 ultrasonik mesafe sensörü | 1 | Öğrencinin masada olup olmadığını ölçer | 1 – 3 |
+| 3 | PIR hareket sensörü (HC-SR501) | 1 | Ultrasonik okuyamadığında yedek varlık algılama | 1 – 3 |
+| 4 | Işık seviyesi ölçer (LDR modülü) | 1 | Ortam ışığını ölçer | 0,5 – 1,5 |
+| 5 | DHT22 (AM2302) | 1 | Sıcaklık ve nem (VCC 3.3V) | 3 – 6 |
+| 6 | KY-038 ses sensörü (3 pinli, dijital çıkış) | 1 | Ortam gürültüsü | 0,5 – 1,5 |
+| 7 | TTP223B kapasitif dokunmatik buton | 1 | Başlat / duraklat / sıfırla | 0,3 – 1 |
+| 8 | Aktif buzzer (altı kapalı tip) | 1 | Mola ve uyarı sesleri | 0,3 – 1 |
+| 9 | 16x2 LCD + I2C modülü (adres 0x27) | 1 | Bilgi ekranı | 3 – 6 |
+| 10 | 1 kΩ + 2 kΩ direnç | 1 + 1 | HC-SR04 Echo hattı için gerilim bölücü | 0,1 – 0,3 |
+| 11 | DS1302 saat modülü + CR2032 pil | 1 | İnternet yokken de doğru tarih/saat | 1,5 – 3 |
+| | **Ara toplam** | | | **≈ 31 – 51** |
+
+¹ Resmî Deneyap mağazasında 950 TL. ESP32-S3-DevKitC-1 ile yapılırsa kart 8 – 15 $ tutar
+([başka ESP32-S3 kartı](#deneyap-kart-yerine-başka-bir-esp32-s3-kartı-ör-esp32-s3-devkitc-1)).
+
+### Bağlantı ve güç
+
+| # | Parça | Adet | Görevi | Yaklaşık fiyat (USD) |
+|---|---|---|---|---|
+| 12 | Yarım boy breadboard (400 delik) | 1 | Kart ve bağlantılar (kutudaki yuvaya oturur) | 1 – 3 |
+| 13 | Jumper kablo takımı (erkek-erkek, erkek-dişi) | 1 | Sensör bağlantıları | 2 – 4 |
+| 14 | microSD kart (8 – 32 GB, FAT32) | 1 | İsteğe bağlı: CSV kayıtları, internetsizken veri saklama, `wifi.txt` | 4 – 7 |
+| 15 | USB-C kablo + 5V USB adaptör | 1 | Güç ve yükleme (çoğu evde vardır) | 3 – 6 |
+| | **Ara toplam** | | | **≈ 10 – 20** |
+
+### Kutu (isteğe bağlı, 3D baskı)
+
+| # | Parça | Adet | Görevi | Yaklaşık fiyat (USD) |
+|---|---|---|---|---|
+| 16 | PETG ya da PLA filament | ~180 g | Gövde + kapak ([baskı ayrıntıları](../Kutu/tasarim/README.md)) | 3 – 5 |
+| 17 | Vida (M3×10, M2.5×6, M2×5), köpük bant, kauçuk ayak | takım | Montaj | 1 – 3 |
+| | **Ara toplam** | | | **≈ 4 – 8** |
+
+### Yaklaşık üretim maliyeti
+
+| Yapılış | Yaklaşık toplam (USD) |
+|---|---|
+| Yalnız elektronik (kutusuz, evde USB kablo/adaptör var, SD kartsız) | **≈ 34 – 58** |
+| Tam set: elektronik + bağlantı + microSD + 3D baskı kutu | **≈ 45 – 80** |
+| Tam set, Deneyap yerine ESP32-S3-DevKitC-1 (+ microSD modülü ≈ 1 $) | **≈ 35 – 70** |
+
+- **Yazılım ve bulut ücretsiz:** Arduino IDE, Android uygulaması ve Firebase Realtime Database'in ücretsiz
+  (Spark) planı tek masa için yeterlidir.
+- Toplu alımda (ör. 10 masa) sensörler ve kablolar belirgin şekilde ucuzlar; en büyük kalem karttır.
+- Kendi 3D yazıcın yoksa baskı hizmeti filamentten pahalıdır (yaklaşık 10 – 20 $).
+- Elektrik tüketimi düşüktür (≈ 0,5 – 1 W); yıllık maliyeti ihmal edilebilir.
 
 ## Bağlantı tablosu
 

@@ -99,7 +99,7 @@ Kutu OpenSCAD ile tasarlandı. STL dosyaları, baskı ayarları ve montaj adıml
 | [`.github/workflows/derle.yml`](.github/workflows/derle.yml) | Otomatik derleme: her gönderimde kart kodları ve APK |
 | [`SECURITY.md`](SECURITY.md) | Gizli bilgilerin nerede durduğu, güvenlik kuralları |
 | [`docs/KURULUM.md`](docs/KURULUM.md) | **Sıfırdan kurulum rehberi** |
-| [`docs/DONANIM.md`](docs/DONANIM.md) | Malzeme listesi, bağlantı şeması, montaj notları |
+| [`docs/DONANIM.md`](docs/DONANIM.md) | Malzeme listesi ve yaklaşık maliyet, bağlantı şeması, montaj notları |
 | [`docs/KART_YAZILIMI.md`](docs/KART_YAZILIMI.md) | Kart yazılımının çalışma mantığı ve yükleme adımları |
 | [`docs/FIREBASE.md`](docs/FIREBASE.md) | Veritabanı yapısı ve güvenlik kuralları |
 | [`docs/ANDROID.md`](docs/ANDROID.md) | Uygulamanın ekranları, derleme ve kurulum |
@@ -111,7 +111,8 @@ Bütün adımlar **[kurulum rehberinde](docs/KURULUM.md)**: devre, kendi ücrets
 
 ## Kullanılan teknolojiler
 
-- **Donanım:** Deneyap Kart v2 (ESP32-S3), HC-SR04, HC-SR501 tipi PIR, LDR ışık modülü, DHT22 (AM2302), KY-038, TTP223B, aktif buzzer, 16x2 I2C LCD
+- **Donanım:** Deneyap Kart v2 (ESP32-S3), HC-SR04, HC-SR501 tipi PIR, LDR ışık modülü, DHT22 (AM2302), KY-038, TTP223B, aktif buzzer, 16x2 I2C LCD, DS1302
+- **Maliyet:** tam set (3D baskı kutu ve microSD dahil) yaklaşık **45 – 80 $**; parça parça fiyatlar [malzeme listesinde](docs/DONANIM.md#malzeme-listesi)
 - **Kart yazılımı:** Arduino (C++), FreeRTOS görevleri, HTTPS REST istemcisi, NTP saat eşitleme
 - **Bulut:** Google Firebase Realtime Database (ücretsiz Spark planı)
 - **Mobil:** Kotlin, Jetpack Compose, Material 3, Server-Sent Events ile canlı veri

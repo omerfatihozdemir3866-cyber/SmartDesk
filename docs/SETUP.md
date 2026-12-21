@@ -8,7 +8,7 @@ There is no shared server. Your data stays in **your own** Firebase project, and
 
 ## 1. Preparation
 
-1. Collect the parts listed under *Malzeme listesi* in [DONANIM.md](DONANIM.md#malzeme-listesi) (Turkish; part names are the same). There is also an optional [3D printed box](../Kutu/README.md).
+1. Collect the parts listed under *Malzeme listesi* in [DONANIM.md](DONANIM.md#malzeme-listesi) (Turkish; part names are the same, prices are in USD; a full set costs about $45 – 80). There is also an optional [3D printed box](../Kutu/README.md).
 2. Download the project with **Code → Download ZIP** and extract it.
 3. Install the Arduino IDE. In the **Boards Manager** install `esp32` by Espressif; the project is built with version 3.3.6.
 4. In the **Library Manager** install `LiquidCrystal I2C` (Frank de Brabander), `DHT sensor library` (Adafruit) and `Adafruit Unified Sensor`.
