@@ -30,7 +30,7 @@ The free Spark plan is enough; no credit card is needed. Menu names may change o
 2. Choose **Build → Realtime Database → Create Database** (not Firestore), pick the nearest location and start in **locked mode**. Note the URL at the top of the **Data** tab: this is your **database URL**.
 3. In the **Rules** tab, replace everything with the contents of [`firebase/database.rules.json`](../firebase/database.rules.json) and press **Publish**.
 4. In **Build → Authentication → Sign-in method**, enable **Email/Password**.
-5. In **Users → Add user**, add two users: one for the desk, one for the phone. The addresses can be made up (e.g. `desk@smartdesk.local`, `phone@smartdesk.local`). Do **not** reuse your real email password; choose two long, different passwords without `"` or `\`.
+5. In **Users → Add user**, add two users: one for the desk, one for the phone. The addresses can be made up (e.g. `demo-desk@example.com`, `demo-phone@example.com`). Do **not** reuse your real email password; choose two long, different passwords without `"` or `\`.
 6. In **Settings → User actions**, turn off **Enable create (sign-up)**.
 7. In **Realtime Database → Data**, press **+** next to the root and add the roles below. The **User UID** of each account is in the **Users** list. The words `yetkiler`, `masa` and `uygulama` must be written exactly like this:
 

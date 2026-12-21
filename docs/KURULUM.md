@@ -50,7 +50,7 @@ dosyasının içeriğini yapıştır ve **Publish** de.
 ### 3.3 İki hesap aç
 1. **Build → Authentication → Get started → Sign-in method → Email/Password**'ü aç (Enable), kaydet.
 2. **Users → Add user** ile iki hesap ekle: biri masa, biri telefon için. Adreslerin gerçek olması gerekmez
-   (ör. `masa@smartdesk.local`, `telefon@smartdesk.local`). Gerçek e-posta şifreni **kullanma**; uzun, birbirinden
+   (ör. `demo-desk@example.com`, `demo-phone@example.com`). Gerçek e-posta şifreni **kullanma**; uzun, birbirinden
    farklı iki yeni şifre belirle. Şifrede `"` ve `\` olmasın.
 3. **Settings → User actions**'ta **Enable create (sign-up)** seçeneğini kapat: kimse kendi kendine hesap açamasın.
 
