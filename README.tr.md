@@ -13,7 +13,7 @@ Bütün veriler buluta (Firebase) kaydedilir ve Android uygulamasından canlı i
 >
 > **Android uygulaması:** **[APK'yı indir](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)** (Android 8+)
 
-**Proje sitesi:** **[https://omerfatihozdemir3866-cyber.github.io/SmartDesk/](https://omerfatihozdemir3866-cyber.github.io/SmartDesk/)** · **Hackster'daki proje sayfası (İngilizce):** **[SmartDesk on Hackster.io](https://www.hackster.io/omerfatihozdemir3866/smartdesk-a-study-timer-that-knows-when-you-sit-down-8ff185)**
+**Proje sitesi:** **[https://omerfatihozdemir3866-cyber.github.io/SmartDesk/](https://omerfatihozdemir3866-cyber.github.io/SmartDesk/)** · **Hackster'daki proje sayfası (İngilizce):** **[SmartDesk on Hackster.io](https://www.hackster.io/omerfatihozdemir3866/smartdesk-a-study-timer-that-knows-when-you-sit-down-8ff185)** · **3B baskı kutu:** **[Printables](https://www.printables.com/model/1969762-smartdesk-esp32-s3-study-timer-enclosure-with-lcd)**
 
 ## Video
 
