@@ -1,5 +1,6 @@
 // SmartDesk - Pinler, sabitler, tipler ve iki cekirdegin paylastigi veriler
 #pragma once
+#include "KartPinleri.h"   // Deneyap Kart v2 ya da baska ESP32-S3: pinler otomatik
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 #include <DHT.h>

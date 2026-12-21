@@ -8,6 +8,7 @@
 3. `SmartDesk/gizli.h` dosyasını aç, `WIFI_ADI` ve `WIFI_SIFRE` alanlarını doldur; Firebase girişi için [kurulum rehberi](KURULUM.md#3-firebase).
    Yarışmada salonun Wi-Fi'si yoksa telefonun **mobil erişim noktasının** bilgilerini yaz.
 4. **Araçlar → Kart → Deneyap Kart v2**'yi seç, portu seç, **Yükle**.
+   Başka bir ESP32-S3 kartı (ör. DevKitC-1) için **ESP32S3 Dev Module**'ü seç; pinler otomatik eşlenir ([ayrıntı](DONANIM.md#deneyap-kart-yerine-başka-bir-esp32-s3-kartı-ör-esp32-s3-devkitc-1)).
 5. Seri Monitör'ü 115200 baud ile aç; her 2 saniyede bir durum satırı görünür.
 
 Kart, ek bir Firebase kütüphanesi kullanmaz; ESP32 paketiyle gelen `WiFi`, `WiFiClientSecure` ve
@@ -18,6 +19,7 @@ Kart, ek bir Firebase kütüphanesi kullanmaz; ESP32 paketiyle gelen `WiFi`, `Wi
 | Dosya | Görevi |
 |---|---|
 | `SmartDesk.ino` | `setup()` ve `loop()` |
+| `KartPinleri.h` | Kart tanıma: Deneyap dışındaki ESP32-S3 kartlarında D'li adları GPIO'lara eşler |
 | `Ortak.h` | Pinler, sabitler, tipler, iki çekirdeğin paylaştığı veriler |
 | `Buzzer.h`, `Lcd.h`, `Sensorler.h` | Melodiler, satır yazma, mesafe ölçümü |
 | `SdKart.h`, `Saat.h`, `WifiListesi.h` | CSV kayıtları, DS1302 + NTP, ağ seçimi |

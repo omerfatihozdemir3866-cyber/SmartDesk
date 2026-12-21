@@ -58,6 +58,8 @@ The free Spark plan is enough; no credit card is needed. Menu names may change o
 2. Optional, for several Wi-Fi networks: fill in `SD_Kart_Icerigi/wifi.txt.ornek` and put it in the root of the SD card as `wifi.txt`.
 3. Open `SmartDesk/SmartDesk.ino`. In the **Tools** menu choose the **Deneyap Kart v2** board and the **Minimal SPIFFS** partition scheme, pick the port and upload.
 
+   **Other ESP32-S3 boards (e.g. ESP32-S3-DevKitC-1):** choose **ESP32S3 Dev Module**. `SmartDesk/KartPinleri.h` detects the board and maps the code's D-names to the same GPIOs as the Deneyap Kart v2 (see the GPIO column in [DONANIM.md](DONANIM.md#bağlantı-tablosu)); the LCD is started on GPIO47 / GPIO21. With **USB CDC On Boot** disabled (the default) the Serial Monitor works on the **UART** port; enabled, on the **USB** port. An optional microSD module goes on GPIO13 (CLK), GPIO12 (CMD) and GPIO14 (DATA0). Boards that are not ESP32-S3 stop with a clear compile error.
+
 ✅ The Serial Monitor (115200) shows `[Kimlik] Firebase girisi tamam`, which means "Firebase sign-in OK".
 
 ## 5. App

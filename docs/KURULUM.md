@@ -85,6 +85,8 @@ yetkiler/
 2. Birden çok Wi-Fi kullanacaksan (isteğe bağlı): `SD_Kart_Icerigi/wifi.txt.ornek`'i doldurup SD kartın köküne `wifi.txt` adıyla koy.
 3. `SmartDesk/SmartDesk.ino`'yu aç. **Araçlar** menüsünde kartı **Deneyap Kart v2**, **Partition Scheme**'i
    **Minimal SPIFFS** yap, portu seç ve **Yükle**.
+   ESP32-S3-DevKitC-1 gibi başka bir ESP32-S3 kartı kullanıyorsan kartı **ESP32S3 Dev Module** seç; pinler
+   otomatik eşlenir. Seri Monitör için kartın **UART** girişini kullan ([ayrıntı](DONANIM.md#deneyap-kart-yerine-başka-bir-esp32-s3-kartı-ör-esp32-s3-devkitc-1)).
 4. Seri Monitör'ü **115200** hızında aç.
 
 ✅ `[Kimlik] Firebase girisi tamam` yazmalı ve LCD'de ekran görünmeli.

@@ -80,6 +80,11 @@ jobs:
           grep -q '^#define LCD_ENGLISH 1' /tmp/SmartDesk/SmartDesk.ino
           arduino-cli compile --fqbn esp32:esp32:deneyapkartv2:PartitionScheme=min_spiffs /tmp/SmartDesk
 
+      - name: ESP32S3 Dev Module (DevKitC) ile de derle (yalniz kontrol)
+        run: |
+          cmp SmartDesk/KartPinleri.h ${{ matrix.kod }}/KartPinleri.h
+          arduino-cli compile --fqbn esp32:esp32:esp32s3:PartitionScheme=min_spiffs ${{ matrix.kod }}
+
       - name: Karta yuklenecek dosyayi hazirla
         env:
           CIKTI_SIFRE: ${{ secrets.CIKTI_SIFRE }}

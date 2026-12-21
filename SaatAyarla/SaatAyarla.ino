@@ -22,6 +22,7 @@
 // =============================================================
 
 #include <Arduino.h>
+#include "KartPinleri.h"   // Deneyap Kart v2 ya da baska ESP32-S3: pinler otomatik
 #include <WiFi.h>
 #include <FS.h>
 #include <SD_MMC.h>

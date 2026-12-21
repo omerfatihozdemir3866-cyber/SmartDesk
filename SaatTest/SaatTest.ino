@@ -16,6 +16,7 @@
 // =============================================================
 
 #include <Arduino.h>
+#include "KartPinleri.h"   // Deneyap Kart v2 ya da baska ESP32-S3: pinler otomatik
 
 const int PIN_CLK = D13;
 const int PIN_DAT = D14;

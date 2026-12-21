@@ -40,6 +40,20 @@
 > Işık modülünün **AO** çıkışı D1'e bağlanmalıdır. Modülde yalnızca dijital çıkış varsa ölçüm sadece
 > "aydınlık/karanlık" olur.
 
+### Deneyap Kart yerine başka bir ESP32-S3 kartı (ör. ESP32-S3-DevKitC-1)
+
+Kod kartı kendisi tanır (`SmartDesk/KartPinleri.h`). Kablolar yukarıdaki tablonun **GPIO** sütununa göre bağlanır.
+
+- **Kart seçimi:** Arduino IDE'de **ESP32S3 Dev Module**'ü seç. Koddaki D'li adlar bu durumda aynı GPIO'lara
+  otomatik eşlenir, LCD de GPIO47 / GPIO21'den başlatılır. Elle pin çevirmeye gerek yok.
+  "Deneyap Kart v2" seçiliyse hiçbir şey değişmez.
+- **Seri Monitör:** DevKitC'de iki USB girişi var. **USB CDC On Boot** kapalıysa (varsayılan) Seri Monitör
+  **UART** girişinden, açıksa **USB** girişinden çalışır. Derleme çıktısındaki `SmartDesk:` notu hangisi olduğunu söyler.
+- **SD kart:** Deneyap'ta kartın üstünde. DevKitC'de isteğe bağlı bir microSD modülü GPIO13 (CLK), GPIO12 (CMD),
+  GPIO14 (DATA0) pinlerine bağlanır. SD kart yoksa masa çalışır, yalnızca CSV kaydı atlanır.
+- **RGB LED:** DevKitC-1 v1.1'de GPIO38 kartın RGB LED'ini de sürer; HC-SR04 tetiklenirken LED yanıp sönebilir. Zararsızdır.
+- ESP32-S3 olmayan bir kart (ör. klasik ESP32) seçilirse kod derlenmez ve bunu açıkça söyler.
+
 ## Dikkat edilecekler
 
 - **DS1302 I2C değildir:** DAT/CLK pinleri SDA/SCL'ye bağlanmaz. VCC 3,3 V'a bağlanmalı.

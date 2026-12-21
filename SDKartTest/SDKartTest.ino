@@ -13,6 +13,7 @@
   Bu test yalnizca SD kart icindir; masanin asil kodu SmartDesk/SmartDesk.ino.
 */
 
+#include "KartPinleri.h"   // Deneyap Kart v2 ya da baska ESP32-S3: pinler otomatik
 #include "FS.h"
 #include "SD_MMC.h"
 

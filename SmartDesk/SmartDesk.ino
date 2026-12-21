@@ -5,7 +5,8 @@
   ===================================================================
    SmartDesk - Akilli Calisma Masasi
   ===================================================================
-   Kart   : Deneyap Kart v2 (ESP32-S3)
+   Kart   : Deneyap Kart v2 (ESP32-S3). Baska ESP32-S3 kartlari (or. DevKitC-1,
+            "ESP32S3 Dev Module") da olur: pinler KartPinleri.h'de otomatik eslenir.
    Bulut  : Firebase Realtime Database (REST API, ek kutuphane yok)
 
    Ne yapar?
@@ -77,6 +78,7 @@
 // ------------------------------------------------------------------
 void setup() {
   Serial.begin(115200);
+  Serial.printf("SmartDesk - kart: %s\n", KART_ADI);
 
   pinMode(SES_PIN, INPUT);
   pinMode(ISIK_PIN, INPUT);
@@ -88,7 +90,7 @@ void setup() {
   digitalWrite(TRIG_PIN, LOW);
   digitalWrite(BUZZER_PIN, LOW);
 
-  Wire.begin();
+  Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);   // LCD; bos birakilirsa DevKitC'de DS1302 pinlerine gider
   lcd.init();
   lcd.backlight();
   satirYaz(0, "   SmartDesk");

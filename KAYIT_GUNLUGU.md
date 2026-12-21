@@ -4,6 +4,19 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 
 ---
 
+## 21 Aralık 2026 – Sürüm 1.4.0: başka ESP32-S3 kartları ve İngilizce LCD
+
+- **Otomatik kart seçimi:** `KartPinleri.h` kartı derlemede tanır. "Deneyap Kart v2" seçiliyse hiçbir şey değişmez.
+  Başka bir ESP32-S3 kartı (ör. DevKitC-1 için "ESP32S3 Dev Module") seçilirse D'li adlar ve SD pinleri aynı
+  GPIO'lara eşlenir. ESP32-S3 olmayan kartta derleme açık bir hatayla durur.
+- **LCD:** `Wire.begin()` artık GPIO47 / GPIO21'i açıkça kullanıyor. Önceden ESP32S3 Dev Module'de I2C 8/9'a
+  gidip DS1302 pinleriyle çakışıyordu.
+- **Seri Monitör:** derleme çıktısı DevKitC'de hangi USB girişinin (UART / USB) kullanılacağını yazıyor; kart açılışta adını yazdırıyor.
+- **LCD dili:** `SmartDesk.ino`'nun başındaki `LCD_ENGLISH` ile LCD yazıları İngilizce olabiliyor.
+- Otomatik derleme her kodu ESP32S3 Dev Module için de deniyor.
+
+---
+
 ## 20 Aralık 2026 – Kutu, DHT22 ve uygulamada güç tuşu
 
 - **Kutu:** OpenSCAD ile 3D baskı kutusu tasarlandı (`Kutu/`): gövde, kapak, STL dosyaları, kâğıt şablon ve
