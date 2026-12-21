@@ -11,7 +11,7 @@
 //    "kesit"   : kapak-gövde birleşimini gösteren kesit görünümü
 //    "montaj"  : önizleme – kutu + parçalar (renkli kutular), baskı için değil
 //
-//  Komut satırından:  openscad -o govde.stl -D 'parca="govde"' SmartDesk_kutu.scad
+//  Komut satırından:  openscad -o SmartDesk_Enclosure.stl -D 'parca="govde"' SmartDesk_kutu.scad
 //
 //  Koordinatlar (montaj görünümü): x = soldan sağa (önden bakınca),
 //  y = önden arkaya, z = yukarı. Orijin = kutunun İÇ sol-ön-taban köşesi.

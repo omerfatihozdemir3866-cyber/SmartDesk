@@ -23,14 +23,14 @@ DHT22, kartın ısısından etkilenmesin diye kartın tam karşı tarafında ve 
 
 ## Dosyalar
 
-İki gövdeden **yalnızca birini** basın; kapak ikisine de uyar. `SmartDesk_govde.stl`, 14 Aralık 2026'da PETG ile **basılan** sürümdür. Düz tabanlı gövde henüz basılmadı.
+İki gövdeden **yalnızca birini** basın; kapak ikisine de uyar. `SmartDesk_Enclosure.stl`, 14 Aralık 2026'da PETG ile **basılan** sürümdür. Düz tabanlı gövde henüz basılmadı.
 
 | Dosya | Ne | Süre* | PLA |
 |---|---|---|---|
-| `stl/SmartDesk_deneme.stl` | **Önce bunu basın.** Ön panelin ince dilimi + dokunmatik deneme karesi (delikli) | ~1 sa 45 dk | ~18 g |
-| `stl/SmartDesk_govde.stl` | Ana kutu, tabanında yarım boy breadboard yuvası var; tabanı yatağa gelecek şekilde, olduğu gibi | ~13 sa 10 dk | ~140 g |
-| `stl/SmartDesk_govde_duz_taban.stl` | Breadboard kullanmayanlar için: **tabanı içten düz**, USB-C deliği aşağı doğru uzun | ~13 sa 5 dk | ~140 g |
-| `stl/SmartDesk_kapak.stl` | Kapak – zaten ters çevrilmiş (yazılı yüz yatağa gelir) | ~2 sa | ~21 g |
+| `stl/SmartDesk_Test_Print.stl` | **Önce bunu basın.** Ön panelin ince dilimi + dokunmatik deneme karesi (delikli) | ~1 sa 45 dk | ~18 g |
+| `stl/SmartDesk_Enclosure.stl` | Ana kutu, tabanında yarım boy breadboard yuvası var; tabanı yatağa gelecek şekilde, olduğu gibi | ~13 sa 10 dk | ~140 g |
+| `stl/SmartDesk_Enclosure_Flat_Base.stl` | Breadboard kullanmayanlar için: **tabanı içten düz**, USB-C deliği aşağı doğru uzun | ~13 sa 5 dk | ~140 g |
+| `stl/SmartDesk_Lid.stl` | Kapak – zaten ters çevrilmiş (yazılı yüz yatağa gelir) | ~2 sa | ~21 g |
 
 \* PrusaSlicer'ın varsayılan (yavaş, 60–80 mm/s) ayarıyla; hızlı yazıcılarda (Bambu, Prusa MK4 vb.) yaklaşık üçte biri. Toplam ~180 g PLA.
 
@@ -122,5 +122,5 @@ SVG olarak alın, sonra `python sablon_pdf.py <svg_klasörü> SmartDesk_kagit_sa
 Değiştirdikten sonra OpenSCAD'de **F6 → Export STL**. Ya da komut satırından:
 
 ```powershell
-& "C:\Program Files\OpenSCAD\openscad.com" -o stl\SmartDesk_govde.stl -D 'parca=\"govde\"' SmartDesk_kutu.scad
+& "C:\Program Files\OpenSCAD\openscad.com" -o stl\SmartDesk_Enclosure.stl -D 'parca=\"govde\"' SmartDesk_kutu.scad
 ```
