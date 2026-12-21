@@ -13,6 +13,14 @@ All data is stored in the cloud (Firebase) and can be followed live in the Andro
 >
 > **Android app:** **[Download the APK](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)** (Android 8+)
 
+**Project site:** **[https://omerfatihozdemir3866-cyber.github.io/SmartDesk/](https://omerfatihozdemir3866-cyber.github.io/SmartDesk/)** · **Full build on Hackster:** **[SmartDesk on Hackster.io](https://www.hackster.io/omerfatihozdemir3866/smartdesk-a-study-timer-that-knows-when-you-sit-down-8ff185)**
+
+## Video
+
+A 70-second tour of the desk and the Android app. [English](https://youtube.com/shorts/6bzlOQZGe_4) · [Türkçe](https://youtube.com/shorts/pzMehXC0nKU)
+
+<a href="https://youtube.com/shorts/6bzlOQZGe_4"><img src="https://img.youtube.com/vi/6bzlOQZGe_4/hqdefault.jpg" width="320" alt="SmartDesk demo video (English)"></a> <a href="https://youtube.com/shorts/pzMehXC0nKU"><img src="https://img.youtube.com/vi/pzMehXC0nKU/hqdefault.jpg" width="320" alt="SmartDesk tanıtım videosu (Türkçe)"></a>
+
 ---
 
 ## The problem
