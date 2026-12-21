@@ -6,10 +6,13 @@
     Işık Seviyesi Ölçer                       -> D1
     PIR Hareket Sensörü                       -> D4
     DHT22 (AM2302) Sıcaklık/Nem               -> D5
-    TTP223B Dokunmatik Buton                  -> D6
+    TTP223B Dokunmatik Buton                  -> D12 (GPIO11, VCC mutlaka 3.3V)
     HC-SR04 Echo -> D7 , Trig -> D8
     Aktif Buzzer (altı kapalı)                -> D9
-    LCD 16x2 I2C (0x27) -> SDA / SCL (kartın I2C pinleri)
+    LCD 16x2 I2C (0x27) -> SDA / SCL (kartın I2C pinleri, GPIO47 / GPIO21)
+
+  Kart: "Deneyap Kart v2". Başka bir ESP32-S3 kartı (ör. DevKitC-1) için
+  "ESP32S3 Dev Module" seç; pinler KartPinleri.h'de otomatik eşlenir.
 
   Gerekli kütüphaneler (Arduino IDE > Kütüphane Yöneticisi):
     - "LiquidCrystal I2C"   (Frank de Brabander)
@@ -20,6 +23,7 @@
       1) Sıcaklık / Nem   2) Mesafe   3) Işık / Ses   4) Hareket
 */
 
+#include "KartPinleri.h"   // Deneyap Kart v2 ya da başka ESP32-S3: pinler otomatik
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 #include <DHT.h>
@@ -29,7 +33,7 @@
 #define ISIK_PIN      D1
 #define PIR_PIN       D4
 #define DHT_PIN       D5
-#define DOKUNMA_PIN   D3
+#define DOKUNMA_PIN   D12  // GPIO11, ana yazılımla (SmartDesk/Ortak.h) aynı
 #define ECHO_PIN      D7
 #define TRIG_PIN      D8
 #define BUZZER_PIN    D9   // Aktif buzzer (+ bacak D9, - bacak GND)
@@ -131,14 +135,14 @@ void setup() {
   pinMode(SES_PIN, INPUT);
   pinMode(ISIK_PIN, INPUT);
   pinMode(PIR_PIN, INPUT);
-  pinMode(DOKUNMA_PIN, INPUT);
+  pinMode(DOKUNMA_PIN, INPUT_PULLDOWN);   // kablo çıkarsa pin boşta kalıp "basılı" okumasın
   pinMode(ECHO_PIN, INPUT);
   pinMode(TRIG_PIN, OUTPUT);
   digitalWrite(TRIG_PIN, LOW);
   pinMode(BUZZER_PIN, OUTPUT);
   digitalWrite(BUZZER_PIN, LOW);
 
-  Wire.begin();
+  Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);   // boş bırakılırsa DevKitC'de DS1302 pinlerine (8/9) gider
   lcd.init();
   lcd.backlight();
   satirYaz(0, "Deneyap Kart");

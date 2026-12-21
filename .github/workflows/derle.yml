@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kod: [SmartDesk, SaatTest, SaatAyarla, SDKartTest]
+        kod: [SmartDesk, SaatTest, SaatAyarla, SDKartTest, DeneyapProje]
     steps:
       - uses: actions/checkout@v7
 
@@ -67,6 +67,12 @@ jobs:
           if [ -n "$FIREBASE_API_KEY" ] && [ -n "$MASA_EPOSTA" ] && [ -n "$MASA_SIFRE" ]; then
             printf '#define FIREBASE_API_KEY "%s"\n#define MASA_EPOSTA "%s"\n#define MASA_SIFRE "%s"\n' "$FIREBASE_API_KEY" "$MASA_EPOSTA" "$MASA_SIFRE" >> SmartDesk/gizli.h
           fi
+
+      - name: Senk testleri (bilgisayarda)
+        if: matrix.kod == 'SmartDesk'
+        run: |
+          g++ -std=c++17 -Wall -Werror -I SmartDesk testler/senk_test.cpp -o senk_test
+          ./senk_test
 
       - name: Derle
         # Minimal SPIFFS: kod bolmesi 1,25 MB yerine 1,9 MB (veriler SD karta yazildigi icin SPIFFS'e gerek yok)

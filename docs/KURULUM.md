@@ -83,6 +83,7 @@ yetkiler/
 
    `gizli.h`'yi kimseyle paylaşma. Git bu dosyayı depoya göndermez.
 2. Birden çok Wi-Fi kullanacaksan (isteğe bağlı): `SD_Kart_Icerigi/wifi.txt.ornek`'i doldurup SD kartın köküne `wifi.txt` adıyla koy.
+   Kart listedeki sıraya göre görünen ilk ağa bağlanır; 20 sn içinde bağlanamazsa (ör. şifre yanlış) sıradaki ağa geçer.
 3. `SmartDesk/SmartDesk.ino`'yu aç. **Araçlar** menüsünde kartı **Deneyap Kart v2**, **Partition Scheme**'i
    **Minimal SPIFFS** yap, portu seç ve **Yükle**.
    ESP32-S3-DevKitC-1 gibi başka bir ESP32-S3 kartı kullanıyorsan kartı **ESP32S3 Dev Module** seç; pinler

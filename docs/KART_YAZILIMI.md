@@ -26,6 +26,7 @@ Kart, ek bir Firebase kütüphanesi kullanmaz; ESP32 paketiyle gelen `WiFi`, `Wi
 | `DurumMakinesi.h`, `Ekran.h` | Çalışma/mola mantığı, LCD sayfaları |
 | `Kimlik.h` | Firebase girişi, sertifika doğrulaması |
 | `Bulut.h`, `Senkron.h`, `AgGorevi.h` | Firebase istekleri, SD → bulut, çekirdek 0 döngüsü |
+| `SenkYardimci.h` | SD → bulut için sayı denetimi ve paket yükleme; bilgisayarda test edilir (`testler/senk_test.cpp`) |
 | `Guc.h` | Dokunmatik okuma, kapatma/açma |
 
 Arduino IDE'de hepsi sekme olarak açılır; yükleme eskisi gibidir.

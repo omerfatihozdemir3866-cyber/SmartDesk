@@ -51,10 +51,32 @@ void wifiListesiOku() {
   agEkle(WIFI_ADI, WIFI_SIFRE);   // yedek
 }
 
-// Cevreyi tara, listedeki siraya gore gorunen ilk aga baglan (ag gorevinden cagrilir)
-int sonAgIndeks = -1;   // en son denenen ag
+// Cevreyi tara, listedeki siraya gore gorunen ilk aga baglan (ag gorevinden cagrilir).
+// Bir ag 20 sn icinde baglanmazsa (yanlis sifre, zayif sinyal) "basarisiz" sayilir ve
+// sonraki taramada gorunen bir sonraki aga gecilir; boylece oncelikli ag gorunse de
+// sifresi yanlissa masa ona takilip kalmaz. Bir aga baglaninca isaretler silinir.
+int  sonAgIndeks = -1;                 // en son denenen ag
+bool agBasarisiz[WIFI_EN_FAZLA] = {};
+
+void wifiBaglandi() {
+  for (int i = 0; i < WIFI_EN_FAZLA; i++) agBasarisiz[i] = false;
+}
 
 void wifiSecVeBaglan() {
+  if (agSayisi == 0) {
+    static bool soylendi = false;
+    if (!soylendi) {
+      Serial.println("[WiFi] Tanimli ag yok (wifi.txt / gizli.h): masa internetsiz calisiyor");
+      soylendi = true;
+    }
+    return;
+  }
+  // Bir onceki deneme baglanamadiysa o agi bu tur atla
+  if (sonAgIndeks >= 0 && WiFi.status() != WL_CONNECTED) {
+    agBasarisiz[sonAgIndeks] = true;
+    Serial.printf("[WiFi] %s agina baglanilamadi, siradaki ag denenecek\n", aglar[sonAgIndeks].ad);
+  }
+
   // Otomatik yeniden baglanma acikken ESP32 eski aga durmadan baglanmaya calisir ve
   // tarama basarisiz olur (-1/-2). Taramadan once kapat, baglantiyi tamamen birak.
   WiFi.setAutoReconnect(false);
@@ -66,14 +88,30 @@ void wifiSecVeBaglan() {
     n = WiFi.scanNetworks();
   }
 
-  int secilen = -1;
-  for (int i = 0; i < agSayisi && secilen < 0; i++)
+  bool gorunuyor[WIFI_EN_FAZLA] = {};
+  int gorunenSayisi = 0;
+  for (int i = 0; i < agSayisi; i++)
     for (int j = 0; j < n; j++)
-      if (WiFi.SSID(j) == aglar[i].ad) { secilen = i; break; }
+      if (WiFi.SSID(j) == aglar[i].ad) { gorunuyor[i] = true; gorunenSayisi++; break; }
   WiFi.scanDelete();
 
+  // 1) Gorunen ve bu tur basarisiz olmamis ilk ag (oncelik sirasiyla)
+  int secilen = -1;
+  for (int i = 0; i < agSayisi && secilen < 0; i++)
+    if (gorunuyor[i] && !agBasarisiz[i]) secilen = i;
+
+  // 2) Gorunenlerin hepsi denendiyse isaretleri sil, sonuncudan sonraki gorunen agdan yeniden basla
+  if (secilen < 0 && gorunenSayisi > 0) {
+    wifiBaglandi();
+    for (int k = 1; k <= agSayisi && secilen < 0; k++) {
+      int i = (sonAgIndeks + k) % agSayisi;
+      if (gorunuyor[i]) secilen = i;
+    }
+    Serial.println("[WiFi] Gorunen aglarin hepsi denendi, bastan deneniyor");
+  }
+
+  // 3) Hicbiri gorunmuyor ya da tarama olmadi: hep ayni agda takilmamak icin SIRAYLA dene
   if (secilen < 0) {
-    // Hicbiri gorunmuyor ya da tarama olmadi: hep ayni agda takilmamak icin SIRAYLA dene
     secilen = (sonAgIndeks + 1) % agSayisi;
     if (n < 0) Serial.println("[WiFi] Tarama basarisiz, aglar sirayla deneniyor");
     else       Serial.printf("[WiFi] Listedeki aglarin hicbiri gorunmuyor (%d ag tarandi)\n", n);

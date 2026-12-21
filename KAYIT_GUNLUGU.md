@@ -4,6 +4,19 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 
 ---
 
+## 21 Aralık 2026 – Sürüm 1.4.1: düzeltmeler
+
+- **SD → bulut senkronu:** sayı denetimi sıkılaştırıldı (`26..3`, `1.`, `05` gibi değerler artık geçersiz).
+  Firebase bir paketi 400 ile reddederse kayıtlar tek tek denenir; yalnız bozuk kayıt atlanır, sağlam
+  ölçümler yine yüklenir. Ağ koparsa senk işareti yalnız yüklenen kayıtlar kadar ilerler.
+  Bu mantık `SenkYardimci.h`'ta; `testler/senk_test.cpp` ile bilgisayarda test ediliyor.
+- **Wi-Fi:** öncelikli ağ görünse de şifresi yanlışsa masa ona takılmıyor, 20 sn sonra sıradaki ağa geçiyor.
+  Hiç ağ tanımlı değilse (boş `wifi.txt` ve `gizli.h`) sıfıra bölme yok; masa internetsiz çalışıyor.
+- **Sensör testi (`DeneyapProje`):** dokunmatik pin D3'ten ana yazılımdaki gibi D12'ye (GPIO11) alındı,
+  açıklama düzeltildi. Otomatik kart seçimine katıldı, otomatik derlemeye eklendi.
+
+---
+
 ## 21 Aralık 2026 – Sürüm 1.4.0: başka ESP32-S3 kartları ve İngilizce LCD
 
 - **Otomatik kart seçimi:** `KartPinleri.h` kartı derlemede tanır. "Deneyap Kart v2" seçiliyse hiçbir şey değişmez.

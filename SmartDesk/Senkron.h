@@ -1,6 +1,7 @@
 // SmartDesk - SD kayitlarini buluta yukleme
 #pragma once
 #include "Bulut.h"
+#include "SenkYardimci.h"
 
 // ------------------------------------------------------------------
 //  SD -> Firebase senkronizasyonu (ag gorevinde)
@@ -8,6 +9,8 @@
 //  Baglanti varken 20 sn'de bir yeni satirlari 30'arli paketler halinde yukler;
 //  internet uzun sure kopmussa gelince aradaki gunleri de sirayla tamamlar.
 //  Ayni dakika iki kez yuklense de sorun olmaz (ayni anahtarin ustune yazilir).
+//  Bozuk satirlar JSON'a hic konmaz; Firebase yine de bir paketi reddederse kayitlar
+//  tek tek denenir ve isaret yalniz islenen kayitlar kadar ilerler (SenkYardimci.h).
 // ------------------------------------------------------------------
 #define SENK_PAKET 30
 char     senkTarih[11] = "";
@@ -24,22 +27,9 @@ void gunIleri(char *tarih) {
   strftime(tarih, 11, "%Y-%m-%d", &t);
 }
 
-// Yalnizca rakamlardan (ve belirtilen ayractan) mi olusuyor? Bozuk bir satir butun paketi engellemesin.
-bool desenUygun(const String &s, const char *desen) {   // desende '0' = rakam, digerleri aynen
-  if (s.length() != strlen(desen)) return false;
-  for (size_t i = 0; i < s.length(); i++)
-    if (desen[i] == '0' ? !isDigit(s[i]) : s[i] != desen[i]) return false;
-  return true;
-}
-bool sayiUygun(const String &s) {
-  if (s == "null") return true;
-  bool rakam = false;
-  for (size_t i = 0; i < s.length(); i++) {
-    if (isDigit(s[i])) rakam = true;
-    else if (s[i] != '.' && !(s[i] == '-' && i == 0)) return false;
-  }
-  return rakam;
-}
+// Bozuk bir satir butun paketi engellemesin: alanlar Firebase'in kabul edecegi bicimde mi?
+bool desenUygun(const String &s, const char *desen) { return desenMetniUygun(s.c_str(), desen); }
+bool sayiUygun(const String &s) { return sayiMetniUygun(s.c_str()); }
 bool modUygun(const String &s) {
   for (const char *m : MOD_ADI) if (s == m) return true;
   return false;
@@ -76,9 +66,11 @@ bool sdSenkronAdim() {
   char bugun[11];
   strftime(bugun, sizeof(bugun), "%Y-%m-%d", &t);
 
-  String govde = "{";
+  String   kayit[SENK_PAKET];      // her gecerli satirin JSON'u
+  uint32_t kayitSonu[SENK_PAKET];  // o satirdan sonraki dosya konumu
   int adet = 0;
   bool dosyaBitti = true;
+  uint32_t baslangic = senkKonum;
   uint32_t yeniKonum = senkKonum;
 
   xSemaphoreTake(sdKilit, portMAX_DELAY);
@@ -93,21 +85,22 @@ bool sdSenkronAdim() {
     }
     if (!senkTarih[0] || strcmp(senkTarih, bugun) > 0) { strcpy(senkTarih, bugun); senkKonum = 0; }
     senkYuklendi = true;
-    yeniKonum = senkKonum;
+    yeniKonum = baslangic = senkKonum;
     Serial.printf("[Senk] %s tarihinden itibaren kontrol ediliyor\n", senkTarih);
   }
   char yol[32];
   snprintf(yol, sizeof(yol), "/log/%s.csv", senkTarih);
   File f = SD_MMC.open(yol, FILE_READ);
   if (f) {
-    if (yeniKonum > f.size()) yeniKonum = 0;   // dosya degismis
+    if (yeniKonum > f.size()) yeniKonum = baslangic = 0;   // dosya degismis
     f.seek(yeniKonum);
     while (adet < SENK_PAKET && f.available()) {
       String s = f.readStringUntil('\n');
       yeniKonum = f.position();
       s.trim();
       String j = olcumSatiriJson(s);
-      if (j.length()) { if (adet) govde += ","; govde += j; adet++; }
+      if (j.length()) { kayit[adet] = j; kayitSonu[adet] = yeniKonum; adet++; }
+      else if (s.length() && !s.startsWith("tarih")) Serial.printf("[Senk] bozuk satir atlandi: %s\n", s.c_str());
     }
     dosyaBitti = !f.available();
     f.close();
@@ -115,10 +108,35 @@ bool sdSenkronAdim() {
   xSemaphoreGive(sdKilit);
 
   if (adet > 0) {
-    govde += "}";
-    int kod = fbIstek("PATCH", "/smartdesk/olcumler", govde, nullptr);
-    if (kod == 400) Serial.printf("[Senk] %s: bozuk satirlar atlandi\n", senkTarih);
-    else if (kod != 200) { Serial.printf("[Senk] yuklenemedi: %d\n", kod); return false; }
+    int reddedilen = 0;
+    int islenen = paketiYukle(adet,
+      [&]() {
+        String govde = "{";
+        for (int i = 0; i < adet; i++) { if (i) govde += ","; govde += kayit[i]; }
+        govde += "}";
+        return fbIstek("PATCH", "/smartdesk/olcumler", govde, nullptr);
+      },
+      [&](int i) {
+        int kod = fbIstek("PATCH", "/smartdesk/olcumler", "{" + kayit[i] + "}", nullptr);
+        if (kod == 400) Serial.printf("[Senk] Firebase kaydi reddetti, atlandi: %s\n", kayit[i].c_str());
+        return kod;
+      },
+      reddedilen);
+    if (islenen < adet) {
+      // Ag koptu: yalniz islenen kayitlara kadar ilerle, kalanlar sonra yeniden denenir
+      uint32_t konum = islenen ? kayitSonu[islenen - 1] : baslangic;
+      if (islenen) Serial.printf("[Senk] %s: %d olcum yuklendi, kalani sonra\n", senkTarih, islenen - reddedilen);
+      else         Serial.println("[Senk] yuklenemedi, sonra tekrar denenecek");
+      if (konum != senkKonum) {
+        senkKonum = konum;
+        xSemaphoreTake(sdKilit, portMAX_DELAY);
+        if (sdVar) senkIsaretiYaz();
+        xSemaphoreGive(sdKilit);
+      }
+      return false;
+    }
+    if (reddedilen) Serial.printf("[Senk] %s: %d kayit reddedildi\n", senkTarih, reddedilen);
+    adet -= reddedilen;
   }
 
   bool gunGecti = dosyaBitti && strcmp(senkTarih, bugun) < 0;
@@ -131,5 +149,5 @@ bool sdSenkronAdim() {
     if (sdVar) senkIsaretiYaz();
     xSemaphoreGive(sdKilit);
   }
-  return gunGecti || adet == SENK_PAKET;
+  return gunGecti || !dosyaBitti;   // dosyada okunmamis satir kaldiysa hemen devam
 }

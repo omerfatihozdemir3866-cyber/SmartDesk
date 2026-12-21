@@ -9,7 +9,7 @@
 // ESP32-S3 board (e.g. "ESP32S3 Dev Module" for the DevKitC-1) the D-names
 // and SD pins get the same GPIO numbers here, so the wiring stays the same.
 //
-// Bu dosyanin ayni kopyasi SmartDesk, SaatTest, SaatAyarla ve SDKartTest
+// Bu dosyanin ayni kopyasi SmartDesk, SaatTest, SaatAyarla, SDKartTest ve DeneyapProje
 // klasorlerinde var; birini degistirirsen digerlerini de degistir.
 #pragma once
 #include <Arduino.h>

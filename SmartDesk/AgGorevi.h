@@ -66,6 +66,7 @@ void agGorevi(void *) {
     }
     if (kopmaBasi) {
       kopmaBasi = 0;
+      wifiBaglandi();
       Serial.printf("[WiFi] Baglandi: %s\n", WiFi.SSID().c_str());
     }
 
