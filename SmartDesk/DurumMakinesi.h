@@ -185,7 +185,7 @@ void calismaBaslat() {
   d.manuelDuraklatma = false;
   oturumIstatistikSifirla();
   bipCal(BIP_CIFT);
-  mesajGoster("Iyi calismalar!");
+  mesajGoster(METIN("Iyi calismalar!", "Focus time!"));
 }
 
 void duraklat(bool manuel) {
@@ -193,14 +193,14 @@ void duraklat(bool manuel) {
   d.manuelDuraklatma = manuel;
   duraklamaBasi = millis();
   bipCal(BIP_KISA);
-  mesajGoster(manuel ? "Duraklatildi" : "Masada yoksun");
+  mesajGoster(manuel ? METIN("Duraklatildi", "Paused") : METIN("Masada yoksun", "Away from desk"));
 }
 
 void devamEt() {
   d.mod = CALISMA;
   d.manuelDuraklatma = false;
   bipCal(BIP_KISA);
-  mesajGoster("Devam ediliyor");
+  mesajGoster(METIN("Devam ediliyor", "Resuming"));
 }
 
 void molaBaslat(bool tamamlandi) {
@@ -212,7 +212,7 @@ void molaBaslat(bool tamamlandi) {
   d.bugunMola++;
   sonMolaHatirlatma = millis();
   bipCal(BIP_MOLA);
-  mesajGoster("MOLA ZAMANI!", 6000);
+  mesajGoster(METIN("MOLA ZAMANI!", "BREAK TIME!"), 6000);
 }
 
 void beklemeyeDon() {
@@ -228,7 +228,7 @@ void sifirla() {
   beklemeyeDon();
   otoKilit = true;
   bipCal(BIP_BITTI);
-  mesajGoster("Sifirlandi");
+  mesajGoster(METIN("Sifirlandi", "Reset done"));
 }
 
 void kisaDokunma() {
@@ -236,7 +236,7 @@ void kisaDokunma() {
     case BEKLEME:   calismaBaslat(); break;
     case CALISMA:   duraklat(true);  break;
     case DURAKLADI: devamEt();       break;
-    case MOLA:      beklemeyeDon(); otoKilit = d.masada; bipCal(BIP_KISA); mesajGoster("Mola atlandi"); break;
+    case MOLA:      beklemeyeDon(); otoKilit = d.masada; bipCal(BIP_KISA); mesajGoster(METIN("Mola atlandi", "Break skipped")); break;
   }
 }
 
@@ -254,7 +254,7 @@ void kurtarmaDevam() {
   duraklamaBasi = millis();
   kurtarmaYaz();
   bipCal(BIP_CIFT, true);
-  mesajGoster("Kaldigin yerden", 5000);
+  mesajGoster(METIN("Kaldigin yerden", "Picking up again"), 5000);
   Serial.println("[Kurtarma] Oturum geri yuklendi");
 }
 
@@ -269,7 +269,7 @@ void kurtarmaVazgec() {
   oturumBaslangic = (time_t)k.oturumBaslangic;
   oturumKaydet(false);           // kesinti kaydini da siler
   beklemeyeDon();
-  mesajGoster("Oturum kaydedildi");
+  mesajGoster(METIN("Oturum kaydedildi", "Session saved"));
   Serial.println("[Kurtarma] Devam edilmedi, oturum gecmise yazildi");
 }
 
@@ -300,9 +300,9 @@ void komutUygula(const char *k) {
   else if (!strcmp(k, "duraklat")) { if (d.mod == CALISMA) duraklat(true); }
   else if (!strcmp(k, "devam"))    { if (d.mod == DURAKLADI) devamEt(); }
   else if (!strcmp(k, "mola"))     { if (d.mod != MOLA) molaBaslat(false); }
-  else if (!strcmp(k, "atla"))     { if (d.mod == MOLA) { beklemeyeDon(); otoKilit = d.masada; mesajGoster("Mola atlandi"); } }
+  else if (!strcmp(k, "atla"))     { if (d.mod == MOLA) { beklemeyeDon(); otoKilit = d.masada; mesajGoster(METIN("Mola atlandi", "Break skipped")); } }
   else if (!strcmp(k, "sifirla"))  { sifirla(); }
-  else if (!strcmp(k, "bip"))      { bipCal(BIP_CIFT, true); mesajGoster("Merhaba :)"); }
+  else if (!strcmp(k, "bip"))      { bipCal(BIP_CIFT, true); mesajGoster(METIN("Merhaba :)", "Hello :)")); }
   else if (!strcmp(k, "kapat"))    { sistemiKapat(millis()); }
 }
 
@@ -336,7 +336,7 @@ void saniyeTik() {
       else if (simdi - duraklamaBasi >= DURAKLAMA_ZAMAN_ASIMI_DK * 60000UL) {
         oturumKaydet(false);
         beklemeyeDon();
-        mesajGoster("Oturum bitti");
+        mesajGoster(METIN("Oturum bitti", "Session over"));
       }
       break;
 
@@ -346,11 +346,11 @@ void saniyeTik() {
         beklemeyeDon();
         otoKilit = false;
         bipCal(BIP_BITTI);
-        mesajGoster("Mola bitti!", 5000);
+        mesajGoster(METIN("Mola bitti!", "Break over!"), 5000);
       } else if (d.masada && simdi - sonMolaHatirlatma >= 60000UL) {
         sonMolaHatirlatma = simdi;
         bipCal(BIP_HATIR);
-        mesajGoster("Kalk, esnes :)");
+        mesajGoster(METIN("Kalk, esnes :)", "Stand & stretch"));
       }
       break;
   }

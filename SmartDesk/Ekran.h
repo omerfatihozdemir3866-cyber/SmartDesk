@@ -15,8 +15,8 @@ void ekranGuncelle() {
   if (kurtarmaBekliyor) {
     long kalan = (long)(kurtarmaBitis - millis()) / 1000 + 1;
     if (kalan < 0) kalan = 0;
-    snprintf(s1, sizeof(s1), "Yarim oturum%3lud", (unsigned long)(bekleyenKurtarma.oturumSn / 60));
-    snprintf(s2, sizeof(s2), "Devam? Dokun %2ld", kalan);
+    snprintf(s1, sizeof(s1), METIN("Yarim oturum%3lud", "Unfinished %4lum"), (unsigned long)(bekleyenKurtarma.oturumSn / 60));
+    snprintf(s2, sizeof(s2), METIN("Devam? Dokun %2ld", "Resume? Tap %2ld"), kalan);
     satirYaz(0, s1);
     satirYaz(1, s2);
     return;
@@ -26,7 +26,7 @@ void ekranGuncelle() {
   if (millis() < geciciUstBitis) {
     snprintf(s1, sizeof(s1), "%s", geciciUst);
   } else if (d.mod == BEKLEME) {
-    snprintf(s1, sizeof(s1), "%s", d.masada ? "HAZIR - Basla?" : "BEKLENIYOR");
+    snprintf(s1, sizeof(s1), "%s", d.masada ? METIN("HAZIR - Basla?", "READY - Start?") : METIN("BEKLENIYOR", "WAITING"));
   } else {
     snprintf(s1, sizeof(s1), "%-10s %02lu:%02lu", MOD_LCD[d.mod],
              (unsigned long)(d.kalanSn / 60), (unsigned long)(d.kalanSn % 60));
@@ -43,18 +43,18 @@ void ekranGuncelle() {
       uint8_t i = (bilgiSirasi + deneme) % ADET;
       bool gosterildi = true;
       switch (i) {
-        case 0: snprintf(s2, sizeof(s2), "Bugun: %lusa %02lud",
+        case 0: snprintf(s2, sizeof(s2), METIN("Bugun: %lusa %02lud", "Today: %luh %02lum"),
                          (unsigned long)(d.bugunCalismaSn / 3600),
                          (unsigned long)((d.bugunCalismaSn % 3600) / 60)); break;
         case 1: if (isnan(d.sicaklik)) gosterildi = false;
-                else snprintf(s2, sizeof(s2), "%.1f%cC  Nem %%%.0f", d.sicaklik, (char)223, d.nem); break;
-        case 2: snprintf(s2, sizeof(s2), "Isik %%%d Mola:%u", d.isikYuzde, d.bugunMola); break;
-        case 3: if (calisiyor && d.isikYuzde < ISIK_ESIK_YUZDE) snprintf(s2, sizeof(s2), "! Isik yetersiz");
+                else snprintf(s2, sizeof(s2), METIN("%.1f%cC  Nem %%%.0f", "%.1f%cC  Hum %.0f%%"), d.sicaklik, (char)223, d.nem); break;
+        case 2: snprintf(s2, sizeof(s2), METIN("Isik %%%d Mola:%u", "Light %d%% Brk:%u"), d.isikYuzde, d.bugunMola); break;
+        case 3: if (calisiyor && d.isikYuzde < ISIK_ESIK_YUZDE) snprintf(s2, sizeof(s2), METIN("! Isik yetersiz", "! Low light"));
                 else gosterildi = false; break;
-        case 4: if (d.gurultu >= GURULTU_ESIK) snprintf(s2, sizeof(s2), "! Ortam gurultu");
-                else if (!isnan(d.sicaklik) && d.sicaklik > SICAK_ESIK_C) snprintf(s2, sizeof(s2), "! Ortam sicak");
+        case 4: if (d.gurultu >= GURULTU_ESIK) snprintf(s2, sizeof(s2), METIN("! Ortam gurultu", "! Noisy room"));
+                else if (!isnan(d.sicaklik) && d.sicaklik > SICAK_ESIK_C) snprintf(s2, sizeof(s2), METIN("! Ortam sicak", "! Room too hot"));
                 else gosterildi = false; break;
-        case 5: snprintf(s2, sizeof(s2), "%s", bulutTamam ? "Bulut: bagli" : (wifiBagli ? "WiFi: bagli" : "WiFi: yok"));
+        case 5: snprintf(s2, sizeof(s2), "%s", bulutTamam ? METIN("Bulut: bagli", "Cloud: online") : (wifiBagli ? METIN("WiFi: bagli", "WiFi: connected") : METIN("WiFi: yok", "WiFi: offline")));
                 break;
       }
       if (gosterildi) { if (deneme) bilgiSirasi = i; break; }

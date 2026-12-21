@@ -72,6 +72,14 @@ jobs:
         # Minimal SPIFFS: kod bolmesi 1,25 MB yerine 1,9 MB (veriler SD karta yazildigi icin SPIFFS'e gerek yok)
         run: arduino-cli compile --fqbn esp32:esp32:deneyapkartv2:PartitionScheme=min_spiffs --output-dir cikti ${{ matrix.kod }}
 
+      - name: Ingilizce LCD ile de derle (yalniz kontrol)
+        if: matrix.kod == 'SmartDesk'
+        run: |
+          cp -r SmartDesk /tmp/SmartDesk
+          sed -i 's/^#define LCD_ENGLISH 0/#define LCD_ENGLISH 1/' /tmp/SmartDesk/SmartDesk.ino
+          grep -q '^#define LCD_ENGLISH 1' /tmp/SmartDesk/SmartDesk.ino
+          arduino-cli compile --fqbn esp32:esp32:deneyapkartv2:PartitionScheme=min_spiffs /tmp/SmartDesk
+
       - name: Karta yuklenecek dosyayi hazirla
         env:
           CIKTI_SIFRE: ${{ secrets.CIKTI_SIFRE }}

@@ -14,6 +14,16 @@
 #include <Preferences.h>
 #include "gizli.h"
 
+// LCD dili SmartDesk.ino'nun en ustunde secilir (LCD_ENGLISH).
+#ifndef LCD_ENGLISH
+#define LCD_ENGLISH 0
+#endif
+#if LCD_ENGLISH
+#define METIN(tr, en) en
+#else
+#define METIN(tr, en) tr
+#endif
+
 // ------------------------------------------------------------------
 //  Pinler
 // ------------------------------------------------------------------
@@ -57,7 +67,7 @@ const char *FB_URL = FIREBASE_URL;
 // ------------------------------------------------------------------
 enum Mod { BEKLEME, CALISMA, DURAKLADI, MOLA };
 const char *MOD_ADI[]  = { "BEKLEME", "CALISMA", "DURAKLADI", "MOLA" };
-const char *MOD_LCD[]  = { "BEKLENIYOR", "CALISMA", "DURAKLADI", "MOLA" };
+const char *MOD_LCD[]  = { METIN("BEKLENIYOR", "WAITING"), METIN("CALISMA", "WORKING"), METIN("DURAKLADI", "PAUSED"), METIN("MOLA", "BREAK") };
 
 struct Ayarlar {
   int  calismaDk = 25;

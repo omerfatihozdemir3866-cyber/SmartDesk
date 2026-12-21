@@ -1,3 +1,6 @@
+// LCD dili / LCD language: 0 = Turkce, 1 = English
+#define LCD_ENGLISH 0
+
 /*
   ===================================================================
    SmartDesk - Akilli Calisma Masasi
@@ -89,7 +92,7 @@ void setup() {
   lcd.init();
   lcd.backlight();
   satirYaz(0, "   SmartDesk");
-  satirYaz(1, "  Akilli Masa");
+  satirYaz(1, METIN("  Akilli Masa", "  Smart Desk"));
 
   dht.begin();
   kilit = xSemaphoreCreateMutex();
@@ -102,7 +105,7 @@ void setup() {
   else Serial.println("[Saat] DS1302 modulu bulunamadi, saat internetten alinacak");
 
   sdVar = sdBaslat();
-  satirYaz(1, sdVar ? "  SD kart hazir" : "  Akilli Masa");
+  satirYaz(1, sdVar ? METIN("  SD kart hazir", "  SD card ready") : METIN("  Akilli Masa", "  Smart Desk"));
   if (!sdVar) Serial.println("[SD] Kart yok ya da okunamadi, kayit tutulmayacak");
 
   WiFi.mode(WIFI_STA);
@@ -157,8 +160,8 @@ void loop() {
     if (sure >= UZUN_BASMA_MS) {
       if (!uzunUyariVerildi) { uzunUyariVerildi = true; bipCal(BIP_KISA, true); }
       char m[17];
-      snprintf(m, sizeof(m), "Kapanis: %lu sn", (KAPANMA_MS - sure) / 1000 + 1);
-      snprintf(geciciUst, sizeof(geciciUst), "Birak: Sifirla");
+      snprintf(m, sizeof(m), METIN("Kapanis: %lu sn", "Off in: %lu s"), (KAPANMA_MS - sure) / 1000 + 1);
+      snprintf(geciciUst, sizeof(geciciUst), METIN("Birak: Sifirla", "Release: Reset"));
       geciciUstBitis = simdi + 300;
       mesajGoster(m, 300);
     }

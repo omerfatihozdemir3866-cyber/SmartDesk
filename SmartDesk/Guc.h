@@ -32,15 +32,15 @@ void sistemiKapat(unsigned long simdi) {
   lcdKapandi = false;
   kapaliyken_birakildi = false;
   geciciUstBitis = geciciBitis = 0;
-  satirYaz(0, "  Kapaniyor...");
-  satirYaz(1, "Kaydediliyor...");
+  satirYaz(0, METIN("  Kapaniyor...", "Shutting down..."));
+  satirYaz(1, METIN("Kaydediliyor...", "Saving..."));
   bipCal(BIP_KAPAN, true);
 }
 
 void yenidenAc(const char *neden) {
   Serial.printf("[Sistem] Aciliyor (%s)...\n", neden);
   lcd.backlight();
-  satirYaz(0, "   Aciliyor...");
+  satirYaz(0, METIN("   Aciliyor...", "  Starting up..."));
   bipCal(BIP_ACIL, true);
   unsigned long t = millis();
   while (millis() - t < 700) { buzzerGuncelle(); delay(5); }
