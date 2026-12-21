@@ -16,15 +16,13 @@
 #include "gizli.h"
 #include "SenkYardimci.h"
 
-// LCD dili SmartDesk.ino'nun en ustunde secilir (LCD_ENGLISH).
+// LCD dili calisirken degisebilir: uygulamadan (Ayarlar > LCD dili) secilir, kartin
+// hafizasinda saklanir. SmartDesk.ino'daki LCD_ENGLISH yalniz ilk acilistaki varsayilandir.
 #ifndef LCD_ENGLISH
 #define LCD_ENGLISH 0
 #endif
-#if LCD_ENGLISH
-#define METIN(tr, en) en
-#else
-#define METIN(tr, en) tr
-#endif
+volatile bool lcdIngilizce = LCD_ENGLISH;
+#define METIN(tr, en) (lcdIngilizce ? (en) : (tr))
 
 // ------------------------------------------------------------------
 //  Pinler
@@ -69,7 +67,9 @@ const char *FB_URL = FIREBASE_URL;
 // ------------------------------------------------------------------
 enum Mod { BEKLEME, CALISMA, DURAKLADI, MOLA };
 const char *MOD_ADI[]  = { "BEKLEME", "CALISMA", "DURAKLADI", "MOLA" };
-const char *MOD_LCD[]  = { METIN("BEKLENIYOR", "WAITING"), METIN("CALISMA", "WORKING"), METIN("DURAKLADI", "PAUSED"), METIN("MOLA", "BREAK") };
+const char *MOD_LCD_TR[] = { "BEKLENIYOR", "CALISMA", "DURAKLADI", "MOLA" };
+const char *MOD_LCD_EN[] = { "WAITING", "WORKING", "PAUSED", "BREAK" };
+inline const char *modLcd(Mod m) { return lcdIngilizce ? MOD_LCD_EN[m] : MOD_LCD_TR[m]; }
 
 struct Ayarlar {
   int  calismaDk = 25;
@@ -77,6 +77,7 @@ struct Ayarlar {
   int  mesafeCm  = 60;
   bool buzzer    = true;
   bool otoBaslat = true;
+  int8_t lcdDil  = -1;     // -1 = bulutta yok (degistirme), 0 = Turkce, 1 = English
 };
 
 // Ana dongunun ag gorevine verdigi anlik goruntu

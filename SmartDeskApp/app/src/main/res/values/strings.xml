@@ -176,6 +176,8 @@
     <string name="oto_alt">The timer starts by itself when you sit down</string>
     <string name="sesli">Sound alert</string>
     <string name="sesli_alt">The buzzer tells you when it is break time</string>
+    <string name="lcd_dili">LCD language</string>
+    <string name="lcd_dili_alt">Language of the text on the desk\'s screen</string>
     <string name="gonderiliyor">Sending...</string>
     <string name="kaydet">Save and send to desk</string>
     <string name="guncel">Settings up to date</string>
@@ -205,4 +207,27 @@
     <string name="kr_anahtar_hatali">The API key is incomplete or was copied incorrectly.</string>
     <string name="kr_bulunamadi">No database was found at this URL. Copy it again from the console.</string>
     <string name="kr_degistir">Change Firebase project</string>
+    <string name="gn_surum">Version %1$s</string>
+    <string name="gn_kaynak">Updates come from GitHub</string>
+    <string name="gn_denetle">Check for updates</string>
+    <string name="gn_denetleniyor">Checking…</string>
+    <string name="gn_guncel">You have the latest version</string>
+    <string name="gn_yeni_baslik">New version: %1$s</string>
+    <string name="gn_yeni_metin">You have %1$s. Download %2$s from GitHub and install it? Your settings are kept.</string>
+    <string name="gn_genel_not">This installs the public version: you may need to enter your Firebase details once.</string>
+    <string name="gn_indir">Download and install</string>
+    <string name="gn_sonra">Later</string>
+    <string name="gn_indiriliyor">Downloading… %1$d%%</string>
+    <string name="gn_hazir_baslik">%1$s is ready</string>
+    <string name="gn_hazir_metin">Android will ask you to confirm the installation. If it asks, allow SmartDesk to install apps, then press Install again.</string>
+    <string name="gn_kur">Install</string>
+    <string name="gn_hata_baslik">Update failed</string>
+    <string name="gn_hata_ag">No internet connection to GitHub</string>
+    <string name="gn_hata_denetim">Could not read the latest version from GitHub</string>
+    <string name="gn_hata_indirme">The download did not finish</string>
+    <string name="gn_hata_bozuk">The downloaded file is not a valid SmartDesk app</string>
+    <string name="gn_hata_eski">The downloaded version is not newer than this one</string>
+    <string name="gn_hata_imza">This version is signed with a different key. Uninstall the app first, then install it from the GitHub page.</string>
+    <string name="gn_tarayici">Open in browser</string>
+    <string name="gn_kapat">Close</string>
 </resources>

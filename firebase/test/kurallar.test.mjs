@@ -58,6 +58,8 @@ test('uygulamanin gonderdigi her istek kabul edilir', async () => {
   await izin('GET', '/smartdesk/durum', undefined, 'uygulama');
   await izin('GET', '/smartdesk/olcumler/2026-12-20', undefined, 'uygulama');
   await izin('PUT', '/smartdesk/kontrol/ayarlar', AYAR, 'uygulama');
+  await izin('PUT', '/smartdesk/kontrol/ayarlar', { ...AYAR, lcdDil: 'en' }, 'uygulama');   // LCD dili (istege bagli)
+  await izin('PUT', '/smartdesk/kontrol/ayarlar', { ...AYAR, lcdDil: 'tr' }, 'uygulama');
   for (const islem of ['baslat', 'duraklat', 'devam', 'mola', 'atla', 'sifirla', 'bip', 'kapat', 'ac'])
     await izin('PUT', '/smartdesk/kontrol/komut', { komutId: Date.now(), islem }, 'uygulama');
 });
@@ -90,6 +92,8 @@ test('bozuk veri reddedilir', async () => {
   await ret('PUT', '/smartdesk/kontrol/komut', { komutId: 1, islem: 'format' }, 'uygulama');
   await ret('PUT', '/smartdesk/kontrol/komut', { komutId: 1, islem: 'ac', fazla: 1 }, 'uygulama');
   await ret('PUT', '/smartdesk/kontrol/ayarlar', { ...AYAR, calismaDk: 100000 }, 'uygulama');
+  await ret('PUT', '/smartdesk/kontrol/ayarlar', { ...AYAR, lcdDil: 'de' }, 'uygulama');
+  await ret('PUT', '/smartdesk/kontrol/ayarlar', { ...AYAR, lcdDil: 1 }, 'uygulama');
   await ret('PUT', '/smartdesk/durum', { ...DURUM, mod: 'HACK' }, 'masa');
   await ret('PUT', '/smartdesk/gunluk/bugun', GUN, 'masa');
   await ret('PUT', '/smartdesk/olcumler/2026-12-20/99', OLCUM, 'masa');

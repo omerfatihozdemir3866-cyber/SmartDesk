@@ -42,6 +42,8 @@ String olcumSatiriJson(const String &s) {
   for (int i = 0; i <= (int)s.length() && n < 10; i++) {
     if (i == (int)s.length() || s[i] == ';') { p[n++] = s.substring(bas, i); bas = i + 1; }
   }
+  int bolu = p[2].indexOf('/');                       // "CALISMA/WORKING" -> "CALISMA" (eski dosyalarda yalniz "CALISMA")
+  if (bolu > 0) p[2] = p[2].substring(0, bolu);
   if (n < 9 || !desenUygun(p[0], "0000-00-00") || !desenUygun(p[1], "00:00") || !modUygun(p[2])) return "";
   for (int i = 3; i <= 8; i++) {
     p[i].trim();

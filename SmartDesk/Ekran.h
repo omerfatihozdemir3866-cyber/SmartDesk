@@ -28,7 +28,7 @@ void ekranGuncelle() {
   } else if (d.mod == BEKLEME) {
     snprintf(s1, sizeof(s1), "%s", d.masada ? METIN("HAZIR - Basla?", "READY - Start?") : METIN("BEKLENIYOR", "WAITING"));
   } else {
-    snprintf(s1, sizeof(s1), "%-10s %02lu:%02lu", MOD_LCD[d.mod],
+    snprintf(s1, sizeof(s1), "%-10s %02lu:%02lu", modLcd(d.mod),
              (unsigned long)(d.kalanSn / 60), (unsigned long)(d.kalanSn % 60));
   }
 

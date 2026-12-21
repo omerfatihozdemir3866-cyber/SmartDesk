@@ -1,6 +1,6 @@
 # SmartDesk Android uygulaması
 
-- **Paket adı:** `com.smartdesk.app` · **Sürüm:** 1.4.2
+- **Paket adı:** `com.smartdesk.app` · **Sürüm:** 1.5.0
 - **En düşük Android:** 8.0 (API 26) · **Hedef:** Android 14 (API 34)
 - **Teknoloji:** Kotlin, Jetpack Compose, Material 3, koyu tema
 - **Kurulum dosyası:** **[SmartDesk-genel.apk'yı indir](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)** ([ayrıntı](#apk))
@@ -38,6 +38,9 @@
 - Çalışma süresi (5–90 dk) ve mola süresi (1–30 dk) kaydırıcıları, hazır seçenekler
   (Pomodoro 25/5, Uzun 50/10, Kısa 15/3).
 - Masada sayılma mesafesi (20–150 cm), otomatik başlat ve sesli uyarı anahtarları.
+- **LCD dili:** masanın ekranındaki yazılar Türkçe ya da English. Kart son seçimi kendi hafızasında tutar.
+  (Firebase'deki kuralların güncel olması gerekir: `firebase/database.rules.json`.)
+- **Sürüm / Güncellemeleri denetle:** bkz. [Güncelleme](#güncelleme).
 - **Kaydet ve masaya gönder:** ayarlar Firebase'e yazılır, kart birkaç saniye içinde uygular.
 - **Masayı test et:** karttaki buzzer'ı çaldırır (bağlantıyı denemek için).
 - **Masayı kapat:** üst çubuktaki güç tuşuyla aynı komutu gönderir.
@@ -113,6 +116,21 @@ bilgisayarda ve GitHub'da derlenen bütün APK'lar aynı anahtarı kullanır. Se
   kurmadan önce uygulamayı sil (ayarlar bir kez yeniden girilir). 1.3.0 ve öncesinden doğrudan güncellenir.
 
 Android Studio ile açmak için `SmartDeskApp` klasörünü açmak yeterlidir.
+
+## Güncelleme
+
+Uygulama her açılışta GitHub'daki son sürümü sessizce denetler (internet yoksa bir şey göstermez).
+Daha yeni bir sürüm varsa pencere açılır:
+
+1. **İndir ve kur:** `SmartDesk-genel.apk` GitHub Releases'ten uygulamanın önbelleğine indirilir.
+2. Uygulama, indirilen dosyanın SmartDesk olduğunu, daha yeni olduğunu ve **aynı anahtarla imzalandığını**
+   denetler; değilse anlaşılır bir mesaj verir ve tarayıcıda sürüm sayfasını açmayı önerir.
+3. Android'in kurulum ekranı açılır; kurulumu kullanıcı onaylar. İlk seferde Android "bu kaynaktan
+   uygulama yükleme" izni ister: SmartDesk'e izin verip yeniden **Kur**'a basılır.
+
+Elle denetlemek için: **Ayarlar → Hakkında → Güncellemeleri denetle**. Ayarlar ve giriş bilgileri silinmez.
+Güncelleme her zaman **genel** APK'dır; kişisel APK kullanan biri Firebase bilgilerini bir kez girer.
+Bu özellik 1.5.0 ile geldi: 1.4.x'ten 1.5.0'a geçiş elle yapılır, sonrası uygulamanın içinden.
 
 ## Telefona kurma
 

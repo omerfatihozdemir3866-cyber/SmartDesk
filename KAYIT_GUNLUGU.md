@@ -4,6 +4,20 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 
 ---
 
+## 21 Aralık 2026 – Sürüm 1.5.0: uygulama içinden güncelleme, LCD dili, iki dilli CSV
+
+- **Güncelleme:** uygulama açılışta GitHub Releases'i denetliyor; yeni sürüm varsa genel APK'yı indirip
+  Android'in kurulum ekranını açıyor. İndirilen dosyanın paket adı, sürümü ve imzası kurulumdan önce denetleniyor.
+  Ayarlar → Hakkında'da sürüm numarası ve "Güncellemeleri denetle" var.
+- **LCD dili:** artık uygulamadan seçiliyor (Ayarlar → LCD dili) ve kartın hafızasında saklanıyor; internet
+  yokken yeniden açılışta da aynı dil kalıyor. `LCD_ENGLISH` yalnız ilk açılıştaki varsayılan (İngilizce).
+  Firebase kurallarına isteğe bağlı `lcdDil` ("tr" / "en") eklendi.
+- **İki dilli CSV:** SD karttaki ölçüm ve oturum dosyalarının başlıkları (`tarih/date;saat/time;…`) ve
+  değerleri (`CALISMA/WORKING`, `evet/yes`) Türkçe/English. Buluta yükleme eski ve yeni biçimi okuyor.
+  Var olan dosyalar eski başlıklarıyla kalır; yeni günlerin dosyaları yeni başlıkla açılır.
+
+---
+
 ## 21 Aralık 2026 – Sürüm 1.4.2: veri kaybı ve imza düzeltmeleri
 
 - **SD okuma hatası:** bir günün dosyası açılamazsa o gün artık atlanmıyor. Dosya gerçekten yoksa

@@ -7,8 +7,14 @@
 // ------------------------------------------------------------------
 volatile bool sdVar = false;
 SemaphoreHandle_t sdKilit;     // SD'ye ana dongu yazar, ag gorevi okur: ayni anda erismesinler
-const char *ORTAM_BASLIK  = "tarih;saat;mod;masada_sn;isik_yuzde;sicaklik_c;nem_yuzde;gurultu;mesafe_cm;bugun_calisma_dk";
-const char *OTURUM_BASLIK = "tarih;baslangic;bitis;sure_dk;tamamlandi;ort_isik;ort_sicaklik;gurultu";
+// CSV'ler iki dilli (Turkce/English): dosyayi kim acarsa anlasin. LCD diline bagli degildir.
+const char *ORTAM_BASLIK  = "tarih/date;saat/time;mod/mode;masada_sn/at_desk_s;isik_yuzde/light_pct;"
+                            "sicaklik_c/temp_c;nem_yuzde/humidity_pct;gurultu/noise;mesafe_cm/distance_cm;"
+                            "bugun_calisma_dk/today_work_min";
+const char *OTURUM_BASLIK = "tarih/date;baslangic/start;bitis/end;sure_dk/duration_min;tamamlandi/completed;"
+                            "ort_isik/avg_light;ort_sicaklik/avg_temp;gurultu/noise";
+// Mod sutunu: "CALISMA/WORKING". Ilk kisim buluttaki adla ayni (Senkron.h onu okur).
+const char *MOD_CSV[] = { "BEKLEME/WAITING", "CALISMA/WORKING", "DURAKLADI/PAUSED", "MOLA/BREAK" };
 
 // Dakikalik ozet icin biriktirilenler (saniyeTik ve loop doldurur)
 uint8_t  dkSaniye = 0;
@@ -128,7 +134,7 @@ bool sdOlcumYaz(const OlcumKaydi &k, bool saatVar) {
   ondalikYaz(mesafe, sizeof(mesafe), k.mesafe, 0);
   char satir[128];
   snprintf(satir, sizeof(satir), "%s;%s;%s;%u;%u;%s;%s;%u;%s;%lu",
-           k.tarih, k.saat, MOD_ADI[k.mod], k.masadaSn, k.isik, sicak, nem,
+           k.tarih, k.saat, MOD_CSV[k.mod], k.masadaSn, k.isik, sicak, nem,
            k.gurultu, mesafe, (unsigned long)k.bugunCalismaDk);
   if (!sdSatirEkle(yol, ORTAM_BASLIK, satir)) return false;
   Serial.printf("[SD] %s <- %s\n", yol, satir);
@@ -151,7 +157,7 @@ void oturumuSdyeYaz(const OturumKaydi &k) {
   ondalikYaz(sicak, sizeof(sicak), k.ortSicaklik, 1);
   char satir[96];
   snprintf(satir, sizeof(satir), "%s;%s;%s;%s;%s;%d;%s;%d",
-           tarih, bas, bit, sure, k.tamamlandi ? "evet" : "hayir", k.ortIsik, sicak, k.gurultuOlay);
+           tarih, bas, bit, sure, k.tamamlandi ? "evet/yes" : "hayir/no", k.ortIsik, sicak, k.gurultuOlay);
   if (sdSatirEkle("/oturumlar.csv", OTURUM_BASLIK, satir))
     Serial.printf("[SD] /oturumlar.csv <- %s\n", satir);
 }

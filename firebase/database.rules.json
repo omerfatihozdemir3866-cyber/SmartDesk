@@ -34,6 +34,7 @@
           "mesafeCm": { ".validate": "newData.isNumber() && newData.val() >= 10 && newData.val() <= 300" },
           "buzzer": { ".validate": "newData.isBoolean()" },
           "otoBaslat": { ".validate": "newData.isBoolean()" },
+          "lcdDil": { ".validate": "newData.isString() && newData.val().matches(/^(tr|en)$/)" },
           "$diger": { ".validate": false }
         },
         "komut": {

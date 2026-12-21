@@ -34,6 +34,15 @@ class ModelVeAnalizTest {
         assertEquals(a, Ayarlar.from(JSONObject(a.toJson())))
     }
 
+    @Test fun `lcd dili yalniz secildiyse buluta yazilir`() {
+        // Kurallar guncellenmemis bir projede eski ayar kaydi bozulmasin: secilmediyse alan hic gitmez
+        assertFalse(JSONObject(Ayarlar().toJson()).has("lcdDil"))
+        val en = Ayarlar(lcdDil = "en")
+        assertEquals("en", JSONObject(en.toJson()).getString("lcdDil"))
+        assertEquals(en, Ayarlar.from(JSONObject(en.toJson())))
+        assertNull(Ayarlar.from(JSONObject("""{"calismaDk":25,"lcdDil":"de"}""")).lcdDil)
+    }
+
     @Test fun `masa 15 saniye susarsa cevrimdisi sayilir`() {
         val d = Durum(mod = "CALISMA", guncelleme = 100_000)
         assertTrue(UiDurum(durum = d, simdi = 114_000).masaCevrimici)

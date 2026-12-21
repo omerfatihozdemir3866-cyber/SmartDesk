@@ -53,7 +53,12 @@ private val DILLER = listOf("tr" to "Türkçe", "en" to "English")
 @Composable
 fun DilSecici(modifier: Modifier = Modifier) {
     val baglam = LocalContext.current
-    val secili = dil().language
+    DilDugmeleri(dil().language, modifier) { Dil.sec(baglam, it) }
+}
+
+/** Türkçe / English düğmeleri. Uygulamanın dili ve masanın LCD dili için. */
+@Composable
+fun DilDugmeleri(secili: String, modifier: Modifier = Modifier, sec: (String) -> Unit) {
     Row(modifier.clip(RoundedCornerShape(14.dp)).background(Yuzey2).padding(4.dp)) {
         DILLER.forEach { (kod, ad) ->
             val bu = kod == secili
@@ -64,7 +69,7 @@ fun DilSecici(modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .clip(RoundedCornerShape(10.dp))
                     .background(if (bu) Mor else Color.Transparent)
-                    .selectable(selected = bu, role = Role.RadioButton) { if (!bu) Dil.sec(baglam, kod) }
+                    .selectable(selected = bu, role = Role.RadioButton) { if (!bu) sec(kod) }
                     .padding(horizontal = 16.dp, vertical = 10.dp)
             )
         }

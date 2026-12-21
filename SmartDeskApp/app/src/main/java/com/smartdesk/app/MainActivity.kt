@@ -57,6 +57,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.smartdesk.app.data.Guncelleme
 import com.smartdesk.app.data.Kimlik
 import com.smartdesk.app.data.Sunucu
 import com.smartdesk.app.ui.AyarlarEkrani
@@ -65,6 +66,7 @@ import com.smartdesk.app.ui.Dil
 import com.smartdesk.app.ui.Etiket
 import com.smartdesk.app.ui.GecmisEkrani
 import com.smartdesk.app.ui.GirisEkrani
+import com.smartdesk.app.ui.GuncellemePenceresi
 import com.smartdesk.app.ui.KurulumEkrani
 import com.smartdesk.app.ui.MainViewModel
 import com.smartdesk.app.ui.PanelEkrani
@@ -119,6 +121,8 @@ fun Uygulama(vm: MainViewModel = viewModel()) {
     val snackbar = remember { SnackbarHostState() }
 
     val baglam = LocalContext.current
+    LaunchedEffect(Unit) { Guncelleme.denetle(sessiz = true) }   // açılışta bir kez, sessizce
+    GuncellemePenceresi()
     LaunchedEffect(ui.bildirim) {
         ui.bildirim?.let {
             snackbar.showSnackbar(baglam.getString(it))

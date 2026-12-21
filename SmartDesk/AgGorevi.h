@@ -121,6 +121,11 @@ void agGorevi(void *) {
           if (jsonSayi(j, "mesafeCm", f))  a.mesafeCm  = constrain((int)f, 10, 300);
           if (jsonBool(j, "buzzer", b))    a.buzzer    = b;
           if (jsonBool(j, "otoBaslat", b)) a.otoBaslat = b;
+          char dil[4];
+          if (jsonMetin(j, "lcdDil", dil, sizeof(dil))) {
+            if (!strcmp(dil, "en")) a.lcdDil = 1;
+            else if (!strcmp(dil, "tr")) a.lcdDil = 0;
+          }
           xSemaphoreTake(kilit, portMAX_DELAY);
           gelenAyar = a; yeniAyarVar = true;
           xSemaphoreGive(kilit);

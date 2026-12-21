@@ -175,6 +175,8 @@
     <string name="oto_alt">Masaya oturunca sayaç kendiliğinden başlar</string>
     <string name="sesli">Sesli uyarı</string>
     <string name="sesli_alt">Mola zamanı buzzer ile bildirilir</string>
+    <string name="lcd_dili">LCD dili</string>
+    <string name="lcd_dili_alt">Masanın ekranındaki yazıların dili</string>
     <string name="gonderiliyor">Gönderiliyor...</string>
     <string name="kaydet">Kaydet ve masaya gönder</string>
     <string name="guncel">Ayarlar güncel</string>
@@ -204,4 +206,27 @@
     <string name="kr_anahtar_hatali">API anahtarı eksik ya da hatalı kopyalanmış.</string>
     <string name="kr_bulunamadi">Bu adreste veritabanı bulunamadı. Adresi konsoldan yeniden kopyala.</string>
     <string name="kr_degistir">Firebase projesini değiştir</string>
+    <string name="gn_surum">Sürüm %1$s</string>
+    <string name="gn_kaynak">Güncellemeler GitHub\'dan gelir</string>
+    <string name="gn_denetle">Güncellemeleri denetle</string>
+    <string name="gn_denetleniyor">Denetleniyor…</string>
+    <string name="gn_guncel">En son sürümü kullanıyorsun</string>
+    <string name="gn_yeni_baslik">Yeni sürüm: %1$s</string>
+    <string name="gn_yeni_metin">Kullandığın sürüm %1$s. %2$s GitHub\'dan indirilip kurulsun mu? Ayarların silinmez.</string>
+    <string name="gn_genel_not">Genel sürüm kurulacak: Firebase bilgilerini bir kez girmen gerekebilir.</string>
+    <string name="gn_indir">İndir ve kur</string>
+    <string name="gn_sonra">Sonra</string>
+    <string name="gn_indiriliyor">İndiriliyor… %%%1$d</string>
+    <string name="gn_hazir_baslik">%1$s hazır</string>
+    <string name="gn_hazir_metin">Android kurulumu onaylamanı isteyecek. Uygulama yükleme izni sorarsa SmartDesk\'e izin ver, sonra yeniden Kur\'a bas.</string>
+    <string name="gn_kur">Kur</string>
+    <string name="gn_hata_baslik">Güncellenemedi</string>
+    <string name="gn_hata_ag">GitHub\'a internet bağlantısı yok</string>
+    <string name="gn_hata_denetim">Son sürüm GitHub\'dan okunamadı</string>
+    <string name="gn_hata_indirme">İndirme tamamlanmadı</string>
+    <string name="gn_hata_bozuk">İndirilen dosya geçerli bir SmartDesk uygulaması değil</string>
+    <string name="gn_hata_eski">İndirilen sürüm bundan yeni değil</string>
+    <string name="gn_hata_imza">Bu sürüm farklı bir anahtarla imzalı. Önce uygulamayı sil, sonra GitHub sayfasından kur.</string>
+    <string name="gn_tarayici">Tarayıcıda aç</string>
+    <string name="gn_kapat">Kapat</string>
 </resources>

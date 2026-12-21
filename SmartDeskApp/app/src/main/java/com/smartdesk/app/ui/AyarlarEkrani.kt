@@ -18,6 +18,7 @@ import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.VolumeOff
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -65,8 +66,9 @@ fun AyarlarEkrani(
     var mesafe by remember(kayitli) { mutableStateOf(kayitli.mesafeCm.toFloat()) }
     var buzzer by remember(kayitli) { mutableStateOf(kayitli.buzzer) }
     var otoBaslat by remember(kayitli) { mutableStateOf(kayitli.otoBaslat) }
+    var lcdDil by remember(kayitli) { mutableStateOf(kayitli.lcdDil) }
 
-    val yeni = Ayarlar(calisma.toInt(), mola.toInt(), mesafe.toInt(), buzzer, otoBaslat)
+    val yeni = Ayarlar(calisma.toInt(), mola.toInt(), mesafe.toInt(), buzzer, otoBaslat, lcdDil)
     val degisti = yeni != kayitli
 
     Column(
@@ -113,6 +115,18 @@ fun AyarlarEkrani(
                 Spacer(Modifier.height(14.dp))
                 AnahtarSatiri(if (buzzer) Icons.Rounded.Campaign else Icons.Rounded.VolumeOff, Amber, yazi(R.string.sesli),
                     yazi(R.string.sesli_alt), buzzer) { buzzer = it }
+                Spacer(Modifier.height(14.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IkonKutusu(Icons.Rounded.Translate, Pembe)
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(yazi(R.string.lcd_dili), style = MaterialTheme.typography.titleMedium)
+                        Text(yazi(R.string.lcd_dili_alt), style = MaterialTheme.typography.bodyMedium, color = MetinIkinci)
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                // Bulutta henüz seçim yoksa masa varsayılan olarak İngilizce açılır (SmartDesk.ino: LCD_ENGLISH 1)
+                DilDugmeleri(lcdDil ?: "en", Modifier.padding(start = 52.dp)) { lcdDil = it }
             }
         }
 
@@ -155,6 +169,8 @@ fun AyarlarEkrani(
                 if (!Sunucu.gomulu) {
                     TextButton(onClick = { Sunucu.degistir() }) { Text(yazi(R.string.kr_degistir), color = MetinIkinci) }
                 }
+                Spacer(Modifier.height(10.dp))
+                GuncellemeSatiri()
             }
         }
         Spacer(Modifier.height(24.dp))

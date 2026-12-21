@@ -1,4 +1,5 @@
-// LCD dili / LCD language: 0 = Turkce, 1 = English
+// LCD dili, ilk acilis icin / LCD language on first start: 0 = Turkce, 1 = English
+// Sonra uygulamadan degistirilir (Ayarlar > LCD dili) / later changed from the app (Settings > LCD language)
 #define LCD_ENGLISH 1
 
 /*
@@ -79,6 +80,8 @@
 void setup() {
   Serial.begin(115200);
   Serial.printf("SmartDesk - kart: %s\n", KART_ADI);
+  hafiza.begin("smartdesk", false);
+  lcdIngilizce = hafiza.getBool("lcdEn", LCD_ENGLISH);   // uygulamadan secilen son dil
 
   pinMode(SES_PIN, INPUT);
   pinMode(ISIK_PIN, INPUT);
@@ -120,7 +123,6 @@ void setup() {
   lcd.clear();
   lcdOnceki[0][0] = lcdOnceki[1][0] = 0;
 
-  hafiza.begin("smartdesk", false);
   kurtarmaOku();                  // elektrik kesintisinden kalan oturum var mi?
   if (kurtarmaBekliyor) bipCal(BIP_HATIR, true);
 
@@ -236,6 +238,13 @@ void loop() {
     bool degisti = gelenAyar.calismaDk != ayar.calismaDk || gelenAyar.molaDk != ayar.molaDk;
     ayar = gelenAyar; yeniAyarVar = false;
     if (degisti && d.mod == BEKLEME) beklemeyeDon();   // yeni sure ekrana yansisin
+    if (ayar.lcdDil >= 0 && (bool)ayar.lcdDil != lcdIngilizce) {
+      lcdIngilizce = ayar.lcdDil;
+      hafiza.putBool("lcdEn", lcdIngilizce);           // internetsiz yeniden acilista da ayni dil
+      Serial.printf("[LCD] Dil: %s\n", lcdIngilizce ? "English" : "Turkce");
+      lcdOnceki[0][0] = lcdOnceki[1][0] = 0;           // ekrani hemen yeni dille ciz
+      mesajGoster(METIN("Dil: Turkce", "Language: EN"));
+    }
   }
   if (gelenKomut[0]) { strcpy(komut, gelenKomut); gelenKomut[0] = 0; }
   if (uzakGunlukHazir) {

@@ -53,6 +53,8 @@ data class Ayarlar(
     val mesafeCm: Int = 60,
     val buzzer: Boolean = true,
     val otoBaslat: Boolean = true,
+    /** Masanın LCD dili: "tr" ya da "en". null = buluta hiç yazılmadı (masa kendi varsayılanını kullanır). */
+    val lcdDil: String? = null,
 ) {
     fun toJson(): String = JSONObject()
         .put("calismaDk", calismaDk)
@@ -60,6 +62,7 @@ data class Ayarlar(
         .put("mesafeCm", mesafeCm)
         .put("buzzer", buzzer)
         .put("otoBaslat", otoBaslat)
+        .apply { if (lcdDil != null) put("lcdDil", lcdDil) }
         .toString()
 
     companion object {
@@ -71,6 +74,7 @@ data class Ayarlar(
                 mesafeCm = o.optInt("mesafeCm", 60),
                 buzzer = o.optBoolean("buzzer", true),
                 otoBaslat = o.optBoolean("otoBaslat", true),
+                lcdDil = o.optString("lcdDil").takeIf { it == "tr" || it == "en" },
             )
         }
     }

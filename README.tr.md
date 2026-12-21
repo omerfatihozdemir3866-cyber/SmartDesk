@@ -32,7 +32,7 @@ Telefon tabanlı zamanlayıcılar ise öğrenciyi telefonun başına çağırdı
 | **Otomatik sayaç** | Öğrenci oturunca 5 sn sonra çalışma sayacı kendiliğinden başlar, kalkınca 20 sn sonra duraklar |
 | **Mola yönetimi** | Süre dolunca buzzer çalar, mola sayacı başlar; molada masaya dönülürse dakikada bir hatırlatır |
 | **Ortam analizi** | Işık sensörü, DHT22 (sıcaklık/nem), KY-038 (gürültü) |
-| **Ekran** | 16x2 LCD'de kalan süre, günlük toplam ve ortam uyarıları. LCD yazıları İngilizce; `SmartDesk.ino`'nun ilk satırında `LCD_ENGLISH 0` yapılırsa Türkçe olur |
+| **Ekran** | 16x2 LCD'de kalan süre, günlük toplam ve ortam uyarıları. LCD yazıları varsayılan olarak İngilizce; uygulamadan (**Ayarlar → LCD dili**) Türkçe yapılabilir |
 | **Dokunmatik kontrol** | TTP223B: kısa dokunuş başlat/duraklat, 3 sn basılı tutup bırakma sıfırla, 7 sn basılı tutma kapat, kapalıyken 2 sn basılı tutma aç |
 | **Uzaktan aç/kapat** | Uygulamada her sekmede üstte duran kırmızı güç tuşu (onay sorar) ve Panel'de "Masayı aç" |
 | **Ortam kaydı** | Dakikada bir ölçüm SD karta CSV olarak (Excel'de açılır) ve Firebase'e; uygulamada Geçmiş → Ortam grafikleri. İnternet kopsa da SD'deki kayıtlar sonradan buluta yüklenir |
