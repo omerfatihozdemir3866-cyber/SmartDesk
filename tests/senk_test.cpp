@@ -1,5 +1,5 @@
 // SmartDesk - SD -> Firebase senkronu icin bilgisayarda calisan testler.
-// Derle ve calistir:  g++ -std=c++17 -Wall -Werror -I SmartDesk testler/senk_test.cpp -o senk_test && ./senk_test
+// Derle ve calistir:  g++ -std=c++17 -Wall -Werror -I SmartDesk tests/senk_test.cpp -o senk_test && ./senk_test
 #include "SenkYardimci.h"
 #include <cstdio>
 #include <vector>

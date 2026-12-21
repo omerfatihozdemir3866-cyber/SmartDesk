@@ -11,7 +11,7 @@ Bu depo herkese açıktır. Aşağıdaki bilgiler **depoya asla girmez**:
 | APK imza anahtarı | Bilgisayarda `%USERPROFILE%\.android\debug.keystore`, GitHub Secrets'ta `DEBUG_KEYSTORE_B64` |
 | Derlenmiş `SmartDesk.bin` ve APK | GitHub Actions çıktısı, `CIKTI_SIFRE` ile şifreli zip |
 
-Örnek dosyalar: `SmartDesk/gizli.h.ornek`, `SD_Kart_Icerigi/wifi.txt.ornek`.
+Örnek dosyalar: `SmartDesk/gizli.h.ornek`, `SDCardContents/wifi.txt.ornek`.
 
 ## Kurallar
 - Şifre, anahtar ya da adres içeren bir dosyayı commit etmeden önce `git status` ile kontrol et.

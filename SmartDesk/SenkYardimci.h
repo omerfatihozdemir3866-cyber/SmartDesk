@@ -1,5 +1,5 @@
 // SmartDesk - SD -> Firebase senkronunun Arduino'dan bagimsiz parcalari.
-// Arduino'ya bagli olmadigi icin bilgisayarda da test edilir: testler/senk_test.cpp
+// Arduino'ya bagli olmadigi icin bilgisayarda da test edilir: tests/senk_test.cpp
 #pragma once
 #include <string.h>
 #include <stdint.h>

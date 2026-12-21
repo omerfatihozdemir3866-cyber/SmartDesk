@@ -17,7 +17,7 @@ Ortak bir sunucu yoktur. Veriler yalnızca **senin** Firebase projende durur; pr
 
 ## 1. Hazırlık
 
-1. Malzemeleri topla: [malzeme listesi](DONANIM.md#malzeme-listesi). Kutu istersen: [3D baskı kutusu](../Kutu/README.md).
+1. Malzemeleri topla: [malzeme listesi](DONANIM.md#malzeme-listesi). Kutu istersen: [3D baskı kutusu](../Enclosure/README.md).
 2. GitHub'da **Code → Download ZIP** ile projeyi indir ve zip'ten çıkar.
 3. Arduino IDE'yi kur. **Kart Yöneticisi**'nden `esp32` (Espressif) paketini kur; proje 3.3.6 sürümüyle derleniyor.
 4. **Kütüphane Yöneticisi**'nden şunları kur: `LiquidCrystal I2C` (Frank de Brabander),
@@ -28,7 +28,7 @@ Ortak bir sunucu yoktur. Veriler yalnızca **senin** Firebase projende durur; pr
 1. Kart kapalıyken kabloları [bağlantı tablosuna](DONANIM.md#bağlantı-tablosu) göre bağla.
 2. Aynı sayfadaki [Dikkat edilecekler](DONANIM.md#dikkat-edilecekler)'i oku. En önemlisi: HC-SR04'ün **Echo** ucu 5 V verir,
    karta **dirençsiz bağlanmaz**.
-3. `DeneyapProje/DeneyapProje.ino`'yu yükle ve sensörleri tek tek dene. Seri Monitör hızı: **115200**.
+3. `SensorTest/SensorTest.ino`'yu yükle ve sensörleri tek tek dene. Seri Monitör hızı: **115200**.
 
 ✅ Seri Monitör'de sensör değerleri görünmeli. Görünmeyen sensörün kablosuna bak.
 
@@ -82,7 +82,7 @@ yetkiler/
    | `MASA_EPOSTA`, `MASA_SIFRE` | **Masa** hesabı |
 
    `gizli.h`'yi kimseyle paylaşma. Git bu dosyayı depoya göndermez.
-2. Birden çok Wi-Fi kullanacaksan (isteğe bağlı): `SD_Kart_Icerigi/wifi.txt.ornek`'i doldurup SD kartın köküne `wifi.txt` adıyla koy.
+2. Birden çok Wi-Fi kullanacaksan (isteğe bağlı): `SDCardContents/wifi.txt.ornek`'i doldurup SD kartın köküne `wifi.txt` adıyla koy.
    Kart listedeki sıraya göre görünen ilk ağa bağlanır; 20 sn içinde bağlanamazsa (ör. şifre yanlış) sıradaki ağa geçer.
 3. `SmartDesk/SmartDesk.ino`'yu aç. **Araçlar** menüsünde kartı **Deneyap Kart v2**, **Partition Scheme**'i
    **Minimal SPIFFS** yap, portu seç ve **Yükle**.

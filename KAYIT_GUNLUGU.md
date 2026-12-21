@@ -25,10 +25,10 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 - **SD → bulut senkronu:** sayı denetimi sıkılaştırıldı (`26..3`, `1.`, `05` gibi değerler artık geçersiz).
   Firebase bir paketi 400 ile reddederse kayıtlar tek tek denenir; yalnız bozuk kayıt atlanır, sağlam
   ölçümler yine yüklenir. Ağ koparsa senk işareti yalnız yüklenen kayıtlar kadar ilerler.
-  Bu mantık `SenkYardimci.h`'ta; `testler/senk_test.cpp` ile bilgisayarda test ediliyor.
+  Bu mantık `SenkYardimci.h`'ta; `tests/senk_test.cpp` ile bilgisayarda test ediliyor.
 - **Wi-Fi:** öncelikli ağ görünse de şifresi yanlışsa masa ona takılmıyor, 20 sn sonra sıradaki ağa geçiyor.
   Hiç ağ tanımlı değilse (boş `wifi.txt` ve `gizli.h`) sıfıra bölme yok; masa internetsiz çalışıyor.
-- **Sensör testi (`DeneyapProje`):** dokunmatik pin D3'ten ana yazılımdaki gibi D12'ye (GPIO11) alındı,
+- **Sensör testi (`SensorTest`):** dokunmatik pin D3'ten ana yazılımdaki gibi D12'ye (GPIO11) alındı,
   açıklama düzeltildi. Otomatik kart seçimine katıldı, otomatik derlemeye eklendi.
 
 ---
@@ -48,12 +48,12 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 
 ## 20 Aralık 2026 – Kutu, DHT22 ve uygulamada güç tuşu
 
-- **Kutu:** OpenSCAD ile 3D baskı kutusu tasarlandı (`Kutu/`): gövde, kapak, STL dosyaları, kâğıt şablon ve
+- **Kutu:** OpenSCAD ile 3D baskı kutusu tasarlandı (`Enclosure/`): gövde, kapak, STL dosyaları, kâğıt şablon ve
   montaj kılavuzu. Gövde PETG ile basıldı.
 - **DHT11 → DHT22:** sıcaklık/nem sensörü beyaz DHT22 (AM2302) modülüyle değiştirildi; pin aynı (D5), VCC 3.3V.
 - **Mesafe ölçümü:** yankı gelmeyen (-1) ölçümler medyana katılmıyor; en az 2 geçerli ölçüm yoksa -1 dönüyor.
 - **Uygulama:** masa canlıyken her sekmede üstte kırmızı güç tuşu var, kapatmadan önce onay soruyor.
-- **İngilizce:** uygulama (sürüm 1.1.0) telefonun diline göre Türkçe ya da İngilizce açılıyor; `README.en.md` eklendi.
+- **İngilizce:** uygulama (sürüm 1.1.0) telefonun diline göre Türkçe ya da İngilizce açılıyor; `README.en.md` eklendi (şimdi `README.md`).
 - **STL:** depodaki gövde, 14 Aralık 2026'da basılan sürüm. Breadboard kullanmayanlar için düz tabanlı gövde eklendi (henüz basılmadı).
 - **Güvenlik:** Firebase girişi (masa ve uygulama için ayrı hesap), alan denetimli kurallar, kartta sertifika doğrulaması.
 - **Herkes için APK:** adres içermeyen genel APK ilk açılışta kullanıcının kendi Firebase projesini sorar; sıfırdan Firebase rehberi yazıldı.
@@ -91,8 +91,8 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 - **Bağlantı:** VCC → 3.3V (5V değil), GND → GND, CLK → D13, DAT → D14, RST → D15.
   I2C değil (SDA/SCL'ye bağlanmaz). Varta CR2032 pil (ölçülen 3,3 V); modülde şarj devresi
   kodla kapatılıyor.
-- `SaatTest/SaatTest.ino`: bağlantı (RAM yaz-oku) testi, saati gösterme, elle / derleme anına ayarlama.
-- `SaatAyarla/SaatAyarla.ino`: SD'deki `wifi.txt` ile internete bağlanıp NTP saatini tam saniye
+- `RTCTest/RTCTest.ino`: bağlantı (RAM yaz-oku) testi, saati gösterme, elle / derleme anına ayarlama.
+- `RTCSetup/RTCSetup.ino`: SD'deki `wifi.txt` ile internete bağlanıp NTP saatini tam saniye
   anında modüle yazıyor, sonra farkı ms olarak ölçüyor. Sonuç: modül gerçek saatten **−160 ms**
   (saat ayarlanırken kristalin yeniden başlama süresi), 10 sn arayla değişmiyor.
 - **Ana koda eklendi:** açılışta saat modülden okunup kartın saati yapılıyor; internet yokken de
@@ -131,7 +131,7 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 
 ## 13 Aralık 2026 – SD kart kaydı ve ortam grafikleri
 
-- Kartın üstündeki microSD yuvası test edildi (`SDKartTest/SDKartTest.ino`). Kioxia Exceria 32 GB:
+- Kartın üstündeki microSD yuvası test edildi (`SDCardTest/SDCardTest.ino`). Kioxia Exceria 32 GB:
   SDHC, 29,1 GB, yazma 3,4 MB/sn, okuma 3,7 MB/sn (1-bit SDMMC, GPIO12/13/14, kablo yok).
   İlk denemede "bağlanamadı" hatası kartın yuvaya tam oturmamasındandı.
 - **Kart yazılımı:** dakikada bir o dakikanın özeti çıkarılıyor: masada geçen saniye, ortalama ışık,
@@ -151,7 +151,7 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
   satırları, en fazla 6 ağ). Çevreyi tarayıp listedeki sıraya göre görünen ilk ağa bağlanıyor;
   `gizli.h`'deki ağ her zaman en sonda yedek. Bağlantı 30 sn koparsa yeniden tarıyor.
   Ağ değiştirmek için kodu yüklemek gerekmiyor: SD kartı bilgisayarda açıp `wifi.txt`'yi düzenlemek yeterli.
-  Hazır dosya: `SD_Kart_Icerigi/wifi.txt` (şifre içerir, paylaşılmamalı).
+  Hazır dosya: `SDCardContents/wifi.txt` (şifre içerir, paylaşılmamalı).
 
 ## 13 Aralık 2026 – Kapat / aç özelliği
 
@@ -243,7 +243,7 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 
 ## 12 Aralık 2026 – Sensör testleri ve proje analizi
 
-- Tüm sensörleri okuyup LCD'de sayfa sayfa gösteren test sketch'i yazıldı (`DeneyapProje/`).
+- Tüm sensörleri okuyup LCD'de sayfa sayfa gösteren test sketch'i yazıldı (`SensorTest/`).
 - Aktif buzzer D9'a eklendi.
 - TTP223B'nin havadayken algılamadığı görüldü; düz bir yüzeye sabitlenip kart yeniden başlatılınca
   sorun çözüldü.

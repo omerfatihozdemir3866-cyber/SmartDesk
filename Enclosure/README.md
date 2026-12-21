@@ -5,18 +5,18 @@ Kutu tasarımı (3D yazıcı) için kullanılan tüm parçaların ölçüleri, 3
 > **Önemli:** Jenerik modüllerin (HC-SR04, DHT11 vb.) üreticisi çoktur; ölçüler ±1–2 mm değişebilir.
 > Tasarımdan önce **elimizdeki parçaları kumpas/cetvelle ölçüp** aşağıdaki "Ölçülen" sütununu doldurun.
 
-> **Kutunun tasarımı, STL dosyaları ve montaj kılavuzu:** [tasarim/README.md](tasarim/README.md)
+> **Kutunun tasarımı, STL dosyaları ve montaj kılavuzu:** [design/README.md](design/README.md)
 
 ## Klasör yapısı
 
 ```
-Kutu/
+Enclosure/
 ├── README.md               ← bu dosya: ölçü tablosu ve kaynaklar
 ├── parcalar/
 │   └── NN_parca-adi/
 │       ├── model/          ← 3D model (.step / .stl)   [depoya gönderilmez]
 │       └── cizim/          ← teknik resim, datasheet    [depoya gönderilmez]
-└── tasarim/                ← kutunun kendi tasarım dosyaları (OpenSCAD, STL)
+└── design/                ← kutunun kendi tasarım dosyaları (OpenSCAD, STL)
 ```
 
 `model/` ve `cizim/` klasörleri `.gitignore`'da: içlerindeki dosyalar başka kişilere/firmalara ait

@@ -2,7 +2,7 @@
 
 Tüm parçaları alan tek kutu + vidalı üst kapak. Kaynak dosya: [`SmartDesk_kutu.scad`](SmartDesk_kutu.scad) (OpenSCAD, parametrik).
 
-![Montaj](gorseller/montaj_on.png)
+![Montaj](images/montaj_on.png)
 
 ## Dış ölçü
 
@@ -36,7 +36,7 @@ DHT22, kartın ısısından etkilenmesin diye kartın tam karşı tarafında ve 
 
 ### Düz tabanlı gövde
 
-![Düz tabanlı gövde](gorseller/duz_taban.png)
+![Düz tabanlı gövde](images/duz_taban.png)
 
 Breadboard durdurucuları yok; kartı istediğin gibi (lehimli delikli plaket, bant, yükseltici) yerleştirebilirsin.
 USB-C deliği tabandan 1–19,6 mm arasında açık, yani kart tabana yakın da breadboard yüksekliğinde de durabilir.
@@ -58,11 +58,11 @@ SVG olarak alın, sonra `python sablon_pdf.py <svg_klasörü> SmartDesk_kagit_sa
 - **PETG ile basılıyor.** Kapağın yazılı yüzü yatağa gelir; PETG düz PEI/cama çok yapışır, glue stick
   sürün. LCD kaburgaları PETG'de biraz daha sıkı tutabilir: pense ile yana bükerek kırın.
 - **Dilimleyicide destek açmayın.** LCD penceresinin içinde modele gömülü 3 ince kaburga var
-  (`gorseller/lcd_destek.png`): 68 mm'lik üst kenarı ~16 mm'lik 4 parçaya böler ve üst kenarın
+  (`images/lcd_destek.png`): 68 mm'lik üst kenarı ~16 mm'lik 4 parçaya böler ve üst kenarın
   1 katman (0,2 mm) altında biter. Baskıdan sonra kaburgaları pense ile kırıp alttaki izi
   maket bıçağı/eğeyle düzeltin. İstenmezse `lcd_destek = false`.
 - LCD (4) ve PIR (2) vida ayaklarının duvara birleştiği yerde dikey üçgen takviyeler var
-  (`gorseller/takviye_on_ic.png`); kırılmayı önler, baskıda destek istemez.
+  (`images/takviye_on_ic.png`); kırılmayı önler, baskıda destek istemez.
 - PrusaSlicer gövdede yine "collapsing overhang" uyarısı verebilir; bu, kaburgaların 0,2 mm
   boşluğundan kaynaklanır, beklenen durumdur.
 - Gövde için yatak en az 120 × 80 mm olmalı.

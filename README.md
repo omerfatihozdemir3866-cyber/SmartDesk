@@ -1,129 +1,109 @@
-# SmartDesk – Akıllı Çalışma Masası
+# SmartDesk – Smart Study Desk
 
-**Türkçe** | [English](README.en.md)
+[Türkçe](README.tr.md) | **English**
 
-**Hazırlayan:** [omerfatihozdemir3866-cyber](https://github.com/omerfatihozdemir3866-cyber) · **Kategori:** Eğitim Teknolojileri · **Program:** Deneyap Takımlar Dönemi 2026
+**Made by:** [omerfatihozdemir3866-cyber](https://github.com/omerfatihozdemir3866-cyber) · **Category:** Educational Technologies · **Program:** Deneyap Teams Term 2026
 
-SmartDesk, öğrencilerin daha düzenli ve verimli ders çalışmasına yardım eden akıllı bir masa sistemidir.
-Masa, öğrencinin oturup oturmadığını kendisi algılar, çalışma süresini sayar, zamanı gelince sesli
-uyarıyla mola verdirir ve ortamın çalışmaya uygun olup olmadığını (ışık, sıcaklık, nem, gürültü) ölçer.
-Bütün veriler buluta (Firebase) kaydedilir ve Android uygulamasından canlı izlenir.
+SmartDesk is a smart desk system that helps students study in a more regular and productive way.
+The desk detects by itself whether the student is sitting at it, counts study time, calls for a break with a sound
+when time is up, and measures whether the room is suitable for studying (light, temperature, humidity, noise).
+All data is stored in the cloud (Firebase) and can be followed live in the Android app.
 
-> 🛠️ **Kendi SmartDesk'ini yapmak ister misin?** Baştan sona adım adım: **[Kurulum rehberi](docs/KURULUM.md)**
+> 🛠️ **Want to build your own SmartDesk?** Step by step: **[Setup guide](docs/SETUP.md)**
 >
-> **Android uygulaması:** **[APK'yı indir](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)** (Android 8+)
+> **Android app:** **[Download the APK](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)** (Android 8+)
 
 ---
 
-## Problem
+## The problem
 
-Öğrenciler ders çalışırken:
-- ne kadar süre çalıştıklarını takip edemiyor,
-- ya hiç mola vermeden yoruluyor ya da molayı uzatıp dağılıyor,
-- karanlık, gürültülü veya sıcak bir ortamda çalıştıklarının farkına varmıyor.
+While studying, students:
+- cannot keep track of how long they have studied,
+- either get tired without any break or stretch the break and lose focus,
+- do not notice that they are studying in a dark, noisy or hot room.
 
-Telefon tabanlı zamanlayıcılar ise öğrenciyi telefonun başına çağırdığı için dikkat dağıtıcıdır.
+Phone-based timers are distracting because they pull the student back to the phone.
 
-## Çözüm
+## The solution
 
-| Özellik | Nasıl? |
+| Feature | How? |
 |---|---|
-| **Masada mı?** | HC-SR04 ultrasonik sensör öğrenciye olan mesafeyi ölçer, PIR hareket sensörü destekler |
-| **Otomatik sayaç** | Öğrenci oturunca 5 sn sonra çalışma sayacı kendiliğinden başlar, kalkınca 20 sn sonra duraklar |
-| **Mola yönetimi** | Süre dolunca buzzer çalar, mola sayacı başlar; molada masaya dönülürse dakikada bir hatırlatır |
-| **Ortam analizi** | Işık sensörü, DHT22 (sıcaklık/nem), KY-038 (gürültü) |
-| **Ekran** | 16x2 LCD'de kalan süre, günlük toplam ve ortam uyarıları. LCD yazıları Türkçe; `SmartDesk.ino`'nun ilk satırında `LCD_ENGLISH 1` yapılırsa İngilizce olur |
-| **Dokunmatik kontrol** | TTP223B: kısa dokunuş başlat/duraklat, 3 sn basılı tutup bırakma sıfırla, 7 sn basılı tutma kapat, kapalıyken 2 sn basılı tutma aç |
-| **Uzaktan aç/kapat** | Uygulamada her sekmede üstte duran kırmızı güç tuşu (onay sorar) ve Panel'de "Masayı aç" |
-| **Ortam kaydı** | Dakikada bir ölçüm SD karta CSV olarak (Excel'de açılır) ve Firebase'e; uygulamada Geçmiş → Ortam grafikleri. İnternet kopsa da SD'deki kayıtlar sonradan buluta yüklenir |
-| **Analiz** | Uygulamada haftalık karşılaştırma, gürültü–dikkat ilişkisi, en verimli ışık ve sıcaklık aralığı |
-| **Kesinti kurtarma** | Elektrik kesilirse yarım oturum SD kartta kalır (SD yoksa kartın hafızasında); açılışta "Devam? Dokun" |
-| **Saat modülü** | DS1302 + pil: internet yokken de kayıtlar doğru tarih/saatle tutulur |
-| **Bulut kaydı** | Firebase Realtime Database: anlık durum, günlük özetler, tüm oturumlar |
-| **Android uygulaması** | Canlı zamanlayıcı, uzaktan kontrol, haftalık grafik, oturum geçmişi, ayarlar; telefonun diline göre Türkçe ya da İngilizce (uygulamadan değiştirilebilir) |
-| **İnternetsiz çalışma** | Wi-Fi yoksa masa tek başına tüm özellikleriyle çalışmaya devam eder |
+| **At the desk?** | An HC-SR04 ultrasonic sensor measures the distance to the student, backed up by a PIR motion sensor |
+| **Automatic timer** | The study timer starts by itself 5 s after the student sits down and pauses 20 s after they leave |
+| **Breaks** | When time is up the buzzer sounds and the break timer starts; if the student returns during the break, it reminds them once a minute |
+| **Environment** | Light sensor, DHT22 (temperature/humidity), KY-038 (noise) |
+| **Display** | Remaining time, daily total and environment warnings on a 16x2 LCD |
+| **Touch control** | TTP223B: short touch to start/pause, hold 3 s and release to reset, hold 7 s to turn off, hold 2 s while off to turn on |
+| **Remote on/off** | A red power button at the top of every tab in the app (asks for confirmation) and "Turn on the desk" on the Home tab |
+| **Environment log** | One measurement per minute to the SD card as CSV (opens in Excel) and to Firebase; charts are in the app under History. If the internet drops, the records on the SD card are uploaded later |
+| **Analysis** | Weekly comparison, noise and focus, and the most productive light and temperature range, in the app |
+| **Power-cut recovery** | If the power goes out, the unfinished session stays on the SD card (or in the board's own memory if there is no card); the desk offers to continue at start-up |
+| **Clock module** | DS1302 with battery: records keep the correct date and time without internet |
+| **Cloud** | Firebase Realtime Database: live status, daily summaries, all sessions |
+| **Android app** | Live timer, remote control, weekly chart, session history, settings; Turkish or English depending on the phone's language (can be changed in the app) |
+| **Works offline** | Without Wi-Fi the desk keeps working on its own with all its features |
 
-## Uygulamadan görüntüler
+The desk's own LCD shows Turkish by default. For English, set `#define LCD_ENGLISH 1` on the first lines of `SmartDesk/SmartDesk.ino` before uploading.
 
-| Panel | Geçmiş | Ayarlar |
+## Screenshots
+
+| Home | History | Settings |
 |---|---|---|
-| ![Panel](docs/ekran_goruntuleri/1_panel.png) | ![Geçmiş](docs/ekran_goruntuleri/2_gecmis.png) | ![Ayarlar](docs/ekran_goruntuleri/3_ayarlar.png) |
+| ![Home](docs/screenshots/en/1_home.png) | ![History](docs/screenshots/en/2_history.png) | ![Settings](docs/screenshots/en/3_settings.png) |
 
-## Kutu (3D baskı)
+## The box (3D printed)
 
-| Montaj | Kapak |
+| Assembly | Lid |
 |---|---|
-| ![Kutunun montaj görünümü](Kutu/tasarim/gorseller/montaj_on.png) | ![Kapağın üstten görünümü](Kutu/tasarim/gorseller/kapak_ust.png) |
+| ![Assembly view of the box](Enclosure/design/images/montaj_on.png) | ![Top view of the lid](Enclosure/design/images/kapak_ust.png) |
 
-Kutu OpenSCAD ile tasarlandı. STL dosyaları, baskı ayarları ve montaj adımları: [Kutu/tasarim/README.md](Kutu/tasarim/README.md)
+The box was designed in OpenSCAD. STL files, print settings and assembly steps: [Enclosure/design/README.md](Enclosure/design/README.md) (in Turkish)
 
-## Sistem mimarisi
+## Architecture
 
 ```
- ┌───────────────── SmartDesk Masası ─────────────────┐
- │  HC-SR04  PIR  Işık  DHT22  KY-038  TTP223B         │
- │       \    |    |     |      |      /               │
- │        ┌──────────────────────────┐   ┌──────────┐  │
- │        │   Deneyap Kart v2        │──►│ 16x2 LCD │  │
- │        │   (ESP32-S3)             │   └──────────┘  │
- │        │   Çekirdek 1: sensörler, │   ┌──────────┐  │
- │        │   sayaç, ekran, buzzer   │──►│  Buzzer  │  │
- │        │   Çekirdek 0: Wi-Fi/bulut│   └──────────┘  │
- │        └────────────┬─────────────┘                 │
- └─────────────────────┼───────────────────────────────┘
+ Sensors (HC-SR04, PIR, light, DHT22, KY-038, TTP223B)
+                       │
+                       ▼
+        Deneyap Kart v2 (ESP32-S3) ──► 16x2 LCD, buzzer
+        Core 1: sensors, timer, display
+        Core 0: Wi-Fi / cloud
                        │ HTTPS (REST)
                        ▼
-          ┌──────────────────────────────┐
-          │ Firebase Realtime Database   │
-          │ (Belçika, europe-west1)      │
-          └──────────────┬───────────────┘
-                         │ HTTPS + canlı akış (SSE)
-                         ▼
-               ┌───────────────────┐
-               │ SmartDesk Android │
-               │    uygulaması     │
-               └───────────────────┘
+        Firebase Realtime Database (europe-west1)
+                       │ HTTPS + live stream (SSE)
+                       ▼
+        SmartDesk Android app
 ```
 
-## Klasör yapısı
+## Folders
 
-| Yol | İçerik |
+| Path | Contents |
 |---|---|
-| [`SmartDesk/`](SmartDesk/) | Asıl kart yazılımı (`SmartDesk.ino`); gizli bilgiler `gizli.h`'de (depoda yok, örnek: `gizli.h.ornek`) |
-| `SaatTest/`, `SaatAyarla/`, `SDKartTest/` | DS1302 saat modülü ve SD kart test kodları |
-| [`DeneyapProje/`](DeneyapProje/) | Sensör test sketch'i: tüm sensörleri tek tek denemek için |
-| [`firebase/`](firebase/) | Veritabanı güvenlik kuralları ve testleri |
-| [`SmartDeskApp/`](SmartDeskApp/) | Android uygulamasının kaynak kodu (Kotlin + Jetpack Compose) |
-| [`Kutu/`](Kutu/) | 3D baskı kutusu: OpenSCAD tasarımı, STL dosyaları, parça ölçüleri, montaj kılavuzu |
-| `SmartDesk-genel.apk` | Herkesin kurabileceği uygulama ([indir](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)) |
-| [`.github/workflows/derle.yml`](.github/workflows/derle.yml) | Otomatik derleme: her gönderimde kart kodları ve APK |
-| [`SECURITY.md`](SECURITY.md) | Gizli bilgilerin nerede durduğu, güvenlik kuralları |
-| [`docs/KURULUM.md`](docs/KURULUM.md) | **Sıfırdan kurulum rehberi** |
-| [`docs/DONANIM.md`](docs/DONANIM.md) | Malzeme listesi ve yaklaşık maliyet, bağlantı şeması, montaj notları |
-| [`docs/KART_YAZILIMI.md`](docs/KART_YAZILIMI.md) | Kart yazılımının çalışma mantığı ve yükleme adımları |
-| [`docs/FIREBASE.md`](docs/FIREBASE.md) | Veritabanı yapısı ve güvenlik kuralları |
-| [`docs/ANDROID.md`](docs/ANDROID.md) | Uygulamanın ekranları, derleme ve kurulum |
-| [`KAYIT_GUNLUGU.md`](KAYIT_GUNLUGU.md) | Projenin geliştirme günlüğü |
+| [`SmartDesk/`](SmartDesk/) | Main board firmware (`SmartDesk.ino`); secrets live in `gizli.h`, which is not in the repository (example: `gizli.h.ornek`) |
+| [`RTCTest/`](RTCTest/), [`RTCSetup/`](RTCSetup/), [`SDCardTest/`](SDCardTest/) | Test code for the DS1302 clock module and the SD card |
+| [`SensorTest/`](SensorTest/) | Sketch for testing every sensor one by one |
+| [`firebase/`](firebase/) | Database security rules and their tests |
+| [`SmartDeskApp/`](SmartDeskApp/) | Android app source code (Kotlin + Jetpack Compose) |
+| [`Enclosure/`](Enclosure/) | 3D printed box: OpenSCAD design, STL files, part dimensions, assembly guide |
+| [`SDCardContents/`](SDCardContents/) | Sample Wi-Fi configuration for the microSD card |
+| [`tests/`](tests/) | SD card synchronization tests |
+| [`docs/SETUP.md`](docs/SETUP.md) | **Setup guide from scratch** |
+| [`docs/`](docs/) | Hardware, firmware, Firebase and Android documents (in Turkish) |
+| [`SECURITY.md`](SECURITY.md) | Where secrets are kept and the security rules (in Turkish) |
 
-## Kurulum
+## Setup
 
-Bütün adımlar **[kurulum rehberinde](docs/KURULUM.md)**: devre, kendi ücretsiz Firebase projen, kartın ayarı, uygulama ve sık karşılaşılan sorunlar.
+All steps are in the **[setup guide](docs/SETUP.md)**: circuit, your own free Firebase project, board settings, the app and troubleshooting.
 
-## Kullanılan teknolojiler
+## Technologies
 
-- **Donanım:** Deneyap Kart v2 (ESP32-S3), HC-SR04, HC-SR501 tipi PIR, LDR ışık modülü, DHT22 (AM2302), KY-038, TTP223B, aktif buzzer, 16x2 I2C LCD, DS1302
-- **Maliyet:** tam set (3D baskı kutu ve microSD dahil) yaklaşık **45 – 80 $**; parça parça fiyatlar [malzeme listesinde](docs/DONANIM.md#malzeme-listesi)
-- **Kart yazılımı:** Arduino (C++), FreeRTOS görevleri, HTTPS REST istemcisi, NTP saat eşitleme
-- **Bulut:** Google Firebase Realtime Database (ücretsiz Spark planı)
-- **Mobil:** Kotlin, Jetpack Compose, Material 3, Server-Sent Events ile canlı veri
+- **Hardware:** Deneyap Kart v2 (ESP32-S3), HC-SR04, HC-SR501 type PIR, LDR light module, DHT22 (AM2302), KY-038, TTP223B, active buzzer, 16x2 I2C LCD, DS1302
+- **Cost:** about **$45 – 80** for a full set (3D printed box and microSD included); itemised prices in the [parts list](docs/DONANIM.md#malzeme-listesi) (in Turkish)
+- **Firmware:** Arduino (C++), FreeRTOS tasks, HTTPS REST client, NTP time sync
+- **Cloud:** Google Firebase Realtime Database (free Spark plan)
+- **Mobile:** Kotlin, Jetpack Compose, Material 3, live data over Server-Sent Events
 
-## Geliştirme fikirleri
+## License
 
-- Yapay zekâ ile kişisel çalışma önerileri (hangi saatlerde daha verimli çalışıyor?)
-- Hedef ve rozet sistemi (ör. "7 gün üst üste 2 saat")
-- Birden çok masa / sınıf için öğretmen paneli
-- Masa lambasını ışık seviyesine göre otomatik açan röle
-
-## Lisans
-
-Telif hakkı © 2026 [omerfatihozdemir3866-cyber](https://github.com/omerfatihozdemir3866-cyber). **Tüm hakları saklıdır.** Ayrıntılar için [LICENSE](LICENSE).
+Copyright © 2026 [omerfatihozdemir3866-cyber](https://github.com/omerfatihozdemir3866-cyber). **All rights reserved.** See [LICENSE](LICENSE).

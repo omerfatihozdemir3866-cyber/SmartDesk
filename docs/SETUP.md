@@ -8,7 +8,7 @@ There is no shared server. Your data stays in **your own** Firebase project, and
 
 ## 1. Preparation
 
-1. Collect the parts listed under *Malzeme listesi* in [DONANIM.md](DONANIM.md#malzeme-listesi) (Turkish; part names are the same, prices are in USD; a full set costs about $45 – 80). There is also an optional [3D printed box](../Kutu/README.md).
+1. Collect the parts listed under *Malzeme listesi* in [DONANIM.md](DONANIM.md#malzeme-listesi) (Turkish; part names are the same, prices are in USD; a full set costs about $45 – 80). There is also an optional [3D printed box](../Enclosure/README.md).
 2. Download the project with **Code → Download ZIP** and extract it.
 3. Install the Arduino IDE. In the **Boards Manager** install `esp32` by Espressif; the project is built with version 3.3.6.
 4. In the **Library Manager** install `LiquidCrystal I2C` (Frank de Brabander), `DHT sensor library` (Adafruit) and `Adafruit Unified Sensor`.
@@ -18,7 +18,7 @@ There is no shared server. Your data stays in **your own** Firebase project, and
 1. With the board unpowered, wire everything according to the [pin table](DONANIM.md#bağlantı-tablosu).
 2. The **Echo** pin of the HC-SR04 outputs 5 V and must **not** go straight to the board. Use a divider: Echo → 1 kΩ → D7, and D7 → 2 kΩ → GND.
 3. Power the DHT22, TTP223B and DS1302 from 3.3 V, not 5 V.
-4. Upload `DeneyapProje/DeneyapProje.ino` and test the sensors one by one. The Serial Monitor speed is **115200**.
+4. Upload `SensorTest/SensorTest.ino` and test the sensors one by one. The Serial Monitor speed is **115200**.
 
 ✅ Sensor values appear in the Serial Monitor.
 
@@ -55,7 +55,7 @@ The free Spark plan is enough; no credit card is needed. Menu names may change o
    | `MASA_EPOSTA`, `MASA_SIFRE` | Email and password of the **desk** account |
 
    Never share `gizli.h`. Git does not upload it.
-2. Optional, for several Wi-Fi networks: fill in `SD_Kart_Icerigi/wifi.txt.ornek` and put it in the root of the SD card as `wifi.txt`.
+2. Optional, for several Wi-Fi networks: fill in `SDCardContents/wifi.txt.ornek` and put it in the root of the SD card as `wifi.txt`.
 3. Open `SmartDesk/SmartDesk.ino`. In the **Tools** menu choose the **Deneyap Kart v2** board and the **Minimal SPIFFS** partition scheme, pick the port and upload.
 
    **Other ESP32-S3 boards (e.g. ESP32-S3-DevKitC-1):** choose **ESP32S3 Dev Module**. `SmartDesk/KartPinleri.h` detects the board and maps the code's D-names to the same GPIOs as the Deneyap Kart v2 (see the GPIO column in [DONANIM.md](DONANIM.md#bağlantı-tablosu)); the LCD is started on GPIO47 / GPIO21. With **USB CDC On Boot** disabled (the default) the Serial Monitor works on the **UART** port; enabled, on the **USB** port. An optional microSD module goes on GPIO13 (CLK), GPIO12 (CMD) and GPIO14 (DATA0). Boards that are not ESP32-S3 stop with a clear compile error.

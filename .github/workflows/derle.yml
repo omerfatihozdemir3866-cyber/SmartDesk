@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kod: [SmartDesk, SaatTest, SaatAyarla, SDKartTest, DeneyapProje]
+        kod: [SmartDesk, RTCTest, RTCSetup, SDCardTest, SensorTest]
     steps:
       - uses: actions/checkout@v7
 
@@ -71,7 +71,7 @@ jobs:
       - name: Senk testleri (bilgisayarda)
         if: matrix.kod == 'SmartDesk'
         run: |
-          g++ -std=c++17 -Wall -Werror -I SmartDesk testler/senk_test.cpp -o senk_test
+          g++ -std=c++17 -Wall -Werror -I SmartDesk tests/senk_test.cpp -o senk_test
           ./senk_test
 
       - name: Derle

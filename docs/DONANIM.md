@@ -39,7 +39,7 @@ kargoya göre değişir; kargo dahil değildir.
 
 | # | Parça | Adet | Görevi | Yaklaşık fiyat (USD) |
 |---|---|---|---|---|
-| 16 | PETG ya da PLA filament | ~180 g | Gövde + kapak ([baskı ayrıntıları](../Kutu/tasarim/README.md)) | 3 – 5 |
+| 16 | PETG ya da PLA filament | ~180 g | Gövde + kapak ([baskı ayrıntıları](../Enclosure/design/README.md)) | 3 – 5 |
 | 17 | Vida (M3×10, M2.5×6, M2×5), köpük bant, kauçuk ayak | takım | Montaj | 1 – 3 |
 | | **Ara toplam** | | | **≈ 4 – 8** |
 

@@ -26,5 +26,5 @@ desktop.ini
 .DS_Store
 
 # ---- Kutu: baskalarinin 3D modelleri ve cizimleri (lisanslari depoda paylasmaya izin vermeyebilir) ----
-Kutu/parcalar/*/model/
-Kutu/parcalar/*/cizim/
+Enclosure/parcalar/*/model/
+Enclosure/parcalar/*/cizim/

@@ -50,7 +50,7 @@
 
    Gerekli kutuphaneler: LiquidCrystal I2C, DHT sensor library (Adafruit)
    Wi-Fi bilgileri: SD kartin kokundeki wifi.txt (oncelik sirasina gore birden
-   fazla ag), yoksa gizli.h. Ornek dosya: SD_Kart_Icerigi/wifi.txt
+   fazla ag), yoksa gizli.h. Ornek dosya: SDCardContents/wifi.txt.ornek
   ===================================================================
 
    Dosyalar (her biri bir oncekini kullanir):

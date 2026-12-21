@@ -10,7 +10,7 @@
 
 | Panel | Geçmiş | Ayarlar |
 |---|---|---|
-| ![Panel](ekran_goruntuleri/1_panel.png) | ![Geçmiş](ekran_goruntuleri/2_gecmis.png) | ![Ayarlar](ekran_goruntuleri/3_ayarlar.png) |
+| ![Panel](screenshots/1_panel.png) | ![Geçmiş](screenshots/2_gecmis.png) | ![Ayarlar](screenshots/3_ayarlar.png) |
 
 *Ekran görüntüleri 20 Aralık 2026'da emülatörde, gerçek masa bağlıyken alınmıştır.*
 
