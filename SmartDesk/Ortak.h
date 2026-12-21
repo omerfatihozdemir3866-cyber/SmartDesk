@@ -14,6 +14,7 @@
 #include <SD_MMC.h>
 #include <Preferences.h>
 #include "gizli.h"
+#include "SenkYardimci.h"
 
 // LCD dili SmartDesk.ino'nun en ustunde secilir (LCD_ENGLISH).
 #ifndef LCD_ENGLISH
@@ -100,14 +101,7 @@ struct Durum {
   bool     gunYuklendi = false;
 };
 
-struct OturumKaydi {
-  uint32_t sureSn;
-  bool     tamamlandi;
-  int      ortIsik;
-  float    ortSicaklik;
-  int      gurultuOlay;
-  time_t   baslangic;   // 0 = bilinmiyor
-};
+// OturumKaydi: SenkYardimci.h (bilgisayarda da test edilir)
 
 // ------------------------------------------------------------------
 //  Nesneler ve paylasilan veriler

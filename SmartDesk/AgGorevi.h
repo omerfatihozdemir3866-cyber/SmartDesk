@@ -13,7 +13,23 @@ void kapaliAgDongusu() {
     return;
   }
   wifiBagli = true;
-  if (!agKapandi) { kapanisiGonder(); sonNabiz = millis(); return; }
+  if (!agKapandi) {
+    // Once bekleyen oturumlar, sonra KAPALI durumu. Basarisizsa 3 sn'de bir yeniden dene;
+    // 15 sn'de olmazsa vazgec (asagidaki 20 sn'lik "KAPALI" nabzi yine de gonderilir).
+    static unsigned long hangiKapanis = 0, sonDeneme = 0;
+    if (hangiKapanis != kapanmaZamani) { hangiKapanis = kapanmaZamani; sonDeneme = 0; }
+    if (sonDeneme == 0 || millis() - sonDeneme >= 3000) {
+      sonDeneme = millis();
+      oturumlariGonder(10, true);
+      if (kapanisiGonder()) agKapandi = true;
+      else if (millis() - kapanmaZamani > 15000) {
+        agKapandi = true;
+        Serial.println("[Sistem] Son durum gonderilemedi, yine de kapaniliyor");
+      }
+    }
+    sonNabiz = millis();
+    return;
+  }
 
   unsigned long simdi = millis();
   if (simdi - sonBakis >= 3000) {
@@ -175,9 +191,8 @@ void agGorevi(void *) {
     }
 
     // ---- 3) Bitmis oturumlari gonder ----
-    OturumKaydi k;
-    if (xQueuePeek(oturumKuyrugu, &k, 0) == pdTRUE && oturumGonder(k))
-      xQueueReceive(oturumKuyrugu, &k, 0);   // basariliysa kuyruktan cikar
+    //  Once RAM kuyrugu (SD yokken), sonra SD'deki kuyruk dosyasi; her turda bir oturum.
+    oturumlariGonder(1);
 
     // ---- 4) Dakikalik olcumleri gonder (uygulamadaki grafikler) ----
     //  /smartdesk/olcumler/YYYY-MM-DD/HH:MM

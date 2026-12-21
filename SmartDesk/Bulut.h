@@ -63,7 +63,7 @@ String sayiVeyaNull(float f, int ondalik = 1) {
   return isnan(f) ? String("null") : String(f, ondalik);
 }
 
-bool oturumGonder(const OturumKaydi &k) {
+int oturumGonderKod(const OturumKaydi &k) {
   String g = "{";
   g += "\"sureSn\":" + String(k.sureSn) + ",";
   g += "\"tamamlandi\":" + String(k.tamamlandi ? "true" : "false") + ",";
@@ -71,19 +71,20 @@ bool oturumGonder(const OturumKaydi &k) {
   g += "\"ortSicaklik\":" + sayiVeyaNull(k.ortSicaklik) + ",";
   g += "\"gurultu\":" + String(k.gurultuOlay) + ",";
   if (k.baslangic) g += "\"baslangic\":" + String((uint64_t)k.baslangic * 1000ULL) + ",";
-  g += "\"bitis\":{\".sv\":\"timestamp\"}}";
-  return fbIstek("POST", "/smartdesk/oturumlar", g, nullptr) == 200;
+  // Bitis: oturumun gercekten bittigi an. Internet saatler sonra gelse de gecmis dogru siralanir.
+  // Yalniz o an saat hic bilinmiyorsa ve kart o arada yeniden basladiysa sunucu saati kullanilir.
+  time_t bitis = bitisZamani(k, time(nullptr), millis());
+  if (bitis) g += "\"bitis\":" + String((uint64_t)bitis * 1000ULL) + "}";
+  else       g += "\"bitis\":{\".sv\":\"timestamp\"}}";
+  int kod = fbIstek("POST", "/smartdesk/oturumlar", g, nullptr);
+  if (kod != 200) Serial.printf("[Firebase] oturum gonderilemedi: %d\n", kod);
+  return kod;
 }
 
-// Sistem kapatilirken: bekleyen oturumlari ve "KAPALI" durumunu gonder.
-// Wi-Fi acik kalir ki uygulamadan "ac" komutu gelebilsin.
-void kapanisiGonder() {
+// Sistem kapatilirken "KAPALI" durumunu gonder (bekleyen oturumlari ag gorevi once gonderir).
+// Wi-Fi acik kalir ki uygulamadan "ac" komutu gelebilsin. Doner: Firebase kabul etti mi.
+bool kapanisiGonder() {
   {
-    OturumKaydi k;
-    for (int i = 0; i < 10 && xQueuePeek(oturumKuyrugu, &k, 0) == pdTRUE; i++) {
-      if (!oturumGonder(k)) break;
-      xQueueReceive(oturumKuyrugu, &k, 0);
-    }
     // Son durum + gunun son toplami (coklu yol PATCH)
     Durum s;
     xSemaphoreTake(kilit, portMAX_DELAY);
@@ -98,8 +99,9 @@ void kapanisiGonder() {
       g += "\"oturumSayisi\":" + String(s.bugunOturum) + "}";
     }
     g += "}";
-    fbIstek("PATCH", "/smartdesk", g, nullptr);
+    int kod = fbIstek("PATCH", "/smartdesk", g, nullptr);
+    if (kod == 200) { Serial.println("[Sistem] Son durum buluta gonderildi"); return true; }
+    Serial.printf("[Sistem] Son durum gonderilemedi: %d\n", kod);
+    return false;
   }
-  agKapandi = true;
-  Serial.println("[Sistem] Son durum buluta gonderildi");
 }

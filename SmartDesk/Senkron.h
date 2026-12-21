@@ -91,6 +91,17 @@ bool sdSenkronAdim() {
   char yol[32];
   snprintf(yol, sizeof(yol), "/log/%s.csv", senkTarih);
   File f = SD_MMC.open(yol, FILE_READ);
+  if (!f) {
+    // Dosya gercekten yok mu (o gun olcum yok: sonraki gune gecilebilir), yoksa SD gecici
+    // olarak okunamadi mi? Ikincisinde o gun atlanmaz, sonra yeniden denenir.
+    // /log kartin acilisinda olusturulur; o da gorunmuyorsa okuma hatasi vardir.
+    bool gercektenYok = SD_MMC.exists("/log") && !SD_MMC.exists(yol);
+    if (!gercektenYok) {
+      xSemaphoreGive(sdKilit);
+      Serial.printf("[Senk] %s okunamadi, sonra tekrar denenecek\n", yol);
+      return false;
+    }
+  }
   if (f) {
     if (yeniKonum > f.size()) yeniKonum = baslangic = 0;   // dosya degismis
     f.seek(yeniKonum);
@@ -150,4 +161,96 @@ bool sdSenkronAdim() {
     xSemaphoreGive(sdKilit);
   }
   return gunGecti || !dosyaBitti;   // dosyada okunmamis satir kaldiysa hemen devam
+}
+
+// ------------------------------------------------------------------
+//  SD'deki oturum kuyrugu -> Firebase (her cagrida en fazla bir oturum)
+//  /log/oturum_senk.txt = kuyruk dosyasinda nereye kadar gonderildi (bayt).
+//  Hepsi gonderilince iki dosya da silinir.
+//  Doner: 1 = bir oturum islendi, 0 = bekleyen yok, -1 = hata (sonra yeniden denenir).
+// ------------------------------------------------------------------
+uint32_t oturumSenkKonum = 0;
+bool     oturumSenkYuklendi = false;
+
+int sdOturumAdim() {
+  if (!sdVar || !sdOturumBekliyor) return 0;
+  String satir;
+  uint32_t sonraki = 0;
+  bool bulundu = false;
+
+  xSemaphoreTake(sdKilit, portMAX_DELAY);
+  if (!sdVar) { xSemaphoreGive(sdKilit); return 0; }
+  if (!oturumSenkYuklendi) {
+    File m = SD_MMC.open(OTURUM_SENK_DOSYASI, FILE_READ);
+    if (m) { oturumSenkKonum = m.readStringUntil('\n').toInt(); m.close(); }
+    oturumSenkYuklendi = true;
+  }
+  File f = SD_MMC.open(OTURUM_KUYRUK_DOSYASI, FILE_READ);
+  if (!f) {
+    // Dosya yoksa gonderilecek oturum yok. Varsa ama acilamadiysa sonra yine bakilir.
+    bool yok = SD_MMC.exists("/log") && !SD_MMC.exists(OTURUM_KUYRUK_DOSYASI);
+    if (yok) { sdOturumBekliyor = false; oturumSenkKonum = 0; }
+    xSemaphoreGive(sdKilit);
+    return yok ? 0 : -1;
+  }
+  if (oturumSenkKonum > f.size()) oturumSenkKonum = 0;   // dosya degismis
+  f.seek(oturumSenkKonum);
+  while (f.available()) {
+    satir = f.readStringUntil('\n');
+    sonraki = f.position();
+    satir.trim();
+    if (satir.length()) { bulundu = true; break; }
+    oturumSenkKonum = sonraki;          // bos satir
+  }
+  bool hepsiBitti = !bulundu && !f.available();
+  f.close();
+  if (hepsiBitti) {
+    // Kilit hala bizde: ana dongu bu arada yeni oturum ekleyemez, silmek guvenli
+    SD_MMC.remove(OTURUM_KUYRUK_DOSYASI);
+    SD_MMC.remove(OTURUM_SENK_DOSYASI);
+    oturumSenkKonum = 0;
+    sdOturumBekliyor = false;
+  }
+  xSemaphoreGive(sdKilit);
+  if (!bulundu) return 0;
+
+  OturumKaydi k;
+  bool ilerle = true;
+  if (!oturumSatiriniCoz(satir.c_str(), k)) {
+    Serial.printf("[Senk] bozuk oturum satiri atlandi: %s\n", satir.c_str());
+  } else {
+    int kod = oturumGonderKod(k);
+    if (kod == 400) Serial.printf("[Senk] Firebase oturumu reddetti, atlandi: %s\n", satir.c_str());
+    else if (kod != 200) ilerle = false;
+    else Serial.println("[Senk] SD'deki bir oturum buluta yuklendi");
+  }
+  if (!ilerle) return -1;
+  oturumSenkKonum = sonraki;
+  xSemaphoreTake(sdKilit, portMAX_DELAY);
+  if (sdVar) {
+    File m = SD_MMC.open(OTURUM_SENK_DOSYASI, FILE_WRITE);
+    if (m) { m.printf("%lu\n", (unsigned long)oturumSenkKonum); m.close(); }
+  }
+  xSemaphoreGive(sdKilit);
+  return 1;
+}
+
+// Bekleyen oturumlari gonderir (once RAM, sonra SD). En fazla 'enFazla' oturum.
+// Bir hata olunca 10 sn beklenir ki her turda ag/SD'ye yuklenilmesin (kapanista bekleme yok).
+unsigned long oturumBeklemeBasi = 0;
+void oturumlariGonder(int enFazla, bool beklemeyi_atla = false) {
+  if (!beklemeyi_atla && oturumBeklemeBasi && millis() - oturumBeklemeBasi < 10000) return;
+  oturumBeklemeBasi = 0;
+  OturumKaydi k;
+  for (int i = 0; i < enFazla; i++) {
+    if (xQueuePeek(oturumKuyrugu, &k, 0) == pdTRUE) {
+      int kod = oturumGonderKod(k);
+      if (kod == 200 || kod == 400) xQueueReceive(oturumKuyrugu, &k, 0);   // 400: bozuk, tekrar denenmez
+      else { oturumBeklemeBasi = millis(); return; }
+    } else {
+      int r = sdOturumAdim();
+      if (r < 0) oturumBeklemeBasi = millis();
+      if (r <= 0) return;
+    }
+  }
 }

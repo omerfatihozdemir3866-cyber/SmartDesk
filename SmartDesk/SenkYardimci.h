@@ -1,7 +1,12 @@
 // SmartDesk - SD -> Firebase senkronunun Arduino'dan bagimsiz parcalari.
-// Arduino'ya bagli olmadigi icin bilgisayarda da test edilir: test/senk_test.cpp
+// Arduino'ya bagli olmadigi icin bilgisayarda da test edilir: testler/senk_test.cpp
 #pragma once
 #include <string.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <time.h>
 
 // Firebase'in kabul edecegi bir JSON sayisi mi? -?(0|[1-9][0-9]*)(\.[0-9]+)?
 // "26..3", "1.", ".5", "-", "05", "1-2" gibi metinler reddedilir.
@@ -50,4 +55,70 @@ int paketiYukle(int adet, Paket gonderPaket, Tek gonderTek, int &reddedilen) {
     else if (k != 200) return i;                 // ag koptu: buradan sonra tekrar dene
   }
   return adet;
+}
+
+// ------------------------------------------------------------------
+//  Biten calisma oturumu
+// ------------------------------------------------------------------
+struct OturumKaydi {
+  uint32_t sureSn;
+  bool     tamamlandi;
+  int      ortIsik;
+  float    ortSicaklik;   // NAN = olculemedi
+  int      gurultuOlay;
+  time_t   baslangic;     // 0 = bilinmiyor
+  time_t   bitis;         // oturumun gercekten bittigi an; 0 = o an saat bilinmiyordu
+  uint32_t bitisMillis;   // bitis anindaki millis(); ayni acilista saat sonradan gelirse bitis buradan bulunur
+};
+
+// Saat bilinmiyorken biten oturumun bitisini, saat sonradan gelince geriye dogru hesaplar.
+// (Yalniz ayni acilista: kart yeniden baslarsa millis() sifirlanir, o zaman 0 doner.)
+inline time_t bitisZamani(const OturumKaydi &k, time_t simdi, uint32_t simdiMillis) {
+  if (k.bitis) return k.bitis;
+  if (!k.bitisMillis || simdi < 1700000000 || simdiMillis < k.bitisMillis) return 0;
+  return simdi - (time_t)((simdiMillis - k.bitisMillis) / 1000);
+}
+
+// SD'deki bekleyen oturum satiri (/log/oturum_kuyruk.csv). Excel icin degil, kartin kendisi icin:
+//   O1;sureSn;tamamlandi(0/1);ortIsik;ortSicaklik|null;gurultu;baslangic;bitis
+inline int oturumSatiriYaz(char *hedef, size_t boy, const OturumKaydi &k) {
+  char sicak[16];
+  if (isnan(k.ortSicaklik)) strcpy(sicak, "null");
+  else snprintf(sicak, sizeof(sicak), "%.1f", k.ortSicaklik);
+  return snprintf(hedef, boy, "O1;%lu;%d;%d;%s;%d;%lld;%lld", (unsigned long)k.sureSn, k.tamamlandi ? 1 : 0,
+                  k.ortIsik, sicak, k.gurultuOlay, (long long)k.baslangic, (long long)k.bitis);
+}
+
+inline bool oturumSatiriniCoz(const char *satir, OturumKaydi &k) {
+  char tampon[128];
+  if (!satir || strlen(satir) >= sizeof(tampon)) return false;
+  strcpy(tampon, satir);
+  char *p[8];
+  int n = 0;
+  char *bas = tampon;
+  for (char *c = tampon;; c++) {
+    if (*c == ';' || *c == 0) {
+      bool son = (*c == 0);
+      *c = 0;
+      if (n == 8) return false;          // fazla alan
+      p[n++] = bas;
+      bas = c + 1;
+      if (son) break;
+    }
+  }
+  if (n != 8 || strcmp(p[0], "O1")) return false;
+  for (int i = 1; i < 8; i++) if (!sayiMetniUygun(p[i])) return false;
+  if (!strcmp(p[1], "null") || !strcmp(p[3], "null") || !strcmp(p[5], "null") ||
+      !strcmp(p[6], "null") || !strcmp(p[7], "null")) return false;
+  if (strcmp(p[2], "0") && strcmp(p[2], "1")) return false;
+  if (p[1][0] == '-' || p[6][0] == '-' || p[7][0] == '-') return false;
+  k.sureSn      = strtoul(p[1], nullptr, 10);
+  k.tamamlandi  = p[2][0] == '1';
+  k.ortIsik     = atoi(p[3]);
+  k.ortSicaklik = strcmp(p[4], "null") ? (float)atof(p[4]) : NAN;
+  k.gurultuOlay = atoi(p[5]);
+  k.baslangic   = (time_t)strtoll(p[6], nullptr, 10);
+  k.bitis       = (time_t)strtoll(p[7], nullptr, 10);
+  k.bitisMillis = 0;                     // SD'den okunan: baska bir acilistan olabilir
+  return true;
 }

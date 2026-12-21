@@ -4,6 +4,22 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 
 ---
 
+## 21 Aralık 2026 – Sürüm 1.4.2: veri kaybı ve imza düzeltmeleri
+
+- **SD okuma hatası:** bir günün dosyası açılamazsa o gün artık atlanmıyor. Dosya gerçekten yoksa
+  sonraki güne geçiliyor; okuma hatasıysa sonra yeniden deneniyor.
+- **SD yazma:** satırın tam yazıldığı (yazılan bayt ve dosya boyutu) kontrol ediliyor. Kart doluysa kayıt
+  yapılmış sayılmıyor; dakikalık ölçüm RAM kuyruğunda bekliyor.
+- **Oturum kuyruğu:** biten oturumlar SD'deki `/log/oturum_kuyruk.csv`'ye yazılıyor ve buradan buluta
+  gönderiliyor. Sınır yok, kart yeniden başlasa da kaybolmuyor. SD yoksa RAM kuyruğu (20) kullanılıyor;
+  dolarsa bu Seri Monitör'de yazıyor.
+- **Bitiş zamanı:** oturumun gerçek bitiş anı saklanıyor. İnternet saatler sonra gelse de geçmiş doğru sıralanıyor.
+- **Kapanış:** Firebase son durumu kabul etmezse "gönderildi" yazılmıyor; 3 sn'de bir, en fazla 15 sn yeniden deneniyor.
+- **APK imzası:** 1.4.0 ve 1.4.1 GitHub'da her derlemede farklı bir anahtarla imzalanmıştı. Gradle artık anahtar
+  dosyasını açıkça kullanıyor, GitHub Actions da parmak izini kontrol ediyor (`docs/ANDROID.md`).
+
+---
+
 ## 21 Aralık 2026 – Sürüm 1.4.1: düzeltmeler
 
 - **SD → bulut senkronu:** sayı denetimi sıkılaştırıldı (`26..3`, `1.`, `05` gibi değerler artık geçersiz).

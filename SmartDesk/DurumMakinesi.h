@@ -172,8 +172,11 @@ void oturumKaydet(bool tamamlandi) {
   k.ortSicaklik = sicakSayac ? sicakToplam / sicakSayac : NAN;
   k.gurultuOlay = oturumGurultu;
   k.baslangic = oturumBaslangic;
-  xQueueSend(oturumKuyrugu, &k, 0);
-  oturumuSdyeYaz(k.sureSn, k.tamamlandi, k.ortIsik, k.ortSicaklik, k.gurultuOlay, k.baslangic);
+  time_t simdi = time(nullptr);
+  k.bitis = simdi > 1700000000 ? simdi : 0;   // gercek bitis ani (gonderim ani degil)
+  k.bitisMillis = millis();
+  oturumuSdyeYaz(k);
+  oturumuBulutKuyruguna(k);
   d.bugunOturum++;
 }
 

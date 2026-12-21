@@ -1,6 +1,6 @@
 # SmartDesk Android uygulaması
 
-- **Paket adı:** `com.smartdesk.app` · **Sürüm:** 1.4.1
+- **Paket adı:** `com.smartdesk.app` · **Sürüm:** 1.4.2
 - **En düşük Android:** 8.0 (API 26) · **Hedef:** Android 14 (API 34)
 - **Teknoloji:** Kotlin, Jetpack Compose, Material 3, koyu tema
 - **Kurulum dosyası:** **[SmartDesk-genel.apk'yı indir](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)** ([ayrıntı](#apk))
@@ -94,6 +94,23 @@ cd SmartDeskApp
 Çıktı: `SmartDeskApp/app/build/outputs/apk/release/app-release.apk`.
 Release sürümü küçültülmüş (R8) ve debug anahtarıyla imzalıdır; telefona doğrudan kurulabilir.
 Play Store'a yüklemek gerekirse ayrı bir imza anahtarı oluşturulmalıdır.
+
+### İmza
+
+Yeni bir sürüm telefondaki eskisinin üstüne ancak **aynı anahtarla** imzalıysa kurulur. Bu yüzden
+bilgisayarda ve GitHub'da derlenen bütün APK'lar aynı anahtarı kullanır. Sertifikanın SHA-256 parmak izi:
+
+```
+6965be740c1d386410f82e3f7eb5fb5000e212c36dcd789ab189133d55aa4f8e
+```
+
+- Gradle anahtarı sırasıyla `IMZA_DOSYASI` ortam değişkeninden, `local.properties`'teki `imza.dosyasi`'ndan
+  ya da `~/.android/debug.keystore`'dan alır.
+- GitHub Actions anahtarı `DEBUG_KEYSTORE_B64` gizli anahtarından açar. APK bu parmak iziyle imzalı
+  değilse derleme hata verir ve APK yayımlanmaz.
+- Kontrol etmek için: `apksigner verify --print-certs SmartDesk-genel.apk`
+- 1.4.0 ve 1.4.1 sürümleri yanlışlıkla farklı anahtarlarla imzalandı. Bunlardan birini kurduysan 1.4.2'yi
+  kurmadan önce uygulamayı sil (ayarlar bir kez yeniden girilir). 1.3.0 ve öncesinden doğrudan güncellenir.
 
 Android Studio ile açmak için `SmartDeskApp` klasörünü açmak yeterlidir.
 

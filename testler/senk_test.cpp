@@ -79,7 +79,48 @@ static void paketTestleri() {
   }
 }
 
+static void oturumTestleri() {
+  OturumKaydi k = {1500, true, 63, 24.5f, 7, 1766300000, 1766301800, 123456};
+  char satir[128];
+  oturumSatiriYaz(satir, sizeof(satir), k);
+  BEKLE(!strcmp(satir, "O1;1500;1;63;24.5;7;1766300000;1766301800"));
+  OturumKaydi c = {};
+  BEKLE(oturumSatiriniCoz(satir, c));
+  BEKLE(c.sureSn == 1500 && c.tamamlandi && c.ortIsik == 63 && fabsf(c.ortSicaklik - 24.5f) < 0.01f);
+  BEKLE(c.gurultuOlay == 7 && c.baslangic == 1766300000 && c.bitis == 1766301800 && c.bitisMillis == 0);
+
+  // Sicaklik olculemediyse null, saat bilinmiyorsa 0
+  OturumKaydi n = {600, false, 0, NAN, 0, 0, 0, 0};
+  oturumSatiriYaz(satir, sizeof(satir), n);
+  BEKLE(!strcmp(satir, "O1;600;0;0;null;0;0;0"));
+  BEKLE(oturumSatiriniCoz(satir, c) && isnan(c.ortSicaklik) && !c.tamamlandi && c.bitis == 0);
+
+  // Bozuk satirlar (yarim yazilmis, eksik/fazla alan, yanlis bicim) reddedilir
+  for (const char *b : {"", "O1;1500;1;63;24.5;7;1766300000", "O1;1500;1;63;24.5;7;1766300000;1766301800;9",
+                        "O2;1500;1;63;24.5;7;1766300000;1766301800", "O1;15..0;1;63;24.5;7;0;0",
+                        "O1;1500;2;63;24.5;7;0;0", "O1;-5;1;63;24.5;7;0;0", "O1;1500;1;63;24.5;7;0;-1",
+                        "O1;null;1;63;24.5;7;0;0", "tarih;baslangic", "O1;1500;1;63;24.5;7;0;0;"})
+    BEKLE(!oturumSatiriniCoz(b, c));
+}
+
+static void bitisTestleri() {
+  // Raporlanan durum: 14:00'te biten oturum, internet 18:00'de gelince 14:00 olarak gitmeli
+  const time_t saat14 = 1766314800;            // herhangi bir an
+  OturumKaydi k = {1500, true, 50, NAN, 0, saat14 - 1500, saat14, 1000};
+  BEKLE(bitisZamani(k, saat14 + 4 * 3600, 1000 + 4 * 3600 * 1000u) == saat14);
+  // Bitis aninda saat bilinmiyordu; saat sonradan geldi (ayni acilis): millis farkindan hesaplanir
+  OturumKaydi s = {1500, true, 50, NAN, 0, 0, 0, 5000};
+  BEKLE(bitisZamani(s, saat14 + 4 * 3600, 5000 + 4 * 3600 * 1000u) == saat14);
+  // Saat hala bilinmiyor ya da kart yeniden basladi (millis geride / SD'den okundu): bilinmez
+  BEKLE(bitisZamani(s, 1000, 9000) == 0);
+  BEKLE(bitisZamani(s, saat14, 100) == 0);
+  s.bitisMillis = 0;
+  BEKLE(bitisZamani(s, saat14, 9000) == 0);
+}
+
 int main() {
+  oturumTestleri();
+  bitisTestleri();
   sayiTestleri();
   desenTestleri();
   paketTestleri();

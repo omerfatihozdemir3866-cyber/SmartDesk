@@ -6,25 +6,41 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val yerel = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
 android {
     namespace = "com.smartdesk.app"
     compileSdk = 34
+
+    // Bütün APK'lar (bilgisayarda ve GitHub'da derlenen) AYNI anahtarla imzalanmalı; yoksa yeni sürüm
+    // telefondaki eskisinin üstüne kurulamaz. Anahtar: IMZA_DOSYASI ortam değişkeni (GitHub Actions),
+    // yoksa local.properties'teki imza.dosyasi, yoksa ~/.android/debug.keystore.
+    // Beklenen sertifika parmak izi: docs/ANDROID.md ("İmza").
+    signingConfigs {
+        create("ortak") {
+            val yol = System.getenv("IMZA_DOSYASI") ?: yerel.getProperty("imza.dosyasi")
+                ?: (System.getProperty("user.home") + "/.android/debug.keystore")
+            storeFile = file(yol)
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
 
     defaultConfig {
         applicationId = "com.smartdesk.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 6
-        versionName = "1.4.1"
+        versionCode = 7
+        versionName = "1.4.2"
 
         // Firebase adresi depoya konmaz: önce FIREBASE_URL ortam değişkeni (GitHub Actions),
         // yoksa local.properties'teki firebase.url okunur. "-Pgenel" ile ikisi de yok sayılır:
         // uygulama ilk açılışta adresi sorar, böylece aynı APK'yı herkes kendi projesiyle kullanır.
         val genel = project.hasProperty("genel")
-        val yerel = Properties().apply {
-            val f = rootProject.file("local.properties")
-            if (f.exists()) f.inputStream().use { load(it) }
-        }
         val firebaseUrl = if (genel) "" else System.getenv("FIREBASE_URL") ?: yerel.getProperty("firebase.url") ?: ""
         if (firebaseUrl.isBlank()) logger.lifecycle("Genel APK: Firebase adresi ilk açılışta sorulacak")
         buildConfigField("String", "FIREBASE_URL", "\"$firebaseUrl\"")
@@ -40,7 +56,7 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Yarışma/test dağıtımı için debug anahtarıyla imzalanır (Play Store için ayrı anahtar gerekir)
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("ortak")
         }
     }
 

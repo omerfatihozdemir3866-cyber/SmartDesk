@@ -45,13 +45,24 @@ void ondalikYaz(char *hedef, size_t boy, float f, int ondalik) {
 bool sdSatirEkle(const char *yol, const char *baslik, const char *satir) {
   if (!sdVar) return false;
   xSemaphoreTake(sdKilit, portMAX_DELAY);
-  bool yeni = !SD_MMC.exists(yol);
+  bool yeni = baslik && baslik[0] && !SD_MMC.exists(yol);
   File f = SD_MMC.open(yol, FILE_APPEND);
   bool ok = (bool)f;
   if (ok) {
-    if (yeni) f.println(baslik);
-    f.println(satir);
+    // Yazilan bayt ve dosyanin gercekten buyudugu kontrol edilir: kart doluysa
+    // println() hata vermeden az yazabilir, kayit yapilmis gibi gorunmesin.
+    size_t once = f.size();
+    size_t beklenen = strlen(satir) + 2 + (yeni ? strlen(baslik) + 2 : 0);
+    size_t yazilan = 0;
+    if (yeni) yazilan += f.println(baslik);
+    yazilan += f.println(satir);
+    f.flush();
+    bool tamam = (yazilan == beklenen) && (f.size() == once + beklenen);
     f.close();
+    if (!tamam) {
+      Serial.printf("[SD] %s: satir tam yazilamadi (kart dolu olabilir)\n", yol);
+      ok = false;
+    }
   } else {
     Serial.printf("[SD] %s yazilamadi (kart cikarilmis olabilir)\n", yol);
     sdVar = false;
@@ -124,25 +135,40 @@ bool sdOlcumYaz(const OlcumKaydi &k, bool saatVar) {
   return true;
 }
 
-// Biten her oturum (Firebase'e gitmese bile SD'de kalir)
-void oturumuSdyeYaz(uint32_t sureSn, bool tamamlandi, int ortIsik, float ortSicaklik,
-                    int gurultu, time_t baslangic) {
+// Biten her oturum, Excel icin (Firebase'e gitmese bile SD'de kalir)
+void oturumuSdyeYaz(const OturumKaydi &k) {
   if (!sdVar) return;
   char tarih[11] = "-", bas[6] = "", bit[6] = "";
-  time_t simdi; time(&simdi);
-  if (simdi > 1700000000) {
+  if (k.bitis) {
     struct tm t;
-    localtime_r(&simdi, &t);
+    localtime_r(&k.bitis, &t);
     strftime(tarih, sizeof(tarih), "%Y-%m-%d", &t);
     strftime(bit, sizeof(bit), "%H:%M", &t);
-    if (baslangic) { localtime_r(&baslangic, &t); strftime(bas, sizeof(bas), "%H:%M", &t); }
+    if (k.baslangic) { localtime_r(&k.baslangic, &t); strftime(bas, sizeof(bas), "%H:%M", &t); }
   }
   char sure[10], sicak[8];
-  ondalikYaz(sure, sizeof(sure), sureSn / 60.0f, 1);
-  ondalikYaz(sicak, sizeof(sicak), ortSicaklik, 1);
+  ondalikYaz(sure, sizeof(sure), k.sureSn / 60.0f, 1);
+  ondalikYaz(sicak, sizeof(sicak), k.ortSicaklik, 1);
   char satir[96];
   snprintf(satir, sizeof(satir), "%s;%s;%s;%s;%s;%d;%s;%d",
-           tarih, bas, bit, sure, tamamlandi ? "evet" : "hayir", ortIsik, sicak, gurultu);
+           tarih, bas, bit, sure, k.tamamlandi ? "evet" : "hayir", k.ortIsik, sicak, k.gurultuOlay);
   if (sdSatirEkle("/oturumlar.csv", OTURUM_BASLIK, satir))
     Serial.printf("[SD] /oturumlar.csv <- %s\n", satir);
+}
+
+// Buluta gidecek oturumlar: once SD'deki kuyruk dosyasi (kart yeniden baslasa da kaybolmaz,
+// sinir yok), SD yoksa ya da yazilamazsa RAM kuyrugu. Ag gorevi ikisini de bosaltir.
+#define OTURUM_KUYRUK_DOSYASI "/log/oturum_kuyruk.csv"
+#define OTURUM_SENK_DOSYASI   "/log/oturum_senk.txt"
+volatile bool sdOturumBekliyor = true;   // acilista bir kez bakilir; sonra yalniz yeni oturum gelince
+void oturumuBulutKuyruguna(const OturumKaydi &k) {
+  char satir[128];
+  oturumSatiriYaz(satir, sizeof(satir), k);
+  if (sdVar && sdSatirEkle(OTURUM_KUYRUK_DOSYASI, "", satir)) { sdOturumBekliyor = true; return; }
+  if (xQueueSend(oturumKuyrugu, &k, 0) == pdTRUE) return;
+  // RAM kuyrugu dolu (SD yok, internet uzun suredir yok): en eskisini birak, yenisini sakla
+  OturumKaydi eski;
+  xQueueReceive(oturumKuyrugu, &eski, 0);
+  xQueueSend(oturumKuyrugu, &k, 0);
+  Serial.println("[Oturum] Kuyruk dolu: en eski oturum buluta gidemeyecek");
 }

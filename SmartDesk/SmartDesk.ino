@@ -98,7 +98,7 @@ void setup() {
 
   dht.begin();
   kilit = xSemaphoreCreateMutex();
-  oturumKuyrugu = xQueueCreate(10, sizeof(OturumKaydi));
+  oturumKuyrugu = xQueueCreate(20, sizeof(OturumKaydi));   // yalniz SD yokken kullanilir
   olcumKuyrugu  = xQueueCreate(30, sizeof(OlcumKaydi));   // SD yokken: internet kopunca 30 dk bekletir
   sdKilit       = xSemaphoreCreateMutex();
 
