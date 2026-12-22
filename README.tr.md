@@ -136,4 +136,4 @@ Bütün adımlar **[kurulum rehberinde](docs/KURULUM.md)**: devre, kendi ücrets
 
 ## Lisans
 
-Telif hakkı © 2026 [omerfatihozdemir3866-cyber](https://github.com/omerfatihozdemir3866-cyber). **Tüm hakları saklıdır.** Yalnız [`Enclosure/design/stl`](Enclosure/design/stl) klasöründeki STL dosyaları [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ile lisanslıdır. Ayrıntılar için [LICENSE](LICENSE).
+Telif hakkı © 2026 [omerfatihozdemir3866-cyber](https://github.com/omerfatihozdemir3866-cyber). **Tüm hakları saklıdır.** Yalnız [`Enclosure/design/stl`](Enclosure/design/stl) klasöründeki STL dosyaları [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) ile lisanslıdır. Ayrıntılar için [LICENSE](LICENSE).
