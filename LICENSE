@@ -11,6 +11,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
 DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
 
+EXCEPTION - 3D PRINT FILES
+The STL files in Enclosure/design/stl/ are not covered by the terms above. They
+are licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+Credit: omerfatihozdemir3866-cyber
+
 -------------------------------------------------------------------------------
 
 Telif hakkı (c) 2026 omerfatihozdemir3866-cyber. Tüm hakları saklıdır.
@@ -25,3 +31,9 @@ dağıtılamaz, alt lisanslanamaz, satılamaz veya başka şekilde kullanılamaz
 YAZILIM "OLDUĞU GİBİ" SUNULUR; AÇIK VEYA ZIMNİ HİÇBİR GARANTİ VERİLMEZ.
 HAK SAHİBİ, YAZILIMIN KULLANIMINDAN DOĞAN HİÇBİR TALEP, ZARAR VEYA
 SORUMLULUKTAN YÜKÜMLÜ TUTULAMAZ.
+
+İSTİSNA - 3D BASKI DOSYALARI
+Enclosure/design/stl/ klasöründeki STL dosyaları yukarıdaki koşullara tabi
+değildir. Bu dosyalar Creative Commons Atıf 4.0 Uluslararası Lisansı
+(CC BY 4.0) ile sunulur: https://creativecommons.org/licenses/by/4.0/
+Atıf: omerfatihozdemir3866-cyber
