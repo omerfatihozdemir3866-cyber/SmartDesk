@@ -17,9 +17,9 @@ Bütün veriler buluta (Firebase) kaydedilir ve Android uygulamasından canlı i
 
 ## Video
 
-Masanın ve Android uygulamasının 70 saniyelik tanıtımı. [Türkçe](https://youtu.be/yXdHCshl99c) · [English](https://youtu.be/hn1FAQ2lJjk) · Telefon için dikey sürüm: [Türkçe](https://youtube.com/shorts/pzMehXC0nKU) · [English](https://youtube.com/shorts/6bzlOQZGe_4)
+Masanın ve Android uygulamasının 70 saniyelik tanıtımı. [Türkçe](https://youtu.be/aQfQR2kGGzE) · [English](https://youtu.be/PzjOwZGT9wM) · Telefon için dikey sürüm: [Türkçe](https://youtube.com/shorts/pzMehXC0nKU) · [English](https://youtube.com/shorts/6bzlOQZGe_4)
 
-<a href="https://youtu.be/yXdHCshl99c"><img src="https://img.youtube.com/vi/yXdHCshl99c/maxresdefault.jpg" width="400" alt="SmartDesk tanıtım videosu (Türkçe)"></a> <a href="https://youtu.be/hn1FAQ2lJjk"><img src="https://img.youtube.com/vi/hn1FAQ2lJjk/maxresdefault.jpg" width="400" alt="SmartDesk demo video (English)"></a>
+<a href="https://youtu.be/aQfQR2kGGzE"><img src="https://img.youtube.com/vi/aQfQR2kGGzE/maxresdefault.jpg" width="400" alt="SmartDesk tanıtım videosu (Türkçe)"></a> <a href="https://youtu.be/PzjOwZGT9wM"><img src="https://img.youtube.com/vi/PzjOwZGT9wM/maxresdefault.jpg" width="400" alt="SmartDesk demo video (English)"></a>
 
 ---
 

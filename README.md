@@ -17,9 +17,9 @@ All data is stored in the cloud (Firebase) and can be followed live in the Andro
 
 ## Video
 
-A 70-second tour of the desk and the Android app. [English](https://youtu.be/hn1FAQ2lJjk) · [Türkçe](https://youtu.be/yXdHCshl99c) · Vertical version for phones: [English](https://youtube.com/shorts/6bzlOQZGe_4) · [Türkçe](https://youtube.com/shorts/pzMehXC0nKU)
+A 70-second tour of the desk and the Android app. [English](https://youtu.be/PzjOwZGT9wM) · [Türkçe](https://youtu.be/aQfQR2kGGzE) · Vertical version for phones: [English](https://youtube.com/shorts/6bzlOQZGe_4) · [Türkçe](https://youtube.com/shorts/pzMehXC0nKU)
 
-<a href="https://youtu.be/hn1FAQ2lJjk"><img src="https://img.youtube.com/vi/hn1FAQ2lJjk/maxresdefault.jpg" width="400" alt="SmartDesk demo video (English)"></a> <a href="https://youtu.be/yXdHCshl99c"><img src="https://img.youtube.com/vi/yXdHCshl99c/maxresdefault.jpg" width="400" alt="SmartDesk tanıtım videosu (Türkçe)"></a>
+<a href="https://youtu.be/PzjOwZGT9wM"><img src="https://img.youtube.com/vi/PzjOwZGT9wM/maxresdefault.jpg" width="400" alt="SmartDesk demo video (English)"></a> <a href="https://youtu.be/aQfQR2kGGzE"><img src="https://img.youtube.com/vi/aQfQR2kGGzE/maxresdefault.jpg" width="400" alt="SmartDesk tanıtım videosu (Türkçe)"></a>
 
 ---
 
