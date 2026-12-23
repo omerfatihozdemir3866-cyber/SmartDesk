@@ -50,6 +50,7 @@ import com.smartdesk.app.ui.theme.Mor
 import com.smartdesk.app.ui.theme.Pembe
 import com.smartdesk.app.ui.theme.Turkuaz
 import com.smartdesk.app.ui.theme.Yuzey2
+import kotlin.math.roundToInt
 
 @Composable
 fun AyarlarEkrani(
@@ -60,81 +61,14 @@ fun AyarlarEkrani(
     cikis: () -> Unit,
 ) {
     LaunchedEffect(Unit) { yenile() }
-    val kayitli = ui.ayarlar ?: Ayarlar()
-    var calisma by remember(kayitli) { mutableStateOf(kayitli.calismaDk.toFloat()) }
-    var mola by remember(kayitli) { mutableStateOf(kayitli.molaDk.toFloat()) }
-    var mesafe by remember(kayitli) { mutableStateOf(kayitli.mesafeCm.toFloat()) }
-    var buzzer by remember(kayitli) { mutableStateOf(kayitli.buzzer) }
-    var otoBaslat by remember(kayitli) { mutableStateOf(kayitli.otoBaslat) }
-    var lcdDil by remember(kayitli) { mutableStateOf(kayitli.lcdDil) }
-
-    val yeni = Ayarlar(calisma.toInt(), mola.toInt(), mesafe.toInt(), buzzer, otoBaslat, lcdDil)
-    val degisti = yeni != kayitli
-
     Column(
         Modifier
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp)
     ) {
         Spacer(Modifier.height(8.dp))
-        Text(yazi(R.string.zamanlayici), style = MaterialTheme.typography.titleLarge)
-        Spacer(Modifier.height(10.dp))
-
-        Kart(Modifier.fillMaxWidth()) {
-            Column {
-                KaydiriciSatiri(Icons.Rounded.Timer, Mor, yazi(R.string.calisma_suresi), yazi(R.string.dk, calisma.toInt()),
-                    calisma, 5f..90f, 16) { calisma = it }
-                Spacer(Modifier.height(18.dp))
-                KaydiriciSatiri(Icons.Rounded.Coffee, Turkuaz, yazi(R.string.mola_suresi), yazi(R.string.dk, mola.toInt()),
-                    mola, 1f..30f, 28) { mola = it }
-                Spacer(Modifier.height(12.dp))
-                Row {
-                    HazirAyar("Pomodoro 25/5") { calisma = 25f; mola = 5f }
-                    HazirAyar(yazi(R.string.uzun)) { calisma = 50f; mola = 10f }
-                    HazirAyar(yazi(R.string.kisa)) { calisma = 15f; mola = 3f }
-                }
-            }
-        }
-
-        Spacer(Modifier.height(20.dp))
-        Text(yazi(R.string.masa), style = MaterialTheme.typography.titleLarge)
-        Spacer(Modifier.height(10.dp))
-
-        Kart(Modifier.fillMaxWidth()) {
-            Column {
-                KaydiriciSatiri(Icons.Rounded.Straighten, Indigo, yazi(R.string.algilama), "${mesafe.toInt()} cm",
-                    mesafe, 20f..150f, 12) { mesafe = it }
-                Text(
-                    yazi(R.string.algilama_alt),
-                    style = MaterialTheme.typography.bodyMedium, color = MetinIkinci,
-                    modifier = Modifier.padding(start = 52.dp)
-                )
-                Spacer(Modifier.height(18.dp))
-                AnahtarSatiri(Icons.Rounded.AutoMode, Mavi, yazi(R.string.oto),
-                    yazi(R.string.oto_alt), otoBaslat) { otoBaslat = it }
-                Spacer(Modifier.height(14.dp))
-                AnahtarSatiri(if (buzzer) Icons.Rounded.Campaign else Icons.Rounded.VolumeOff, Amber, yazi(R.string.sesli),
-                    yazi(R.string.sesli_alt), buzzer) { buzzer = it }
-                Spacer(Modifier.height(14.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IkonKutusu(Icons.Rounded.Translate, Pembe)
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(yazi(R.string.lcd_dili), style = MaterialTheme.typography.titleMedium)
-                        Text(yazi(R.string.lcd_dili_alt), style = MaterialTheme.typography.bodyMedium, color = MetinIkinci)
-                    }
-                }
-                Spacer(Modifier.height(8.dp))
-                // Bulutta henüz seçim yoksa masa varsayılan olarak İngilizce açılır (SmartDesk.ino: LCD_ENGLISH 1)
-                DilDugmeleri(lcdDil ?: "en", Modifier.padding(start = 52.dp)) { lcdDil = it }
-            }
-        }
-
-        Spacer(Modifier.height(16.dp))
-        GradyanDugme(
-            if (ui.ayarKaydediliyor) yazi(R.string.gonderiliyor) else if (degisti) yazi(R.string.kaydet) else yazi(R.string.guncel),
-            Icons.Rounded.Save, Mor, Mavi, Modifier.fillMaxWidth(), degisti && !ui.ayarKaydediliyor
-        ) { kaydet(yeni) }
+        // Ayarlar okunmadan düzenletme: varsayılanlar gerçek ayarların üstüne yazılırdı
+        if (ui.ayarlar != null) MasaAyarlari(ui, ui.ayarlar, kaydet) else AyarlarYok(ui.ayarHatasi, yenile)
 
         Spacer(Modifier.height(10.dp))
         TextButton(onClick = { komut("bip", R.string.k_bip) }, modifier = Modifier.fillMaxWidth()) {
@@ -174,6 +108,93 @@ fun AyarlarEkrani(
             }
         }
         Spacer(Modifier.height(24.dp))
+    }
+}
+
+/** Ayarlar henüz okunamadı: bekle ya da yeniden dene. */
+@Composable
+private fun AyarlarYok(hata: Boolean, yenile: () -> Unit) {
+    Kart(Modifier.fillMaxWidth()) {
+        Column {
+            Text(yazi(if (hata) R.string.h_ayar_oku else R.string.yukleniyor),
+                style = MaterialTheme.typography.bodyMedium, color = MetinIkinci)
+            if (hata) TextButton(onClick = yenile) { Text(yazi(R.string.yenile)) }
+        }
+    }
+}
+
+@Composable
+private fun MasaAyarlari(ui: UiDurum, kayitli: Ayarlar, kaydet: (Ayarlar) -> Unit) {
+    var calisma by remember(kayitli) { mutableStateOf(kayitli.calismaDk.toFloat()) }
+    var mola by remember(kayitli) { mutableStateOf(kayitli.molaDk.toFloat()) }
+    var mesafe by remember(kayitli) { mutableStateOf(kayitli.mesafeCm.toFloat()) }
+    var buzzer by remember(kayitli) { mutableStateOf(kayitli.buzzer) }
+    var otoBaslat by remember(kayitli) { mutableStateOf(kayitli.otoBaslat) }
+    var lcdDil by remember(kayitli) { mutableStateOf(kayitli.lcdDil) }
+
+    val yeni = Ayarlar(calisma.roundToInt(), mola.roundToInt(), mesafe.roundToInt(), buzzer, otoBaslat, lcdDil)
+    val degisti = yeni != kayitli
+
+    Column {
+        Text(yazi(R.string.zamanlayici), style = MaterialTheme.typography.titleLarge)
+        Spacer(Modifier.height(10.dp))
+
+        Kart(Modifier.fillMaxWidth()) {
+            Column {
+                KaydiriciSatiri(Icons.Rounded.Timer, Mor, yazi(R.string.calisma_suresi), yazi(R.string.dk, calisma.roundToInt()),
+                    calisma, 5f..90f, 16) { calisma = it }
+                Spacer(Modifier.height(18.dp))
+                KaydiriciSatiri(Icons.Rounded.Coffee, Turkuaz, yazi(R.string.mola_suresi), yazi(R.string.dk, mola.roundToInt()),
+                    mola, 1f..30f, 28) { mola = it }
+                Spacer(Modifier.height(12.dp))
+                Row {
+                    HazirAyar("Pomodoro 25/5") { calisma = 25f; mola = 5f }
+                    HazirAyar(yazi(R.string.uzun)) { calisma = 50f; mola = 10f }
+                    HazirAyar(yazi(R.string.kisa)) { calisma = 15f; mola = 3f }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(20.dp))
+        Text(yazi(R.string.masa), style = MaterialTheme.typography.titleLarge)
+        Spacer(Modifier.height(10.dp))
+
+        Kart(Modifier.fillMaxWidth()) {
+            Column {
+                KaydiriciSatiri(Icons.Rounded.Straighten, Indigo, yazi(R.string.algilama), "${mesafe.roundToInt()} cm",
+                    mesafe, 20f..150f, 12) { mesafe = it }
+                Text(
+                    yazi(R.string.algilama_alt),
+                    style = MaterialTheme.typography.bodyMedium, color = MetinIkinci,
+                    modifier = Modifier.padding(start = 52.dp)
+                )
+                Spacer(Modifier.height(18.dp))
+                AnahtarSatiri(Icons.Rounded.AutoMode, Mavi, yazi(R.string.oto),
+                    yazi(R.string.oto_alt), otoBaslat) { otoBaslat = it }
+                Spacer(Modifier.height(14.dp))
+                AnahtarSatiri(if (buzzer) Icons.Rounded.Campaign else Icons.Rounded.VolumeOff, Amber, yazi(R.string.sesli),
+                    yazi(R.string.sesli_alt), buzzer) { buzzer = it }
+                Spacer(Modifier.height(14.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IkonKutusu(Icons.Rounded.Translate, Pembe)
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(yazi(R.string.lcd_dili), style = MaterialTheme.typography.titleMedium)
+                        Text(yazi(R.string.lcd_dili_alt), style = MaterialTheme.typography.bodyMedium, color = MetinIkinci)
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                // Bulutta henüz seçim yoksa masa varsayılan olarak İngilizce açılır (SmartDesk.ino: LCD_ENGLISH 1)
+                DilDugmeleri(lcdDil ?: "en", Modifier.padding(start = 52.dp)) { lcdDil = it }
+            }
+        }
+
+        Spacer(Modifier.height(16.dp))
+        GradyanDugme(
+            if (ui.ayarKaydediliyor) yazi(R.string.gonderiliyor) else if (degisti) yazi(R.string.kaydet) else yazi(R.string.guncel),
+            Icons.Rounded.Save, Mor, Mavi, Modifier.fillMaxWidth(), degisti && !ui.ayarKaydediliyor
+        ) { kaydet(yeni) }
+
     }
 }
 

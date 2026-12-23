@@ -193,17 +193,18 @@ fun PanelEkrani(ui: UiDurum, komut: (String, Int) -> Unit) {
         Spacer(Modifier.height(14.dp))
 
         // ---- Bugün özeti ----
+        val bugun = ui.bugunOzeti
         Kart(Modifier.fillMaxWidth()) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 IkonKutusu(Icons.Rounded.LocalFireDepartment, Turuncu, 44.dp)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(yazi(R.string.bugun), style = MaterialTheme.typography.labelMedium, color = MetinIkinci)
-                    Text(sureMetni(d.bugunCalismaSn), style = MaterialTheme.typography.headlineMedium)
+                    Text(sureMetni(bugun.calismaSn), style = MaterialTheme.typography.headlineMedium)
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(yazi(R.string.n_oturum, d.bugunOturum), style = MaterialTheme.typography.labelLarge)
-                    Text(yazi(R.string.n_mola, d.bugunMola), style = MaterialTheme.typography.labelLarge, color = Turkuaz)
+                    Text(yazi(R.string.n_oturum, bugun.oturumSayisi), style = MaterialTheme.typography.labelLarge)
+                    Text(yazi(R.string.n_mola, bugun.molaSayisi), style = MaterialTheme.typography.labelLarge, color = Turkuaz)
                 }
             }
         }
@@ -240,7 +241,7 @@ fun PanelEkrani(ui: UiDurum, komut: (String, Int) -> Unit) {
             if (d.hareket) yazi(R.string.hareket) else yazi(R.string.ultrasonik))
 
         // ---- Öneri ----
-        val oneri = oneriUret(d, isikAz, sicak, gurultulu)
+        val oneri = oneriUret(d, bugun.calismaSn, isikAz, sicak, gurultulu)
         Spacer(Modifier.height(14.dp))
         Kart(Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -272,14 +273,14 @@ private fun modAltMetni(d: Durum): Int = when (d.mod) {
     else -> if (d.masada) R.string.a_hazir else R.string.a_otur
 }
 
-private fun oneriUret(d: Durum, isikAz: Boolean, sicak: Boolean, gurultulu: Boolean): Int = when {
+private fun oneriUret(d: Durum, bugunSn: Int, isikAz: Boolean, sicak: Boolean, gurultulu: Boolean): Int = when {
     d.mod == "MOLA" && d.masada -> R.string.o_mola_masada
     d.mod == "MOLA" -> R.string.o_mola
     isikAz -> R.string.o_isik
     gurultulu -> R.string.o_gurultu
     sicak -> R.string.o_sicak
     d.mod == "CALISMA" -> R.string.o_yolunda
-    d.bugunCalismaSn > 7200 -> R.string.o_harika
+    bugunSn > 7200 -> R.string.o_harika
     else -> R.string.o_otur
 }
 

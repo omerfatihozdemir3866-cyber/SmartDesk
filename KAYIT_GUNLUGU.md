@@ -4,6 +4,21 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 
 ---
 
+## 23 Aralık 2026 – Proje taraması: hata düzeltmeleri (henüz yayınlanmadı)
+
+- **Günlük toplam:** kartın kalıcı hafızasında da saklanıyor. İnternet yokken gün biterse ya da kart yeniden
+  başlarsa kaybolmuyor, bağlantı gelince buluta yazılıyor. Hesaplar `tests/senk_test.cpp` ile test ediliyor.
+- **DHT22:** 30 sn okunamazsa sıcaklık ve nem boş sayılıyor; eski değer kaydedilmiyor.
+- **Elektrik kesintisi:** devam edilmeyen oturumun bitişi, kesintiden önceki son kayıt anı oluyor.
+- **Uygulama, "Bugün":** kapalı masanın dünkü süresi artık bugüne yazılmıyor.
+- **Uygulama, ayarlar:** ayarlar okunamadıysa düzenlenemiyor; varsayılanlar gerçek ayarların üstüne yazılmıyor.
+  Mola kaydırıcısı 16 ve 22 dakikayı doğru gösteriyor.
+- **Uygulama, güncelleme:** telefon döndürülse de indirme sürüyor, pencere takılmıyor.
+- **Uygulama, bağlantı:** telefonun saati yanlışsa masa çevrimdışı görünmüyor. Geçmiş alınamazsa eski liste
+  ekranda kalıyor ve uyarı çıkıyor.
+
+---
+
 ## 21 Aralık 2026 – Sürüm 1.5.0: uygulama içinden güncelleme, LCD dili, iki dilli CSV
 
 - **Güncelleme:** uygulama açılışta GitHub Releases'i denetliyor; yeni sürüm varsa genel APK'yı indirip

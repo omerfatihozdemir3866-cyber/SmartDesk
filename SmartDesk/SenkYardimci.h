@@ -122,3 +122,70 @@ inline bool oturumSatiriniCoz(const char *satir, OturumKaydi &k) {
   k.bitisMillis = 0;                     // SD'den okunan: baska bir acilistan olabilir
   return true;
 }
+
+// ------------------------------------------------------------------
+//  Gunun toplami (gunluk/YYYY-MM-DD): internet yokken ve yeniden baslarken kaybolmasin
+//
+//  toplam : masanin bildigi deger (LCD'de gorunen)
+//  taban  : toplamin, bulutta zaten olabilecek kismi. Bulut okununca yalniz tabani asan
+//           bulut degeri eklenir; boylece ayni sure iki kez sayilmaz.
+// ------------------------------------------------------------------
+struct GunKaydi {
+  char     tarih[12];          // YYYY-MM-DD, bos = kayit yok
+  uint32_t calismaSn, tabanSn;
+  uint16_t mola, oturum;
+  uint16_t tabanMola, tabanOturum;
+};
+
+template <typename T> inline T gunDegeriBirlestir(T toplam, T taban, T bulut) {
+  return bulut > taban ? (T)(toplam + (bulut - taban)) : toplam;
+}
+
+// Buluttaki degeri kat. Sonuc kesin toplamdir: tekrar cagrilirsa (or. gonderirken elektrik
+// kesildi) deger degismez.
+inline void gunBulutlaBirlestir(GunKaydi &k, uint32_t calismaSn, uint16_t mola, uint16_t oturum) {
+  k.calismaSn = gunDegeriBirlestir(k.calismaSn, k.tabanSn, calismaSn);
+  k.mola      = gunDegeriBirlestir(k.mola, k.tabanMola, mola);
+  k.oturum    = gunDegeriBirlestir(k.oturum, k.tabanOturum, oturum);
+  k.tabanSn = k.calismaSn; k.tabanMola = k.mola; k.tabanOturum = k.oturum;
+}
+
+// Buluta gonderilmeyi bekleyen gecmis gunler (en eskisi basta)
+#define GUN_KUYRUK 14
+struct GunKuyrugu {
+  uint32_t adet;
+  GunKaydi gun[GUN_KUYRUK];
+};
+
+inline int gunBul(const GunKuyrugu &q, const char *tarih) {
+  for (uint32_t i = 0; i < q.adet; i++) if (!strcmp(q.gun[i].tarih, tarih)) return (int)i;
+  return -1;
+}
+
+inline bool gunCikar(GunKuyrugu &q, const char *tarih, GunKaydi *cikan = nullptr) {
+  int i = gunBul(q, tarih);
+  if (i < 0) return false;
+  if (cikan) *cikan = q.gun[i];
+  for (uint32_t j = i; j + 1 < q.adet; j++) q.gun[j] = q.gun[j + 1];
+  q.adet--;
+  return true;
+}
+
+// Ayni gun zaten varsa yeni kaydin buluta gitmemis kismi ustune eklenir. Yer yoksa en eski gun birakilir.
+inline void gunEkle(GunKuyrugu &q, const GunKaydi &yeni) {
+  if (!yeni.tarih[0] || (!yeni.calismaSn && !yeni.mola && !yeni.oturum)) return;
+  int i = gunBul(q, yeni.tarih);
+  if (i >= 0) {
+    GunKaydi &e = q.gun[i];
+    if (!memcmp(&e, &yeni, sizeof(e))) return;        // ayni kayit ikinci kez geldi
+    e.calismaSn += yeni.calismaSn - yeni.tabanSn;     // taban degismez: eldeki toplam kaybolmaz
+    e.mola      += yeni.mola - yeni.tabanMola;
+    e.oturum    += yeni.oturum - yeni.tabanOturum;
+    return;
+  }
+  if (q.adet >= GUN_KUYRUK) {
+    for (uint32_t j = 0; j + 1 < q.adet; j++) q.gun[j] = q.gun[j + 1];
+    q.adet--;
+  }
+  q.gun[q.adet++] = yeni;
+}

@@ -14,11 +14,13 @@ import com.smartdesk.app.R
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
 import org.json.JSONObject
 
 /**
@@ -42,6 +44,9 @@ object Guncelleme {
         data class Hazir(val surum: Surum, val dosya: File) : Durum
         data class Hata(@StringRes val mesaj: Int, val surum: Surum? = null) : Durum
     }
+
+    // Ekran dönse ya da kapansa da iş yarıda kalmaz; bu yüzden ekranın değil, kendi kapsamında çalışır
+    private val kapsam = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private val _durum = MutableStateFlow<Durum>(Durum.Bos)
     val durum: StateFlow<Durum> = _durum.asStateFlow()
@@ -80,11 +85,13 @@ object Guncelleme {
     }
 
     /** Son sürümü denetler. sessiz = açılıştaki otomatik denetim (ağ hatasını gösterme). */
-    suspend fun denetle(sessiz: Boolean = false) {
-        if (_durum.value is Durum.Denetleniyor || _durum.value is Durum.Indiriliyor) return
+    fun denetle(sessiz: Boolean = false) {
+        val eski = _durum.value
+        if (eski is Durum.Denetleniyor || eski is Durum.Indiriliyor) return
+        if (sessiz && (eski is Durum.Yeni || eski is Durum.Hazir)) return   // ekran döndü: sonuç zaten var
         _durum.value = Durum.Denetleniyor
-        _durum.value = withContext(Dispatchers.IO) {
-            runCatching {
+        kapsam.launch {
+            val sonuc = runCatching {
                 val c = URL(API).openConnection() as HttpURLConnection
                 c.connectTimeout = 8000; c.readTimeout = 8000
                 c.setRequestProperty("Accept", "application/vnd.github+json")
@@ -96,18 +103,18 @@ object Guncelleme {
                     if (dahaYeni(surum.ad, BuildConfig.VERSION_NAME)) Durum.Yeni(surum) else Durum.Guncel
                 } finally { c.disconnect() }
             }.getOrElse { Durum.Hata(R.string.gn_hata_ag) }
+            _durum.value = if (sessiz && sonuc is Durum.Hata) Durum.Bos else sonuc
         }
-        if (sessiz && _durum.value is Durum.Hata) _durum.value = Durum.Bos
     }
 
     /** APK'yı uygulamanın önbelleğine indirir, sonra kurulum ekranını açar. */
-    suspend fun indirVeKur(baglam: Context, surum: Surum) {
+    fun indirVeKur(baglam: Context, surum: Surum) {
         if (_durum.value is Durum.Indiriliyor) return
         _durum.value = Durum.Indiriliyor(surum, 0)
-        val klasor = File(baglam.cacheDir, "guncelleme").apply { mkdirs() }
-        val dosya = File(klasor, APK_ADI)
-        val sonuc = withContext(Dispatchers.IO) {
-            runCatching {
+        kapsam.launch {
+            val sonuc = runCatching {
+                val klasor = File(baglam.cacheDir, "guncelleme").apply { mkdirs() }
+                val dosya = File(klasor, APK_ADI)
                 klasor.listFiles()?.forEach { it.delete() }
                 val gecici = File(klasor, "$APK_ADI.part")
                 val c = URL(surum.apkAdresi).openConnection() as HttpURLConnection   // GitHub https'e yönlendirir
@@ -135,9 +142,9 @@ object Guncelleme {
                     apkUygunMu(baglam, dosya) ?: Durum.Hazir(surum, dosya)
                 } finally { c.disconnect() }
             }.getOrElse { Durum.Hata(R.string.gn_hata_ag, surum) }
+            _durum.value = sonuc
+            if (sonuc is Durum.Hazir) kur(baglam)
         }
-        _durum.value = sonuc
-        if (sonuc is Durum.Hazir) kur(baglam)
     }
 
     /**

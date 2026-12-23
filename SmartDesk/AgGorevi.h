@@ -54,7 +54,6 @@ void agGorevi(void *) {
   tlsBaslat();
   if (!girisGerekli()) Serial.println("[Kimlik] gizli.h'de giris bilgisi yok: kimliksiz baglaniliyor (docs/KURULUM.md)");
   bool ilkKurulum = false;
-  char yuklenenTarih[11] = "";
   unsigned long sonGonderim = 0, sonKontrol = 0;
   unsigned long kopmaBasi = 0;
   unsigned long sonSenk = 0;
@@ -153,16 +152,17 @@ void agGorevi(void *) {
       xSemaphoreGive(kilit);
 
       // Bugunun kaydi buluttan henuz alinmadiysa al (yeniden baslatmada kaybolmasin)
-      if (s.tarih[0] && strcmp(s.tarih, yuklenenTarih) != 0) {
+      if (s.tarih[0] && !s.gunYuklendi) {
         String j;
         int kod = fbIstek("GET", String("/smartdesk/gunluk/") + s.tarih, "", &j);
         if (kod == 200) {
           float c = 0, m = 0, o = 0;
           jsonSayi(j, "calismaSn", c); jsonSayi(j, "molaSayisi", m); jsonSayi(j, "oturumSayisi", o);
           xSemaphoreTake(kilit, portMAX_DELAY);
-          uzakCalismaSn = c; uzakMola = m; uzakOturum = o; uzakGunlukHazir = true;
+          uzakCalismaSn = c; uzakMola = m; uzakOturum = o;
+          strcpy(uzakTarih, s.tarih);
+          uzakGunlukHazir = true;
           xSemaphoreGive(kilit);
-          strcpy(yuklenenTarih, s.tarih);
         }
       }
 
@@ -198,6 +198,9 @@ void agGorevi(void *) {
     // ---- 3) Bitmis oturumlari gonder ----
     //  Once RAM kuyrugu (SD yokken), sonra SD'deki kuyruk dosyasi; her turda bir oturum.
     oturumlariGonder(1);
+
+    //  Internetsiz biten gunlerin toplami (her turda bir gun)
+    gecmisGunuGonder();
 
     // ---- 4) Dakikalik olcumleri gonder (uygulamadaki grafikler) ----
     //  /smartdesk/olcumler/YYYY-MM-DD/HH:MM

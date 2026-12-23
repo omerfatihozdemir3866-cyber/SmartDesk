@@ -111,8 +111,9 @@ fun analizEt(olcumler: List<Olcum>, gunlukler: List<Gunluk>, bugunCanliSn: Int?,
 
 @Composable
 fun AnalizBolumu(ui: UiDurum) {
-    val a = remember(ui.analizOlcumleri, ui.gunlukler, ui.oturumlar, ui.durum?.bugunCalismaSn) {
-        analizEt(ui.analizOlcumleri, ui.gunlukler, ui.durum?.bugunCalismaSn, ui.oturumlar)
+    val bugunSn = ui.bugunOzeti.calismaSn
+    val a = remember(ui.analizOlcumleri, ui.gunlukler, ui.oturumlar, bugunSn) {
+        analizEt(ui.analizOlcumleri, ui.gunlukler, bugunSn, ui.oturumlar)
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

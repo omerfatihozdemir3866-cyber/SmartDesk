@@ -14,7 +14,7 @@ sayısı sınırı yoktur ve ESP32'den ek kütüphane olmadan REST ile kullanıl
 ```
 smartdesk/
 ├── durum/                     ← kart her 3 sn'de yazar, uygulama canlı dinler
-│     mod: "CALISMA" | "MOLA" | "DURAKLADI" | "BEKLEME"
+│     mod: "CALISMA" | "MOLA" | "DURAKLADI" | "BEKLEME" | "KAPALI"
 │     masada: true            hareket: false
 │     kalanSn: 1432           hedefSn: 1500         oturumSn: 68
 │     bugunCalismaSn: 5120    bugunMola: 3          bugunOturum: 3
@@ -25,6 +25,7 @@ smartdesk/
 ├── kontrol/
 │   ├── ayarlar/               ← uygulama yazar, kart okur
 │   │     calismaDk: 25   molaDk: 5   mesafeCm: 60   buzzer: true   otoBaslat: true
+│   │     lcdDil: "tr"|"en" (isteğe bağlı; uygulamadan seçilince yazılır)
 │   └── komut/                 ← uygulama yazar, kart uygular
 │         komutId: 1797105713000   islem: "baslat"|"duraklat"|"devam"|"mola"|"atla"|"sifirla"|"bip"|"kapat"|"ac"
 │
@@ -53,7 +54,12 @@ okuyup 30'arlı paketlerle (`PATCH /smartdesk/olcumler`) yükler; `/log/senk.txt
 yüklendiğini tutar, internet ne kadar uzun koparsa kopsun eksikler sonradan tamamlanır.
 SD yoksa son 30 dakika RAM'de bekletilir.
 
-**Kart yeniden başlarsa** günün toplamı kaybolmaz: açılışta `gunluk/<bugün>` okunup sayaçlara eklenir.
+**`KAPALI`:** Masa kapalıyken kart 20 sn'de bir yalnızca `mod` ve `guncelleme` yazar; `bugun...` alanları kapanıştaki
+değerde kalır. Uygulama bu yüzden kapalı masada günün toplamını `gunluk/<bugün>` kaydından okur.
+
+**Günün toplamı** dakikada bir kartın kalıcı hafızasına da yazılır. Kart yeniden başlarsa kaldığı yerden devam eder
+(en fazla son 1 dakika eksik kalabilir) ve buluttaki kayıtla birleştirir. İnternet yokken gün biterse o günün toplamı
+bekletilir, bağlantı gelince `gunluk/<o gün>`e yazılır (en fazla 14 gün).
 
 ## Açık kurallardan geçiş
 
@@ -84,5 +90,5 @@ Kurallar her gönderimde GitHub Actions'ta emülatörle denenir (`firebase/test/
 
 - Kartı eline geçiren biri, içindeki masa hesabı bilgisini okuyabilir (flash şifrelemesi açık değil). Kart kaybolursa
   konsoldan masa hesabının şifresini değiştir ya da hesabı kapat.
-- İnternet yokken biten oturumlardan en fazla 10'u sırada bekler ve elektrik kesilirse buluta gitmez; SD karttaki
-  `oturumlar.csv`'de kalır. Dakikalık ölçümlerde bu sınır yoktur, SD'den sonradan yüklenir.
+- SD kart takılıysa internet yokken biten oturumlar SD'de sınırsız bekler ve elektrik kesilse de kaybolmaz. SD kart
+  yoksa en fazla 20 oturum ve son 30 dakikanın ölçümleri RAM'de bekler; kart yeniden başlarsa bunlar kaybolur.

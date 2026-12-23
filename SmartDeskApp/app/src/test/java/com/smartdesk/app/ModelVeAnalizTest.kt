@@ -4,10 +4,13 @@ import com.smartdesk.app.data.Ayarlar
 import com.smartdesk.app.data.Durum
 import com.smartdesk.app.data.Gunluk
 import com.smartdesk.app.data.Olcum
+import com.smartdesk.app.data.SunucuSaati
 import com.smartdesk.app.ui.UiDurum
 import com.smartdesk.app.ui.analizEt
 import java.time.LocalDate
+import java.time.ZoneId
 import org.json.JSONObject
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -48,6 +51,44 @@ class ModelVeAnalizTest {
         assertTrue(UiDurum(durum = d, simdi = 114_000).masaCevrimici)
         assertFalse(UiDurum(durum = d, simdi = 116_000).masaCevrimici)
         assertFalse(UiDurum(durum = d.copy(mod = "KAPALI"), simdi = 101_000).masaCevrimici)
+    }
+
+    private val bugun = LocalDate.of(2026, 12, 23)
+    private fun an(gun: LocalDate, saat: Int) = gun.atTime(saat, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+    private val dunku = Gunluk("2026-12-22", 5400, 3, 4)
+
+    @Test fun `dunku sure bugun diye gorunmez`() {
+        val dun = Durum(mod = "BEKLEME", bugunCalismaSn = 5400, bugunMola = 3, bugunOturum = 4, guncelleme = an(bugun.minusDays(1), 20))
+        val ui = UiDurum(durum = dun, simdi = an(bugun, 9), gunlukler = listOf(dunku))
+        assertEquals(Gunluk("2026-12-23", 0, 0, 0), ui.bugunOzeti)
+    }
+
+    @Test fun `kapali masanin buradayim demesi dunku sureyi bugune tasimaz`() {
+        val d = Durum(mod = "KAPALI", bugunCalismaSn = 5400, bugunMola = 3, bugunOturum = 4, guncelleme = an(bugun, 9))
+        assertEquals(0, UiDurum(durum = d, simdi = an(bugun, 9), gunlukler = listOf(dunku)).bugunOzeti.calismaSn)
+        // Bugün çalışıp kapatıldıysa günlük kayıt gösterilir
+        val kayit = Gunluk("2026-12-23", 1800, 1, 1)
+        assertEquals(kayit, UiDurum(durum = d, simdi = an(bugun, 9), gunlukler = listOf(dunku, kayit)).bugunOzeti)
+    }
+
+    @Test fun `bugunun canli degeri kullanilir`() {
+        val d = Durum(mod = "CALISMA", bugunCalismaSn = 1900, bugunMola = 1, bugunOturum = 1, guncelleme = an(bugun, 9))
+        val ui = UiDurum(durum = d, simdi = an(bugun, 10), gunlukler = listOf(Gunluk("2026-12-23", 1800, 1, 1)))
+        assertEquals(Gunluk("2026-12-23", 1900, 1, 1), ui.bugunOzeti)
+    }
+
+    @After fun saatiSifirla() = SunucuSaati.ogren(1_000_000, 1_000_000, 1_000_000)
+
+    @Test fun `telefon saati yanlissa sunucu saati kullanilir`() {
+        val telefon = System.currentTimeMillis()
+        for (kayma in listOf(-3_600_000L, 60_000L)) {          // telefon 1 saat ileri, 1 dakika geri
+            SunucuSaati.ogren(telefon + kayma, telefon, telefon + 200)
+            assertEquals(kayma.toDouble(), (SunucuSaati.simdi() - System.currentTimeMillis()).toDouble(), 1000.0)
+        }
+        SunucuSaati.ogren(0, telefon, telefon + 200)            // Date başlığı yok: bilinen fark kalır
+        assertTrue(SunucuSaati.simdi() - System.currentTimeMillis() > 50_000)
+        SunucuSaati.ogren(telefon + 900, telefon, telefon + 200)   // önemsiz fark düzeltilmez
+        assertEquals(0.0, (SunucuSaati.simdi() - System.currentTimeMillis()).toDouble(), 100.0)
     }
 
     @Test fun `geri sayim tahmini eksiye dusmez`() {

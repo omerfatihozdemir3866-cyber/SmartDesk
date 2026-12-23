@@ -62,6 +62,7 @@
      SdKart.h        CSV kayitlari
      Saat.h          DS1302 ve NTP
      WifiListesi.h   wifi.txt, ag secimi
+     GunToplami.h    gunun toplamini kalici hafizada saklama
      DurumMakinesi.h calisma / mola mantigi, kesinti kurtarma, komutlar
      Ekran.h         LCD sayfalari
      Kimlik.h        Firebase girisi, sertifika dogrulamasi
@@ -81,6 +82,8 @@ void setup() {
   Serial.begin(115200);
   Serial.printf("SmartDesk - kart: %s\n", KART_ADI);
   hafiza.begin("smartdesk", false);
+  gunKilit = xSemaphoreCreateMutex();
+  gunHafizadanOku();              // internetsizken kalan gun toplamlari
   lcdIngilizce = hafiza.getBool("lcdEn", LCD_ENGLISH);   // uygulamadan secilen son dil
 
   pinMode(SES_PIN, INPUT);
@@ -132,7 +135,7 @@ void setup() {
 // ------------------------------------------------------------------
 //  Ana dongu
 // ------------------------------------------------------------------
-unsigned long sonSaniye = 0, sonMesafe = 0, sonDht = 0, sonEkran = 0, sonPaylasim = 0;
+unsigned long sonSaniye = 0, sonMesafe = 0, sonDht = 0, sonDhtOkundu = 0, sonEkran = 0, sonPaylasim = 0;
 unsigned long sonGurultuPencere = 0, sonLog = 0;
 int gurultuSayac = 0;
 bool oncekiSes = false;
@@ -228,11 +231,16 @@ void loop() {
   if (simdi - sonDht >= 2500) {
     sonDht = simdi;
     float t = dht.readTemperature(), h = dht.readHumidity();
-    if (!isnan(t) && !isnan(h)) { d.sicaklik = t; d.nem = h; }
+    if (!isnan(t) && !isnan(h)) { d.sicaklik = t; d.nem = h; sonDhtOkundu = simdi; }
+    else if (!isnan(d.sicaklik) && simdi - sonDhtOkundu >= DHT_KAYIP_MS) {
+      d.sicaklik = d.nem = NAN;        // eski deger yeniymis gibi gosterilmesin, kaydedilmesin
+      Serial.println("[DHT] Sensor okunamiyor, kablosunu kontrol et");
+    }
   }
 
   // ---- Buluttan gelenler ----
   char komut[16] = "";
+  bool gunGeldi = false;
   xSemaphoreTake(kilit, portMAX_DELAY);
   if (yeniAyarVar) {
     bool degisti = gelenAyar.calismaDk != ayar.calismaDk || gelenAyar.molaDk != ayar.molaDk;
@@ -249,12 +257,10 @@ void loop() {
   if (gelenKomut[0]) { strcpy(komut, gelenKomut); gelenKomut[0] = 0; }
   if (uzakGunlukHazir) {
     uzakGunlukHazir = false;
-    d.bugunCalismaSn += uzakCalismaSn;
-    d.bugunMola      += uzakMola;
-    d.bugunOturum    += uzakOturum;
-    d.gunYuklendi = true;
+    gunGeldi = !d.gunYuklendi && !strcmp(uzakTarih, d.tarih);   // arada gun degistiyse kullanma
   }
   xSemaphoreGive(kilit);
+  if (gunGeldi) gunBulutGeldi(uzakCalismaSn, uzakMola, uzakOturum);
   if (komut[0]) komutUygula(komut);
 
   // ---- Saniye sayaci ----

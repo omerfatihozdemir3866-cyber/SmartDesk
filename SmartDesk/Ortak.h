@@ -49,6 +49,7 @@ volatile bool lcdIngilizce = LCD_ENGLISH;
 #define ISIK_TERS            1
 #define ISIK_ESIK_YUZDE      30     // bu yuzdenin altinda "isik yetersiz"
 #define SICAK_ESIK_C         28.0   // bunun ustunde "ortam sicak"
+#define DHT_KAYIP_MS         30000  // DHT22 bu kadar ms okunamazsa deger "yok" sayilir
 #define GURULTU_ESIK         4      // 10 sn'de bu kadar ses olayi -> "gurultulu"
 #define UZAKLASMA_SN         20     // calisirken bu kadar sn masada yoksa duraklat
 #define OTO_BASLAT_SN        5      // masaya oturduktan bu kadar sn sonra basla
@@ -122,6 +123,7 @@ Ayarlar gelenAyar;
 bool    yeniAyarVar = false;
 char    gelenKomut[16] = "";
 bool    uzakGunlukHazir = false;
+char    uzakTarih[11] = "";           // asagidaki degerler hangi gunun
 uint32_t uzakCalismaSn = 0;
 uint16_t uzakMola = 0, uzakOturum = 0;
 volatile bool wifiBagli = false;

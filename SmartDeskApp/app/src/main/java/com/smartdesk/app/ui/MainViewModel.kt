@@ -12,7 +12,10 @@ import com.smartdesk.app.data.JsonAgac
 import com.smartdesk.app.data.Kimlik
 import com.smartdesk.app.data.Olcum
 import com.smartdesk.app.data.Oturum
+import com.smartdesk.app.data.SunucuSaati
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.delay
@@ -28,15 +31,17 @@ enum class Baglanti { BAGLANIYOR, CANLI, HATA }
 
 data class UiDurum(
     val durum: Durum? = null,
-    val alinmaZamani: Long = 0L,       // telefonda verinin geldiği an
-    val simdi: Long = System.currentTimeMillis(),
+    val alinmaZamani: Long = 0L,       // verinin telefona geldiği an (sunucu saatiyle)
+    val simdi: Long = SunucuSaati.simdi(),   // telefonun saati yanlışsa da doğru
     val baglanti: Baglanti = Baglanti.BAGLANIYOR,
     val hataMesaji: String? = null,
     val ayarlar: Ayarlar? = null,
+    val ayarHatasi: Boolean = false,         // ayarlar buluttan okunamadı
     val ayarKaydediliyor: Boolean = false,
     val gunlukler: List<Gunluk> = emptyList(),
     val oturumlar: List<Oturum> = emptyList(),
     val gecmisYukleniyor: Boolean = false,
+    val gecmisHatasi: Boolean = false,       // son yenileme başarısız, listeler eski olabilir
     val ortamTarihi: LocalDate = LocalDate.now(),
     val olcumler: List<Olcum> = emptyList(),
     val olcumYukleniyor: Boolean = false,
@@ -51,6 +56,25 @@ data class UiDurum(
     /** Masa son 15 sn içinde veri gönderdiyse (ve kapatılmadıysa) çevrimiçidir. */
     val masaCevrimici: Boolean
         get() = durum != null && !masaKapatildi && durum.guncelleme > 0 && simdi - durum.guncelleme < 15_000
+
+    /**
+     * Bugünün toplamı. Masanın canlı değeri yalnız bugün gönderildiyse kullanılır. Kapalı masa
+     * "buradayım" derken eski günün sayılarını tutar; o yüzden kapalıyken günlük kayda bakılır.
+     */
+    val bugunOzeti: Gunluk
+        get() {
+            val bugun = gun(simdi)
+            val kayit = gunlukler.find { it.tarih == bugun } ?: Gunluk(bugun, 0, 0, 0)
+            val canli = durum?.takeIf { !masaKapatildi && it.guncelleme > 0 && gun(it.guncelleme) == bugun } ?: return kayit
+            return Gunluk(
+                bugun,
+                maxOf(canli.bugunCalismaSn, kayit.calismaSn),
+                maxOf(canli.bugunMola, kayit.molaSayisi),
+                maxOf(canli.bugunOturum, kayit.oturumSayisi),
+            )
+        }
+
+    private fun gun(ms: Long): String = Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()).toLocalDate().toString()
 
     /** Güncellemeler arasında geri sayımı akıcı göstermek için tahmini kalan süre. */
     val tahminiKalanSn: Int
@@ -89,7 +113,7 @@ class MainViewModel : ViewModel() {
         }
         viewModelScope.launch {
             while (true) {
-                _ui.update { it.copy(simdi = System.currentTimeMillis()) }
+                _ui.update { it.copy(simdi = SunucuSaati.simdi()) }
                 delay(500)
             }
         }
@@ -98,19 +122,26 @@ class MainViewModel : ViewModel() {
     private suspend fun durumuDinle() {
         FirebaseRepo.dinle("durum").collect { olay ->
             when (olay) {
-                is FirebaseRepo.Olay.Baglandi ->
+                is FirebaseRepo.Olay.Baglandi -> {
                     _ui.update { it.copy(baglanti = Baglanti.CANLI, hataMesaji = null) }
+                    // Bağlantı yokken okunamayanları şimdi al
+                    if (_ui.value.ayarHatasi) ayarlariYukle()
+                    if (_ui.value.gecmisHatasi) gecmisiYukle()
+                }
                 is FirebaseRepo.Olay.Hata ->
                     _ui.update { it.copy(baglanti = Baglanti.HATA, hataMesaji = olay.mesaj) }
                 is FirebaseRepo.Olay.Veri -> {
                     durumJson = JsonAgac.uygula(durumJson, olay.tur, olay.yol, olay.veri)
+                    val onceki = _ui.value.durum
                     _ui.update {
                         it.copy(
                             durum = Durum.from(durumJson),
-                            alinmaZamani = System.currentTimeMillis(),
+                            alinmaZamani = SunucuSaati.simdi(),
                             baglanti = Baglanti.CANLI,
                         )
                     }
+                    // Masa kapanırken günün son toplamını yazar: "Bugün" artık oradan okunur
+                    if (onceki != null && onceki.mod != "KAPALI" && _ui.value.masaKapatildi) gunlukleriYenile()
                 }
             }
         }
@@ -127,7 +158,8 @@ class MainViewModel : ViewModel() {
 
     fun ayarlariYukle() {
         viewModelScope.launch {
-            FirebaseRepo.ayarlariOku()?.let { a -> _ui.update { it.copy(ayarlar = a) } }
+            val a = FirebaseRepo.ayarlariOku()
+            _ui.update { it.copy(ayarlar = a ?: it.ayarlar, ayarHatasi = a == null) }
         }
     }
 
@@ -145,10 +177,23 @@ class MainViewModel : ViewModel() {
             _ui.update { it.copy(gecmisYukleniyor = true) }
             val g = FirebaseRepo.gunlukleriOku()
             val o = FirebaseRepo.oturumlariOku()
-            _ui.update { it.copy(gunlukler = g, oturumlar = o, gecmisYukleniyor = false) }
+            val hata = g == null || o == null
+            _ui.update {   // okunamayan liste silinmez, eskisi ekranda kalır
+                it.copy(
+                    gunlukler = g ?: it.gunlukler, oturumlar = o ?: it.oturumlar,
+                    gecmisYukleniyor = false, gecmisHatasi = hata,
+                )
+            }
+            if (hata) bildir(R.string.h_gecmis)
         }
         olcumleriYukle(_ui.value.ortamTarihi)
         analizYukle()
+    }
+
+    private fun gunlukleriYenile() {
+        viewModelScope.launch {
+            FirebaseRepo.gunlukleriOku()?.let { g -> _ui.update { it.copy(gunlukler = g) } }
+        }
     }
 
     private fun analizYukle() {
@@ -160,10 +205,17 @@ class MainViewModel : ViewModel() {
                 async {
                     gunOnbellek[g] ?: FirebaseRepo.olcumleriOku(g)?.also {
                         if (g != bugun.toString()) gunOnbellek[g] = it
-                    } ?: emptyList()
+                    }
                 }
-            }.awaitAll().flatten()
-            _ui.update { it.copy(analizOlcumleri = sonuc, analizYukleniyor = false) }
+            }.awaitAll()
+            _ui.update {
+                val eksik = sonuc.any { g -> g == null }   // bir gün okunamadıysa eldeki daha dolu olabilir
+                it.copy(
+                    analizOlcumleri = if (eksik && it.analizOlcumleri.isNotEmpty()) it.analizOlcumleri
+                                      else sonuc.filterNotNull().flatten(),
+                    analizYukleniyor = false,
+                )
+            }
         }
     }
 

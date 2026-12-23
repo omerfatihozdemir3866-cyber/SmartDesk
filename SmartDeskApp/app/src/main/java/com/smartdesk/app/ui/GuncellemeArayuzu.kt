@@ -16,7 +16,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -31,14 +30,12 @@ import com.smartdesk.app.ui.theme.MetinIkinci
 import com.smartdesk.app.ui.theme.Mor
 import com.smartdesk.app.ui.theme.Yesil
 import com.smartdesk.app.ui.theme.Yuzey2
-import kotlinx.coroutines.launch
 
 /** Yeni sürüm bulununca açılan pencere: indir, kur ya da sonra. */
 @Composable
 fun GuncellemePenceresi() {
     val durum by Guncelleme.durum.collectAsStateWithLifecycle()
     val baglam = LocalContext.current
-    val kapsam = rememberCoroutineScope()
     if (Guncelleme.ertelendi) return
     val d = durum
     when (d) {
@@ -56,7 +53,7 @@ fun GuncellemePenceresi() {
                 }
             },
             confirmButton = {
-                TextButton(onClick = { kapsam.launch { Guncelleme.indirVeKur(baglam.applicationContext, d.surum) } }) {
+                TextButton(onClick = { Guncelleme.indirVeKur(baglam.applicationContext, d.surum) }) {
                     Text(yazi(R.string.gn_indir))
                 }
             },
@@ -97,7 +94,6 @@ fun GuncellemePenceresi() {
 @Composable
 fun GuncellemeSatiri() {
     val durum by Guncelleme.durum.collectAsStateWithLifecycle()
-    val kapsam = rememberCoroutineScope()
     val alt = when (val d = durum) {
         Durum.Denetleniyor -> yazi(R.string.gn_denetleniyor)
         Durum.Guncel -> yazi(R.string.gn_guncel)
@@ -118,7 +114,7 @@ fun GuncellemeSatiri() {
     TextButton(
         onClick = {
             Guncelleme.ertelendi = false
-            kapsam.launch { Guncelleme.denetle() }
+            Guncelleme.denetle()
         },
         enabled = durum !is Durum.Denetleniyor && durum !is Durum.Indiriliyor,
     ) { Text(yazi(R.string.gn_denetle), color = MetinIkinci) }

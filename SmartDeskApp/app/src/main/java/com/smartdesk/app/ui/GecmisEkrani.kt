@@ -59,12 +59,11 @@ fun GecmisEkrani(ui: UiDurum, yenile: () -> Unit, ortamGunu: (Long) -> Unit) {
 
     val bugun = LocalDate.now()
     val gunMap = ui.gunlukler.associateBy { it.tarih }
-    // Son 7 gün (canlı "bugün" verisini masadan al)
+    // Son 7 gün ("bugün" masadan canlı gelir)
     val hafta = (6 downTo 0).map { geri ->
         val t = bugun.minusDays(geri.toLong())
         val anahtar = t.toString()
-        val sn = if (geri == 0 && ui.durum != null) maxOf(ui.durum.bugunCalismaSn, gunMap[anahtar]?.calismaSn ?: 0)
-        else gunMap[anahtar]?.calismaSn ?: 0
+        val sn = if (geri == 0) ui.bugunOzeti.calismaSn else gunMap[anahtar]?.calismaSn ?: 0
         t to sn
     }
     val haftaToplam = hafta.sumOf { it.second }
@@ -112,7 +111,7 @@ fun GecmisEkrani(ui: UiDurum, yenile: () -> Unit, ortamGunu: (Long) -> Unit) {
             item {
                 Kart(Modifier.fillMaxWidth()) {
                     Text(
-                        yazi(R.string.oturum_yok),
+                        yazi(if (ui.gecmisHatasi) R.string.h_gecmis else R.string.oturum_yok),
                         color = MetinIkinci, style = MaterialTheme.typography.bodyMedium
                     )
                 }

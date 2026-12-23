@@ -29,6 +29,8 @@
     <string name="h_komut">Komut gönderilemedi</string>
     <string name="ayar_gitti">Ayarlar masaya gönderildi</string>
     <string name="h_ayar">Ayarlar kaydedilemedi</string>
+    <string name="h_ayar_oku">Ayarlar okunamadı. İnternet bağlantını kontrol et.</string>
+    <string name="h_gecmis">Geçmiş alınamadı</string>
     <string name="h_olcum">Ölçümler alınamadı</string>
     <string name="sifirla_soru">Oturum sıfırlansın mı?</string>
     <string name="sifirla_kayitli">Sayaç başa döner. Şu ana kadarki %1$d dakikalık çalışma yarıda kalmış oturum olarak kaydedilir.</string>

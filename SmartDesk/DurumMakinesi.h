@@ -1,6 +1,6 @@
 // SmartDesk - Calisma / mola / duraklatma mantigi, kesinti kurtarma, komutlar
 #pragma once
-#include "WifiListesi.h"
+#include "GunToplami.h"
 
 // ------------------------------------------------------------------
 //  Durum makinesi
@@ -46,11 +46,11 @@ struct KurtarmaKaydi {
   uint32_t sicakSayac;
   int32_t  oturumGurultu;
   int64_t  oturumBaslangic;
+  int64_t  yazilma;    // bu kaydin yazildigi an (0 = saat bilinmiyordu): kesintinin zamani
   uint32_t sira;       // her yazmada artar: en buyuk olan en yeni kayit
   uint32_t kontrol;    // yarim yazilmis kaydi ayirt etmek icin
 };
 const char *KURTARMA_DOSYA[2] = { "/log/kesinti_a.bin", "/log/kesinti_b.bin" };
-Preferences hafiza;
 KurtarmaKaydi bekleyenKurtarma;
 bool kurtarmaBekliyor = false;     // acilista "Devam?" sorusu ekranda
 unsigned long kurtarmaBitis = 0;
@@ -101,6 +101,8 @@ void kurtarmaYaz() {
   k.sicakToplam = sicakToplam; k.sicakSayac = sicakSayac;
   k.oturumGurultu = oturumGurultu;
   k.oturumBaslangic = (int64_t)oturumBaslangic;
+  time_t simdi = time(nullptr);
+  k.yazilma = simdi > 1700000000 ? (int64_t)simdi : 0;
   k.sira = ++kurtarmaSira;
   k.kontrol = kurtarmaKontrol(k);
 
@@ -162,7 +164,8 @@ void kurtarmaOku() {
                 (unsigned long)(enYeni.oturumSn / 60));
 }
 
-void oturumKaydet(bool tamamlandi) {
+// bitisAni: oturum simdi degil, daha once bittiyse (elektrik kesintisi) o an; 0 = simdi
+void oturumKaydet(bool tamamlandi, time_t bitisAni = 0) {
   kurtarmaSil();                 // oturum bitti, kesinti kaydina gerek yok
   if (d.oturumSn < 60) return;   // 1 dk'dan kisa denemeleri kaydetme
   OturumKaydi k;
@@ -173,11 +176,11 @@ void oturumKaydet(bool tamamlandi) {
   k.gurultuOlay = oturumGurultu;
   k.baslangic = oturumBaslangic;
   time_t simdi = time(nullptr);
-  k.bitis = simdi > 1700000000 ? simdi : 0;   // gercek bitis ani (gonderim ani degil)
+  k.bitis = bitisAni ? bitisAni : (simdi > 1700000000 ? simdi : 0);   // gercek bitis ani (gonderim ani degil)
   k.bitisMillis = millis();
   oturumuSdyeYaz(k);
   oturumuBulutKuyruguna(k);
-  d.bugunOturum++;
+  oturumuGuneEkle(k.bitis);
 }
 
 void calismaBaslat() {
@@ -270,7 +273,7 @@ void kurtarmaVazgec() {
   sicakToplam = k.sicakToplam; sicakSayac = k.sicakSayac;
   oturumGurultu = k.oturumGurultu;
   oturumBaslangic = (time_t)k.oturumBaslangic;
-  oturumKaydet(false);           // kesinti kaydini da siler
+  oturumKaydet(false, (time_t)k.yazilma);   // bitis = kesinti ani; kesinti kaydini da siler
   beklemeyeDon();
   mesajGoster(METIN("Oturum kaydedildi", "Session saved"));
   Serial.println("[Kurtarma] Devam edilmedi, oturum gecmise yazildi");
@@ -363,12 +366,9 @@ void saniyeTik() {
   if (getLocalTime(&t, 0)) {
     char bugun[11];
     strftime(bugun, sizeof(bugun), "%Y-%m-%d", &t);
-    if (d.tarih[0] && strcmp(bugun, d.tarih) != 0) {   // gece yarisi gecti
-      d.bugunCalismaSn = 0; d.bugunMola = 0; d.bugunOturum = 0;
-      d.gunYuklendi = false;
-    }
-    strcpy(d.tarih, bugun);
+    if (strcmp(bugun, d.tarih) != 0) gunDegisti(bugun);   // ilk tarih ya da gece yarisi
   }
+  gunGuncelle();
 
   kurtarmaGuncelle();
 

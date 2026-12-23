@@ -30,6 +30,8 @@
     <string name="h_komut">Could not send the command</string>
     <string name="ayar_gitti">Settings sent to the desk</string>
     <string name="h_ayar">Could not save the settings</string>
+    <string name="h_ayar_oku">Could not load the settings. Check your internet connection.</string>
+    <string name="h_gecmis">Could not load the history</string>
     <string name="h_olcum">Could not load the measurements</string>
     <string name="sifirla_soru">Reset the session?</string>
     <string name="sifirla_kayitli">The timer starts over. Your %1$d minutes so far are saved as an unfinished session.</string>

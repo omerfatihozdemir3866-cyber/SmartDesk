@@ -23,10 +23,11 @@ Kart, ek bir Firebase kütüphanesi kullanmaz; ESP32 paketiyle gelen `WiFi`, `Wi
 | `Ortak.h` | Pinler, sabitler, tipler, iki çekirdeğin paylaştığı veriler |
 | `Buzzer.h`, `Lcd.h`, `Sensorler.h` | Melodiler, satır yazma, mesafe ölçümü |
 | `SdKart.h`, `Saat.h`, `WifiListesi.h` | CSV kayıtları, DS1302 + NTP, ağ seçimi |
+| `GunToplami.h` | Günün toplamını kalıcı hafızada saklama, internetsiz biten günleri bekletme |
 | `DurumMakinesi.h`, `Ekran.h` | Çalışma/mola mantığı, LCD sayfaları |
 | `Kimlik.h` | Firebase girişi, sertifika doğrulaması |
 | `Bulut.h`, `Senkron.h`, `AgGorevi.h` | Firebase istekleri, SD → bulut, çekirdek 0 döngüsü |
-| `SenkYardimci.h` | SD → bulut için sayı denetimi ve paket yükleme; bilgisayarda test edilir (`tests/senk_test.cpp`) |
+| `SenkYardimci.h` | SD → bulut için sayı denetimi, paket yükleme ve gün toplamı hesapları; bilgisayarda test edilir (`tests/senk_test.cpp`) |
 | `Guc.h` | Dokunmatik okuma, kapatma/açma |
 
 Arduino IDE'de hepsi sekme olarak açılır; yükleme eskisi gibidir.
@@ -93,7 +94,8 @@ ESP32-S3'ün iki çekirdeği ayrı işlere bakar:
   bile masa takılmaz.
 
 İki görev, veriyi bir **mutex** (kilit) ile paylaşır; biten oturumlar bir **kuyruk** ile gönderilir.
-İnternet kesilirse oturumlar kuyrukta bekler (en fazla 10), bağlantı gelince gönderilir.
+İnternet kesilirse oturumlar SD kartta sınırsız bekler, bağlantı gelince gönderilir. SD kart yoksa en fazla
+20 oturum RAM'de bekler. Günün toplamı da kartın kalıcı hafızasında saklanır.
 
 ## Buluta gönderilenler
 

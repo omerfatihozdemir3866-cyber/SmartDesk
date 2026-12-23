@@ -21,6 +21,7 @@ void sistemiKapat(unsigned long simdi) {
   Serial.println("[Sistem] Kapatiliyor...");
   if (d.mod == CALISMA || d.mod == DURAKLADI) oturumKaydet(false);
   if (d.mod != BEKLEME) beklemeyeDon();
+  gunKaydet();                    // internet yoksa gunun toplami hafizada kalsin
   xSemaphoreTake(kilit, portMAX_DELAY);
   paylasilan = d;                 // ag gorevi gunun son toplamini bununla gonderir
   xSemaphoreGive(kilit);

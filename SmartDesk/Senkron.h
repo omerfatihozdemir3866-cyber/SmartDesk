@@ -256,3 +256,49 @@ void oturumlariGonder(int enFazla, bool beklemeyi_atla = false) {
     }
   }
 }
+
+// ------------------------------------------------------------------
+//  Internetsizken biten gunlerin toplami -> gunluk/<tarih> (her cagrida en fazla bir gun)
+//  Birlesmis deger once hafizaya, sonra buluta yazilir: arada kesinti olursa tekrar eklenmez.
+// ------------------------------------------------------------------
+unsigned long gunBeklemeBasi = 0;
+void gecmisGunuGonder() {
+  if (!gunBekliyor || (gunBeklemeBasi && millis() - gunBeklemeBasi < 10000)) return;
+  gunBeklemeBasi = 0;
+  GunKaydi k = {};
+  xSemaphoreTake(gunKilit, portMAX_DELAY);
+  if (gunKuyrugu.adet) k = gunKuyrugu.gun[0];
+  else gunBekliyor = false;
+  xSemaphoreGive(gunKilit);
+  if (!k.tarih[0]) return;
+
+  String yol = String("/smartdesk/gunluk/") + k.tarih, j;
+  if (fbIstek("GET", yol, "", &j) != 200) { gunBeklemeBasi = millis(); return; }
+  float c = 0, m = 0, o = 0;
+  jsonSayi(j, "calismaSn", c); jsonSayi(j, "molaSayisi", m); jsonSayi(j, "oturumSayisi", o);
+
+  xSemaphoreTake(gunKilit, portMAX_DELAY);
+  int i = gunBul(gunKuyrugu, k.tarih);          // saat duzeldiyse ana dongu gunu geri almis olabilir
+  if (i >= 0) {
+    gunBulutlaBirlestir(gunKuyrugu.gun[i], (uint32_t)c, (uint16_t)m, (uint16_t)o);
+    k = gunKuyrugu.gun[i];
+    gunKuyrugunuYaz();
+  }
+  xSemaphoreGive(gunKilit);
+  if (i < 0) return;
+
+  if (k.calismaSn != (uint32_t)c || k.mola != (uint16_t)m || k.oturum != (uint16_t)o) {
+    String g = "{\"calismaSn\":" + String(k.calismaSn) + ",\"molaSayisi\":" + String(k.mola) +
+               ",\"oturumSayisi\":" + String(k.oturum) + "}";
+    int kod = fbIstek("PUT", yol, g, nullptr);
+    if (kod != 200 && kod != 400) { gunBeklemeBasi = millis(); return; }   // 400: bozuk, tekrar denenmez
+    if (kod == 200) Serial.printf("[Senk] %s gununun toplami buluta yazildi: %lu dk\n", k.tarih, (unsigned long)(k.calismaSn / 60));
+  }
+  xSemaphoreTake(gunKilit, portMAX_DELAY);
+  i = gunBul(gunKuyrugu, k.tarih);
+  if (i >= 0 && !memcmp(&gunKuyrugu.gun[i], &k, sizeof(k))) {   // gonderirken eklenen olduysa kalsin
+    gunCikar(gunKuyrugu, k.tarih);
+    gunKuyrugunuYaz();
+  }
+  xSemaphoreGive(gunKilit);
+}

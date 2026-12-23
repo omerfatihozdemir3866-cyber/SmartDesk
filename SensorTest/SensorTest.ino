@@ -55,6 +55,7 @@ bool  sesVar = false, hareketVar = false;
 
 unsigned long sonSesZamani = 0;
 unsigned long sonDhtOkuma = 0;
+unsigned long sonDhtBasari = 0;
 unsigned long sonMesafeOkuma = 0;
 unsigned long sonEkran = 0;
 
@@ -186,7 +187,8 @@ void loop() {
     sonDhtOkuma = simdi;
     float t = dht.readTemperature();
     float h = dht.readHumidity();
-    if (!isnan(t) && !isnan(h)) { sicaklik = t; nem = h; }
+    if (!isnan(t) && !isnan(h)) { sicaklik = t; nem = h; sonDhtBasari = simdi; }
+    else if (simdi - sonDhtBasari >= 10000) sicaklik = nem = NAN;   // kablo çıktıysa eski değer kalmasın
   }
 
   // Mesafe

@@ -118,7 +118,59 @@ static void bitisTestleri() {
   BEKLE(bitisZamani(s, saat14, 9000) == 0);
 }
 
+static GunKaydi gun(const char *t, uint32_t c, uint16_t m, uint16_t o, uint32_t tc = 0, uint16_t tm = 0, uint16_t to = 0) {
+  GunKaydi k = {};
+  strcpy(k.tarih, t);
+  k.calismaSn = c; k.mola = m; k.oturum = o; k.tabanSn = tc; k.tabanMola = tm; k.tabanOturum = to;
+  return k;
+}
+
+static void gunTestleri() {
+  { // internetsiz acilis: yerelde 600 sn, bulutta 1000 sn -> ikisi toplanir
+    GunKaydi k = gun("2026-12-23", 600, 1, 1);
+    gunBulutlaBirlestir(k, 1000, 2, 3);
+    BEKLE(k.calismaSn == 1600 && k.mola == 3 && k.oturum == 4);
+    gunBulutlaBirlestir(k, 1000, 2, 3);          // gonderilemeden kesildi: bulut eski
+    BEKLE(k.calismaSn == 1600 && k.mola == 3 && k.oturum == 4);
+    gunBulutlaBirlestir(k, 1600, 3, 4);          // gonderildi ama kayit silinmeden kesildi
+    BEKLE(k.calismaSn == 1600 && k.mola == 3 && k.oturum == 4);
+  }
+  { // toplam 1000 iken internet koptu, 1600'e geldi, kart yeniden basladi, 60 sn daha calisildi
+    GunKaydi k = gun("2026-12-23", 1660, 0, 0, 1600);
+    gunBulutlaBirlestir(k, 1000, 0, 0);
+    BEKLE(k.calismaSn == 1660);
+  }
+  { // hafizadaki kayit buluttan biraz eski (dakikada bir yazilir): buluttaki fark eklenir
+    GunKaydi k = gun("2026-12-23", 1610, 0, 0, 1600);
+    gunBulutlaBirlestir(k, 1650, 0, 0);
+    BEKLE(k.calismaSn == 1660);
+  }
+  GunKuyrugu q = {};
+  gunEkle(q, gun("", 5, 0, 0)); gunEkle(q, gun("2026-12-20", 0, 0, 0));
+  BEKLE(q.adet == 0);                            // tarihsiz ve bos gun girmez
+  gunEkle(q, gun("2026-12-20", 100, 1, 1, 40));
+  gunEkle(q, gun("2026-12-20", 100, 1, 1, 40));  // ayni kayit iki kez sayilmaz
+  BEKLE(q.adet == 1 && q.gun[0].calismaSn == 100);
+  gunEkle(q, gun("2026-12-20", 0, 0, 1));        // kesintiden kalan oturum o gune eklenir
+  BEKLE(q.adet == 1 && q.gun[0].oturum == 2);
+  gunBulutlaBirlestir(q.gun[0], 40, 0, 0);
+  BEKLE(q.gun[0].calismaSn == 100 && q.gun[0].oturum == 2);
+  { // dun internetsiz 1600'e geldi (bulutta 1000), bugun dunden yarim kalan oturum eklendi
+    GunKuyrugu w = {};
+    gunEkle(w, gun("2026-12-22", 1600, 2, 1, 1600, 2, 1));
+    gunEkle(w, gun("2026-12-22", 0, 0, 1));
+    gunBulutlaBirlestir(w.gun[0], 1000, 1, 1);
+    BEKLE(w.adet == 1 && w.gun[0].calismaSn == 1600 && w.gun[0].mola == 2 && w.gun[0].oturum == 2);
+  }
+  GunKaydi c = {};
+  BEKLE(!gunCikar(q, "2026-12-19", &c) && gunCikar(q, "2026-12-20", &c) && c.calismaSn == 100 && q.adet == 0);
+  char t[12];
+  for (int i = 1; i <= 16; i++) { snprintf(t, sizeof(t), "2026-11-%02d", i); gunEkle(q, gun(t, i, 0, 0)); }
+  BEKLE(q.adet == GUN_KUYRUK && !strcmp(q.gun[0].tarih, "2026-11-03") && !strcmp(q.gun[13].tarih, "2026-11-16"));
+}
+
 int main() {
+  gunTestleri();
   oturumTestleri();
   bitisTestleri();
   sayiTestleri();

@@ -46,7 +46,10 @@ object FirebaseRepo {
                     readTimeout = 75_000   // Firebase her 30 sn'de keep-alive gönderir
                     instanceFollowRedirects = true
                 }
-                if (baglanti.responseCode != 200) {
+                val istekAni = System.currentTimeMillis()
+                val kod = baglanti.responseCode
+                SunucuSaati.ogren(baglanti, istekAni)
+                if (kod != 200) {
                     if (baglanti.responseCode == 401) Kimlik.jetonuUnut()
                     emit(Olay.Hata("Sunucu yanıtı: ${baglanti.responseCode}"))
                 } else {
@@ -84,7 +87,10 @@ object FirebaseRepo {
             val c = (adres(yol, sorgu) ?: return@withContext null).openConnection() as HttpURLConnection
             c.connectTimeout = 10_000
             c.readTimeout = 10_000
-            when (c.responseCode) {
+            val istekAni = System.currentTimeMillis()
+            val kod = c.responseCode
+            SunucuSaati.ogren(c, istekAni)
+            when (kod) {
                 200 -> c.inputStream.bufferedReader().use { it.readText() }
                 401 -> { Kimlik.jetonuUnut(); null }
                 else -> null
@@ -125,8 +131,9 @@ object FirebaseRepo {
         return "?orderBy=$sira&limitToLast=$adet"
     }
 
-    suspend fun gunlukleriOku(adet: Int = 14): List<Gunluk> {
-        val metin = oku("gunluk", sonKayitlar(adet)) ?: return emptyList()
+    /** Son günlerin toplamları. Bağlantı hatasında null. */
+    suspend fun gunlukleriOku(adet: Int = 14): List<Gunluk>? {
+        val metin = oku("gunluk", sonKayitlar(adet)) ?: return null
         if (metin == "null") return emptyList()
         val o = JSONObject(metin)
         return o.keys().asSequence().map { k ->
@@ -158,8 +165,9 @@ object FirebaseRepo {
         }.sortedBy { it.dk }.toList()
     }
 
-    suspend fun oturumlariOku(adet: Int = 30): List<Oturum> {
-        val metin = oku("oturumlar", sonKayitlar(adet)) ?: return emptyList()
+    /** Son oturumlar. Bağlantı hatasında null. */
+    suspend fun oturumlariOku(adet: Int = 30): List<Oturum>? {
+        val metin = oku("oturumlar", sonKayitlar(adet)) ?: return null
         if (metin == "null") return emptyList()
         val o = JSONObject(metin)
         return o.keys().asSequence().map { k ->
