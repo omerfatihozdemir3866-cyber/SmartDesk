@@ -11,8 +11,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
 DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
 
-EXCEPTION - 3D PRINT FILES
-The STL files in Enclosure/design/stl/ are not covered by the terms above. They
+EXCEPTION - 3D FILES
+The STL files in Enclosure/design/stl/ and Enclosure/modules/, except
+Enclosure/modules/Deneyap_Kart_v2.stl, are not covered by the terms above. They
 are licensed under the Creative Commons Attribution-NonCommercial 4.0 International License
 (CC BY-NC 4.0): https://creativecommons.org/licenses/by-nc/4.0/
 Credit: omerfatihozdemir3866-cyber
@@ -36,8 +37,9 @@ YAZILIM "OLDUĞU GİBİ" SUNULUR; AÇIK VEYA ZIMNİ HİÇBİR GARANTİ VERİLMEZ
 HAK SAHİBİ, YAZILIMIN KULLANIMINDAN DOĞAN HİÇBİR TALEP, ZARAR VEYA
 SORUMLULUKTAN YÜKÜMLÜ TUTULAMAZ.
 
-İSTİSNA - 3D BASKI DOSYALARI
-Enclosure/design/stl/ klasöründeki STL dosyaları yukarıdaki koşullara tabi
+İSTİSNA - 3D DOSYALAR
+Enclosure/modules/Deneyap_Kart_v2.stl dışında, Enclosure/design/stl/ ve
+Enclosure/modules/ klasörlerindeki STL dosyaları yukarıdaki koşullara tabi
 değildir. Bu dosyalar Creative Commons Atıf-GayriTicari 4.0 Uluslararası Lisansı
 (CC BY-NC 4.0) ile sunulur: https://creativecommons.org/licenses/by-nc/4.0/
 Atıf: omerfatihozdemir3866-cyber

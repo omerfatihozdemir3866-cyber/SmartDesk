@@ -114,4 +114,4 @@ All steps are in the **[setup guide](docs/SETUP.md)**: circuit, your own free Fi
 
 ## License
 
-Copyright © 2026 [omerfatihozdemir3866-cyber](https://github.com/omerfatihozdemir3866-cyber). **All rights reserved**, except the STL files in [`Enclosure/design/stl`](Enclosure/design/stl), which are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See [LICENSE](LICENSE).
+Copyright © 2026 [omerfatihozdemir3866-cyber](https://github.com/omerfatihozdemir3866-cyber). **All rights reserved**, except the STL files in [`Enclosure/design/stl`](Enclosure/design/stl) and [`Enclosure/modules`](Enclosure/modules), which are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (the Deneyap Kart model: [LGPL-2.1](Enclosure/modules/LICENSE-LGPL-2.1.txt)). See [LICENSE](LICENSE).

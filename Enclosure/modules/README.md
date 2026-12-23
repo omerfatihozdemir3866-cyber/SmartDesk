@@ -24,4 +24,5 @@ SmartDesk'te kullanılan kart ve modüllerin sunumdaki son halleri. Dosyaya tık
 - **Deneyap Kart v2:** Deneyap Kart ekibinin resmî [3D modelinden](https://github.com/deneyapkart/deneyapkart-arduino-core/tree/master/docs)
   (`3B Model (.step).STEP`) türetildi; Aralık 2026'da sadeleştirildi ve pin yazıları eklendi.
   Kaynağı gibi [LGPL-2.1](LICENSE-LGPL-2.1.txt) lisanslıdır.
-- **Diğerleri:** ölçülerden yararlanılarak bu proje için sıfırdan çizildi; deponun [LICENSE](../../LICENSE) dosyasındaki genel koşullara tabidir.
+- **Diğerleri:** ölçülerden yararlanılarak bu proje için sıfırdan çizildi. [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) ile lisanslıdır:
+  adımızı (omerfatihozdemir3866-cyber) anarak, ticari olmayan amaçla kullanabilir ve değiştirebilirsiniz. Ayrıntılar: [LICENSE](../../LICENSE).
