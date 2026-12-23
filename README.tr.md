@@ -13,13 +13,13 @@ Bütün veriler buluta (Firebase) kaydedilir ve Android uygulamasından canlı i
 >
 > **Android uygulaması:** **[APK'yı indir](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)** (Android 8+)
 
-**Proje sitesi:** **[https://omerfatihozdemir3866-cyber.github.io/SmartDesk/](https://omerfatihozdemir3866-cyber.github.io/SmartDesk/)** · **Hackster'daki proje sayfası (İngilizce):** **[SmartDesk on Hackster.io](https://www.hackster.io/omerfatihozdemir3866/smartdesk-a-study-timer-that-knows-when-you-sit-down-8ff185)** · **3B baskı kutu:** **[Printables](https://www.printables.com/model/1969762-smartdesk-esp32-s3-study-timer-enclosure-with-lcd)**
+**Proje sitesi:** **[https://omerfatihozdemir3866-cyber.github.io/SmartDesk/](https://omerfatihozdemir3866-cyber.github.io/SmartDesk/)** · **Hackster'daki proje sayfası (İngilizce):** **[SmartDesk on Hackster.io](https://www.hackster.io/omerfatihozdemir3866/smartdesk-a-study-timer-that-knows-when-you-sit-down-8ff185)** · **3B baskı kutu:** **[Printables](https://www.printables.com/model/1969762-smartdesk-esp32-s3-study-timer-enclosure-with-lcd)** · **[Thingiverse](https://www.thingiverse.com/thing:7456776)**
 
 ## Video
 
-Masanın ve Android uygulamasının 70 saniyelik tanıtımı. [Türkçe](https://youtube.com/shorts/pzMehXC0nKU) · [English](https://youtube.com/shorts/6bzlOQZGe_4)
+Masanın ve Android uygulamasının 70 saniyelik tanıtımı. [Türkçe](https://youtu.be/yXdHCshl99c) · [English](https://youtu.be/hn1FAQ2lJjk) · Telefon için dikey sürüm: [Türkçe](https://youtube.com/shorts/pzMehXC0nKU) · [English](https://youtube.com/shorts/6bzlOQZGe_4)
 
-<a href="https://youtube.com/shorts/6bzlOQZGe_4"><img src="https://img.youtube.com/vi/6bzlOQZGe_4/hqdefault.jpg" width="320" alt="SmartDesk demo video (English)"></a> <a href="https://youtube.com/shorts/pzMehXC0nKU"><img src="https://img.youtube.com/vi/pzMehXC0nKU/hqdefault.jpg" width="320" alt="SmartDesk tanıtım videosu (Türkçe)"></a>
+<a href="https://youtu.be/yXdHCshl99c"><img src="https://img.youtube.com/vi/yXdHCshl99c/maxresdefault.jpg" width="400" alt="SmartDesk tanıtım videosu (Türkçe)"></a> <a href="https://youtu.be/hn1FAQ2lJjk"><img src="https://img.youtube.com/vi/hn1FAQ2lJjk/maxresdefault.jpg" width="400" alt="SmartDesk demo video (English)"></a>
 
 ---
 
