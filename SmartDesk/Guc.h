@@ -40,7 +40,7 @@ void sistemiKapat(unsigned long simdi) {
 
 void yenidenAc(const char *neden) {
   Serial.printf("[Sistem] Aciliyor (%s)...\n", neden);
-  lcd.backlight();
+  lcd.backlight(true);
   satirYaz(0, METIN("   Aciliyor...", "  Starting up..."));
   bipCal(BIP_ACIL, true);
   unsigned long t = millis();
@@ -55,7 +55,7 @@ void kapaliDongu(unsigned long simdi) {
   buzzerGuncelle();
   if (!lcdKapandi && !calanMelodi && (agKapandi || simdi - kapanmaBasi > 12000)) {
     lcd.clear();
-    lcd.noBacklight();
+    lcd.backlight(false);
     lcdOnceki[0][0] = lcdOnceki[1][0] = 0;
     digitalWrite(BUZZER_PIN, LOW);
     lcdKapandi = true;

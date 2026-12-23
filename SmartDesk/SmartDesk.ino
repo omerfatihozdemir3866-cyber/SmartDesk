@@ -49,7 +49,7 @@
                             Wi-Fi acik kalir, uygulamadan acilabilsin diye)
      Kapaliyken 2 sn tut  : Sistemi yeniden ac (uygulamadan "Masayi ac" da olur)
 
-   Gerekli kutuphaneler: LiquidCrystal I2C, DHT sensor library (Adafruit)
+   Ek kutuphane gerekmez: LCD ve DHT suruculeri bu klasorde (AutoLcdI2C.h, DhtEdge.h)
    Wi-Fi bilgileri: SD kartin kokundeki wifi.txt (oncelik sirasina gore birden
    fazla ag), yoksa gizli.h. Ornek dosya: SDCardContents/wifi.txt.ornek
   ===================================================================
@@ -57,6 +57,8 @@
    Dosyalar (her biri bir oncekini kullanir):
      Ortak.h         pinler, sabitler, tipler, paylasilan veriler
      Buzzer.h        bip melodileri
+     AutoLcdI2C.h    kendi LCD kutuphanemiz
+     DhtEdge.h       kendi DHT22 kutuphanemiz
      Lcd.h           satir yazma, gecici mesaj
      Sensorler.h     ultrasonik mesafe
      SdKart.h        CSV kayitlari
@@ -97,8 +99,7 @@ void setup() {
   digitalWrite(BUZZER_PIN, LOW);
 
   Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);   // LCD; bos birakilirsa DevKitC'de DS1302 pinlerine gider
-  lcd.init();
-  lcd.backlight();
+  if (!lcd.begin()) Serial.println("[LCD] Ekran bulunamadi (0x27 / 0x3F), kablosunu kontrol et");
   satirYaz(0, "   SmartDesk");
   satirYaz(1, METIN("  Akilli Masa", "  Smart Desk"));
 
@@ -230,11 +231,12 @@ void loop() {
   // ---- DHT22 (en az 2 sn arayla okunmali) ----
   if (simdi - sonDht >= 2500) {
     sonDht = simdi;
-    float t = dht.readTemperature(), h = dht.readHumidity();
-    if (!isnan(t) && !isnan(h)) { d.sicaklik = t; d.nem = h; sonDhtOkundu = simdi; }
+    DhtReading o;
+    DhtStatus durum = dht.read(o);
+    if (durum == DhtStatus::Ok) { d.sicaklik = o.temperature; d.nem = o.humidity; sonDhtOkundu = simdi; }
     else if (!isnan(d.sicaklik) && simdi - sonDhtOkundu >= DHT_KAYIP_MS) {
       d.sicaklik = d.nem = NAN;        // eski deger yeniymis gibi gosterilmesin, kaydedilmesin
-      Serial.println("[DHT] Sensor okunamiyor, kablosunu kontrol et");
+      Serial.printf("[DHT] Sensor okunamiyor (%s), kablosunu kontrol et\n", dhtStatusText(durum));
     }
   }
 

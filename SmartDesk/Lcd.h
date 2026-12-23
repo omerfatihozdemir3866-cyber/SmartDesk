@@ -11,7 +11,19 @@ unsigned long geciciBitis = 0;
 char geciciUst[17] = "";          // 1. satir icin gecici mesaj (basili tutma rehberi)
 unsigned long geciciUstBitis = 0;
 
+// Ekranin kablosu cikip takildiysa yeniden baslatir (3 sn'de bir dener)
+bool lcdHazir() {
+  static unsigned long sonDeneme = 0;
+  if (lcd.ok()) return true;
+  if (millis() - sonDeneme < 3000) return false;
+  sonDeneme = millis();
+  if (!lcd.begin()) return false;
+  lcdOnceki[0][0] = lcdOnceki[1][0] = 0;          // iki satir da yeniden yazilsin
+  return true;
+}
+
 void satirYaz(uint8_t satir, const char *metin) {
+  if (!lcdHazir()) return;
   char t[17];
   snprintf(t, sizeof(t), "%-16s", metin);
   if (strcmp(t, lcdOnceki[satir]) == 0) return;   // degismediyse yazma (titreme yok)

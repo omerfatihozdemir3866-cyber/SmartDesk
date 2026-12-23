@@ -14,9 +14,7 @@
   Kart: "Deneyap Kart v2". Başka bir ESP32-S3 kartı (ör. DevKitC-1) için
   "ESP32S3 Dev Module" seç; pinler KartPinleri.h'de otomatik eşlenir.
 
-  Gerekli kütüphaneler (Arduino IDE > Kütüphane Yöneticisi):
-    - "LiquidCrystal I2C"   (Frank de Brabander)
-    - "DHT sensor library"  (Adafruit)  + "Adafruit Unified Sensor"
+  Ek kütüphane gerekmez: LCD ve DHT sürücüleri bu klasörde (AutoLcdI2C.h, DhtEdge.h)
 
   Kullanım:
     Dokunmatik butona her dokunuşta LCD bir sonraki sayfaya geçer:
@@ -25,8 +23,8 @@
 
 #include "KartPinleri.h"   // Deneyap Kart v2 ya da başka ESP32-S3: pinler otomatik
 #include <Wire.h>
-#include <LiquidCrystal_I2C.h>
-#include <DHT.h>
+#include "AutoLcdI2C.h"
+#include "DhtEdge.h"
 
 // ---------------- Pinler ----------------
 #define SES_PIN       D0
@@ -38,14 +36,14 @@
 #define TRIG_PIN      D8
 #define BUZZER_PIN    D9   // Aktif buzzer (+ bacak D9, - bacak GND)
 
-#define DHT_TIPI      DHT22   // beyaz modul; mavi DHT11 icin: DHT11
+#define DHT_TIPI      DhtModel::DHT22   // beyaz modul; mavi DHT11 icin: DhtModel::DHT11
 
 // Işık modülünüz analog değer veriyorsa 1, sadece dijital (aydınlık/karanlık) veriyorsa 0
 #define ISIK_ANALOG   1
 
 // ---------------- Nesneler ----------------
-LiquidCrystal_I2C lcd(0x27, 16, 2);
-DHT dht(DHT_PIN, DHT_TIPI);
+AutoLcdI2C lcd(16, 2);
+DhtEdge dht(DHT_PIN, DHT_TIPI);
 
 // ---------------- Durum ----------------
 float sicaklik = NAN, nem = NAN;
@@ -144,8 +142,7 @@ void setup() {
   digitalWrite(BUZZER_PIN, LOW);
 
   Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);   // boş bırakılırsa DevKitC'de DS1302 pinlerine (8/9) gider
-  lcd.init();
-  lcd.backlight();
+  if (!lcd.begin()) Serial.println("LCD bulunamadı (0x27 / 0x3F), kablosunu kontrol et");
   satirYaz(0, "Deneyap Kart");
   satirYaz(1, "Sensorler hazir");
 
@@ -185,9 +182,8 @@ void loop() {
   // DHT22 en fazla 2 sn'de bir okunmalı
   if (simdi - sonDhtOkuma >= 2000) {
     sonDhtOkuma = simdi;
-    float t = dht.readTemperature();
-    float h = dht.readHumidity();
-    if (!isnan(t) && !isnan(h)) { sicaklik = t; nem = h; sonDhtBasari = simdi; }
+    DhtReading o;
+    if (dht.read(o) == DhtStatus::Ok) { sicaklik = o.temperature; nem = o.humidity; sonDhtBasari = simdi; }
     else if (simdi - sonDhtBasari >= 10000) sicaklik = nem = NAN;   // kablo çıktıysa eski değer kalmasın
   }
 

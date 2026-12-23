@@ -20,8 +20,7 @@ Ortak bir sunucu yoktur. Veriler yalnızca **senin** Firebase projende durur; pr
 1. Malzemeleri topla: [malzeme listesi](DONANIM.md#malzeme-listesi). Kutu istersen: [3D baskı kutusu](../Enclosure/README.md).
 2. GitHub'da **Code → Download ZIP** ile projeyi indir ve zip'ten çıkar.
 3. Arduino IDE'yi kur. **Kart Yöneticisi**'nden `esp32` (Espressif) paketini kur; proje 3.3.6 sürümüyle derleniyor.
-4. **Kütüphane Yöneticisi**'nden şunları kur: `LiquidCrystal I2C` (Frank de Brabander),
-   `DHT sensor library` (Adafruit), `Adafruit Unified Sensor`.
+4. Ek kütüphane kurmana gerek yok; LCD ve DHT22 sürücüleri projenin içinde.
 
 ## 2. Devre
 

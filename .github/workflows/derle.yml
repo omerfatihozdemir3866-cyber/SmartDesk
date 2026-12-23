@@ -40,18 +40,15 @@ jobs:
       - name: Arduino araclari onbellegi
         uses: actions/cache@v6
         with:
-          path: |
-            ~/.arduino15
-            ~/Arduino/libraries
-          key: arduino-esp32-3.3.6-lib-v1
+          path: ~/.arduino15
+          key: arduino-esp32-3.3.6-v2
 
-      - name: ESP32 karti ve kutuphaneleri kur
+      - name: ESP32 kartini kur (dis kutuphane yok)
         run: |
           arduino-cli config init --overwrite
           arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
           arduino-cli core update-index
           arduino-cli core install esp32:esp32@3.3.6
-          arduino-cli lib install "LiquidCrystal I2C@1.1.2" "DHT sensor library@1.4.6" "Adafruit Unified Sensor@1.1.15"
 
       - name: gizli.h olustur (Secrets'tan)
         if: matrix.kod == 'SmartDesk'
@@ -91,6 +88,10 @@ jobs:
       - name: ESP32S3 Dev Module (DevKitC) ile de derle (yalniz kontrol)
         run: |
           cmp SmartDesk/KartPinleri.h ${{ matrix.kod }}/KartPinleri.h
+          if [ "${{ matrix.kod }}" = "SensorTest" ]; then
+            cmp SmartDesk/AutoLcdI2C.h SensorTest/AutoLcdI2C.h
+            cmp SmartDesk/DhtEdge.h SensorTest/DhtEdge.h
+          fi
           arduino-cli compile --fqbn esp32:esp32:esp32s3:PartitionScheme=min_spiffs ${{ matrix.kod }}
 
       - name: Karta yuklenecek dosyayi hazirla

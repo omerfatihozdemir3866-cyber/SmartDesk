@@ -3,8 +3,7 @@
 ## Yükleme
 
 1. Arduino IDE'de **Kart Yöneticisi**'nden `esp32` (Espressif) paketini kur. Deneyap kartları bu pakette.
-2. **Kütüphane Yöneticisi**'nden kur: `LiquidCrystal I2C` (Frank de Brabander),
-   `DHT sensor library` (Adafruit) ve `Adafruit Unified Sensor`.
+2. Ek kütüphane kurmana gerek yok: LCD ve DHT22 sürücüleri projenin içinde (`AutoLcdI2C.h`, `DhtEdge.h`).
 3. `SmartDesk/gizli.h` dosyasını aç, `WIFI_ADI` ve `WIFI_SIFRE` alanlarını doldur; Firebase girişi için [kurulum rehberi](KURULUM.md#3-firebase).
    Yarışmada salonun Wi-Fi'si yoksa telefonun **mobil erişim noktasının** bilgilerini yaz.
 4. **Araçlar → Kart → Deneyap Kart v2**'yi seç, portu seç, **Yükle**.
@@ -21,6 +20,8 @@ Kart, ek bir Firebase kütüphanesi kullanmaz; ESP32 paketiyle gelen `WiFi`, `Wi
 | `SmartDesk.ino` | `setup()` ve `loop()` |
 | `KartPinleri.h` | Kart tanıma: Deneyap dışındaki ESP32-S3 kartlarında D'li adları GPIO'lara eşler |
 | `Ortak.h` | Pinler, sabitler, tipler, iki çekirdeğin paylaştığı veriler |
+| `AutoLcdI2C.h` | Kendi LCD kütüphanemiz [AutoLCD-I2C](https://github.com/omerfatihozdemir3866-cyber/AutoLCD-I2C) v0.1.0 (adresi kendisi bulur: 0x27 ya da 0x3F) |
+| `DhtEdge.h` | Kendi DHT22 / DHT11 kütüphanemiz [DHT-Edge](https://github.com/omerfatihozdemir3866-cyber/DHT-Edge) v0.1.0 |
 | `Buzzer.h`, `Lcd.h`, `Sensorler.h` | Melodiler, satır yazma, mesafe ölçümü |
 | `SdKart.h`, `Saat.h`, `WifiListesi.h` | CSV kayıtları, DS1302 + NTP, ağ seçimi |
 | `GunToplami.h` | Günün toplamını kalıcı hafızada saklama, internetsiz biten günleri bekletme |

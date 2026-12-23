@@ -4,6 +4,16 @@ SmartDesk projesinin geliştirme süreci. En yeni kayıt en üstte.
 
 ---
 
+## 23 Aralık 2026 – Kendi LCD ve DHT22 sürücülerimiz (henüz yayınlanmadı)
+
+- **Dış kütüphane kalmadı:** `LiquidCrystal I2C`, `DHT sensor library` ve `Adafruit Unified Sensor` yerine
+  kendi kütüphanelerimiz yazıldı: `AutoLcdI2C` ve `DhtEdge` (kopyaları projede). Arduino IDE'ye yalnız `esp32` kart paketi kuruluyor.
+- **LCD:** adres kendiliğinden bulunuyor (0x27 ya da 0x3F); kablo çıkıp takılınca ekran yeniden başlıyor.
+- **DHT22:** bitler kesmeyle zamanlanıyor, okurken kesmeler kapatılmıyor; hatanın nedeni seri monitöre yazılıyor.
+- İkisi de ayrı depoda ve testli: [AutoLCD-I2C](https://github.com/omerfatihozdemir3866-cyber/AutoLCD-I2C), [DHT-Edge](https://github.com/omerfatihozdemir3866-cyber/DHT-Edge).
+
+---
+
 ## 23 Aralık 2026 – Proje taraması: hata düzeltmeleri (henüz yayınlanmadı)
 
 - **Günlük toplam:** kartın kalıcı hafızasında da saklanıyor. İnternet yokken gün biterse ya da kart yeniden

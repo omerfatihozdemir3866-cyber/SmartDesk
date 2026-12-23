@@ -2,8 +2,8 @@
 #pragma once
 #include "KartPinleri.h"   // Deneyap Kart v2 ya da baska ESP32-S3: pinler otomatik
 #include <Wire.h>
-#include <LiquidCrystal_I2C.h>
-#include <DHT.h>
+#include "AutoLcdI2C.h"
+#include "DhtEdge.h"
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
@@ -31,7 +31,7 @@ volatile bool lcdIngilizce = LCD_ENGLISH;
 #define ISIK_PIN      D1
 #define PIR_PIN       D4
 #define DHT_PIN       D5
-#define DHT_TIPI      DHT22   // beyaz modul (AM2302). Mavi DHT11'e donulurse: DHT11
+#define DHT_TIPI      DhtModel::DHT22   // beyaz modul (AM2302). Mavi DHT11'e donulurse: DhtModel::DHT11
 #define DOKUNMA_PIN   D12   // GPIO11. D6 (GPIO40), sensor 5V ile beslenirken zarar gormus olabilir.
                            // D3 (UART0 RX) yerine baska isi olmayan D12 secildi.
 #define ECHO_PIN      D7
@@ -108,8 +108,8 @@ struct Durum {
 // ------------------------------------------------------------------
 //  Nesneler ve paylasilan veriler
 // ------------------------------------------------------------------
-LiquidCrystal_I2C lcd(0x27, 16, 2);
-DHT dht(DHT_PIN, DHT_TIPI);
+AutoLcdI2C lcd(16, 2);
+DhtEdge dht(DHT_PIN, DHT_TIPI);
 
 SemaphoreHandle_t kilit;
 QueueHandle_t     oturumKuyrugu;
