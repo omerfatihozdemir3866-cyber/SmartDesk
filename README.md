@@ -93,7 +93,7 @@ The box was designed in OpenSCAD. STL files, print settings and assembly steps: 
 | [`SensorTest/`](SensorTest/) | Sketch for testing every sensor one by one |
 | [`firebase/`](firebase/) | Database security rules and their tests |
 | [`SmartDeskApp/`](SmartDeskApp/) | Android app source code (Kotlin + Jetpack Compose) |
-| [`Enclosure/`](Enclosure/) | 3D printed box: OpenSCAD design, STL files, part dimensions, assembly guide |
+| [`Enclosure/`](Enclosure/) | 3D printed box: OpenSCAD design, STL files, [3D models of the modules](Enclosure/modules/), part dimensions, assembly guide |
 | [`SDCardContents/`](SDCardContents/) | Sample Wi-Fi configuration for the microSD card |
 | [`tests/`](tests/) | SD card synchronization tests |
 | [`docs/SETUP.md`](docs/SETUP.md) | **Setup guide from scratch** |

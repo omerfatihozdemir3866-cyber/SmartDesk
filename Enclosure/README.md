@@ -6,6 +6,8 @@ Kutu tasarımı (3D yazıcı) için kullanılan tüm parçaların ölçüleri, 3
 > Tasarımdan önce **elimizdeki parçaları kumpas/cetvelle ölçüp** aşağıdaki "Ölçülen" sütununu doldurun.
 
 > **Kutunun tasarımı, STL dosyaları ve montaj kılavuzu:** [design/README.md](design/README.md)
+>
+> **Modüllerin 3D modelleri (STL):** [modules/README.md](modules/README.md)
 
 ## Klasör yapısı
 
@@ -16,6 +18,7 @@ Enclosure/
 │   └── NN_parca-adi/
 │       ├── model/          ← 3D model (.step / .stl)   [depoya gönderilmez]
 │       └── cizim/          ← teknik resim, datasheet    [depoya gönderilmez]
+├── modules/               ← modüllerin sunumdaki 3D modelleri (STL)
 └── design/                ← kutunun kendi tasarım dosyaları (OpenSCAD, STL)
 ```
 

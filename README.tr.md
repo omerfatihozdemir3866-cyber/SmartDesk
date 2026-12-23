@@ -102,7 +102,7 @@ Kutu OpenSCAD ile tasarlandı. STL dosyaları, baskı ayarları ve montaj adıml
 | [`SensorTest/`](SensorTest/) | Sensör test sketch'i: tüm sensörleri tek tek denemek için |
 | [`firebase/`](firebase/) | Veritabanı güvenlik kuralları ve testleri |
 | [`SmartDeskApp/`](SmartDeskApp/) | Android uygulamasının kaynak kodu (Kotlin + Jetpack Compose) |
-| [`Enclosure/`](Enclosure/) | 3D baskı kutusu: OpenSCAD tasarımı, STL dosyaları, parça ölçüleri, montaj kılavuzu |
+| [`Enclosure/`](Enclosure/) | 3D baskı kutusu: OpenSCAD tasarımı, STL dosyaları, [modüllerin 3D modelleri](Enclosure/modules/), parça ölçüleri, montaj kılavuzu |
 | `SmartDesk-genel.apk` | Herkesin kurabileceği uygulama ([indir](https://github.com/omerfatihozdemir3866-cyber/SmartDesk/releases/latest/download/SmartDesk-genel.apk)) |
 | [`.github/workflows/derle.yml`](.github/workflows/derle.yml) | Otomatik derleme: her gönderimde kart kodları ve APK |
 | [`SECURITY.md`](SECURITY.md) | Gizli bilgilerin nerede durduğu, güvenlik kuralları |
