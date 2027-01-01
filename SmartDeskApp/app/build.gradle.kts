@@ -34,8 +34,8 @@ android {
         applicationId = "com.smartdesk.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 9
-        versionName = "1.5.0"
+        versionCode = 10
+        versionName = "1.5.1"
 
         // Firebase adresi depoya konmaz: önce FIREBASE_URL ortam değişkeni (GitHub Actions),
         // yoksa local.properties'teki firebase.url okunur. "-Pgenel" ile ikisi de yok sayılır:
